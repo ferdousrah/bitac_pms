@@ -3,13 +3,27 @@ import { Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import SortableHeader from '@/Components/SortableHeader';
 import PdfPopupModal from '@/Components/PdfPopupModal';
+import UserAvatar from '@/Components/UserAvatar';
 
-const statusConfig: Record<string, { badge: string; icon: string; label: string }> = {
-    draft:    { badge: 'bg-surface-100 text-surface-600 border-surface-200', icon: 'fi-rr-disk', label: 'Draft' },
-    pending:  { badge: 'bg-amber-50 text-amber-700 border-amber-200', icon: 'fi-rr-clock', label: 'Pending' },
-    quoted:   { badge: 'bg-blue-50 text-blue-700 border-blue-200',   icon: 'fi-rr-check',  label: 'Quoted' },
-    rejected: { badge: 'bg-red-50 text-red-700 border-red-200',      icon: 'fi-rr-cross',  label: 'Rejected' },
+const statusConfig: Record<string, { badge: string; icon: string; label: string; dot: string }> = {
+    draft:    { badge: 'bg-surface-100 text-surface-600 border-surface-200', icon: 'fi-rr-disk', label: 'Draft',    dot: 'bg-surface-400' },
+    pending:  { badge: 'bg-amber-50 text-amber-700 border-amber-200', icon: 'fi-rr-clock', label: 'Pending',  dot: 'bg-amber-500' },
+    quoted:   { badge: 'bg-blue-50 text-blue-700 border-blue-200',   icon: 'fi-rr-check',  label: 'Quoted',   dot: 'bg-blue-500' },
+    rejected: { badge: 'bg-red-50 text-red-700 border-red-200',      icon: 'fi-rr-cross',  label: 'Rejected', dot: 'bg-red-500' },
 };
+
+/** How long is left on an RFQ still waiting for a quotation. `d` is dd/mm/yyyy. */
+function dueNote(d: string | null, status: string): { text: string; cls: string } | null {
+    if (!d || (status !== 'pending' && status !== 'draft')) return null;
+    const [dd, mm, yy] = d.split('/').map(Number);
+    if (!dd || !mm || !yy) return null;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(yy, mm - 1, dd).getTime() - today.getTime()) / 86400000);
+    if (days < 0)   return { text: `${-days} day${days === -1 ? '' : 's'} overdue`, cls: 'text-rose-600' };
+    if (days === 0) return { text: 'Due today', cls: 'text-amber-600' };
+    if (days <= 7)  return { text: `in ${days} day${days === 1 ? '' : 's'}`, cls: 'text-amber-600' };
+    return { text: `in ${days} days`, cls: 'text-surface-400' };
+}
 
 export default function RFQIndex({ rfqs, filters, customers }: any) {
     const [search, setSearch] = useState(filters?.search ?? '');
@@ -142,138 +156,99 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                 <thead>
                                     <tr>
                                         <SortableHeader label="RFQ #" column="id" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-24" />
-                                        <th className="w-32">Ref No.</th>
+                                        <th className="w-40">Ref No.</th>
                                         <SortableHeader label="Customer" column="customer_id" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} />
-                                        <th>Jobs</th>
-                                        <SortableHeader label="Required By" column="required_by" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-28" />
+                                        <SortableHeader label="Required By" column="required_by" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-32" />
+                                        <th className="w-52">Prepared By</th>
                                         <SortableHeader label="Status" column="status" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-28" />
-                                        <th className="w-32 text-right">Actions</th>
+                                        <th className="w-40 text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {rfqs.data.map((rfq: any) => {
                                         const st = statusConfig[rfq.status] ?? statusConfig.pending;
+                                        const due = dueNote(rfq.required_by, rfq.status);
                                         return (
-                                            <tr key={rfq.id} className="group">
+                                            <tr key={rfq.id} className="group transition-colors hover:bg-surface-50">
                                                 <td>
-                                                    <Link href={`/rfqs/${rfq.id}`} className="block">
-                                                        <div className="flex items-center gap-1.5 flex-wrap">
-                                                            <span className="font-mono text-sm font-bold text-brand-600 group-hover:underline">#{rfq.id}</span>
-                                                            {/* Nobody keyed this one in — it was created behind a direct quotation. */}
-                                                            {rfq.source === 'direct_quotation' && (
-                                                                <span title="Created automatically from a direct quotation"
-                                                                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 text-[9px] font-bold uppercase tracking-wider">
-                                                                    Direct
-                                                                </span>
-                                                            )}
-                                                            {/* Converted from a quotation request sent on the public website. */}
-                                                            {rfq.source === 'website' && (
-                                                                <span title="Converted from a quotation request on the website"
-                                                                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[9px] font-bold uppercase tracking-wider">
-                                                                    Website
-                                                                </span>
-                                                            )}
-                                                            {rfq.job_type === 'rnd' && (
-                                                                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[9px] font-bold uppercase tracking-wider">
-                                                                    R&amp;D
-                                                                </span>
-                                                            )}
+                                                    <Link href={`/rfqs/${rfq.id}`} className="font-mono text-sm font-bold text-brand-600 hover:underline">#{rfq.id}</Link>
+                                                    {/* Where it came from, when nobody keyed it in. */}
+                                                    {(rfq.source === 'direct_quotation' || rfq.source === 'website' || rfq.job_type === 'rnd') && (
+                                                        <div className="text-[10px] font-semibold uppercase tracking-wide text-surface-400 mt-0.5">
+                                                            {[rfq.source === 'direct_quotation' && 'Direct', rfq.source === 'website' && 'Website', rfq.job_type === 'rnd' && 'R&D'].filter(Boolean).join(' · ')}
                                                         </div>
-                                                    </Link>
+                                                    )}
                                                 </td>
                                                 <td>
                                                     {rfq.customer_ref_no ? (
-                                                        <span className="font-mono text-[11px] font-semibold text-surface-700">{rfq.customer_ref_no}</span>
+                                                        <span className="block max-w-[160px] break-words font-mono text-[11px] leading-snug text-surface-600" title={rfq.customer_ref_no}>{rfq.customer_ref_no}</span>
                                                     ) : (
                                                         <span className="text-xs text-surface-300">—</span>
                                                     )}
                                                 </td>
                                                 <td>
-                                                    <div className="min-w-0 max-w-[260px]">
-                                                        <div className="font-semibold text-surface-900 text-sm truncate" title={rfq.customer}>{rfq.customer}</div>
-                                                        <div className="flex items-center gap-1.5 text-[10px] text-surface-400 mt-0.5">
-                                                            <span>{rfq.item_count} item{rfq.item_count !== 1 && 's'}</span>
-                                                            {rfq.job_category && (
-                                                                <>
-                                                                    <span>·</span>
-                                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-[9px] font-semibold uppercase tracking-wide">
-                                                                        {rfq.job_category}
-                                                                    </span>
-                                                                </>
-                                                            )}
+                                                    <div className="min-w-0 max-w-[320px]">
+                                                        <Link href={`/rfqs/${rfq.id}`} className="block font-semibold text-surface-900 text-sm truncate hover:text-brand-700" title={rfq.customer}>{rfq.customer}</Link>
+                                                        <div className="text-xs text-surface-400 mt-0.5 truncate">
+                                                            {rfq.item_count} item{rfq.item_count !== 1 && 's'}
+                                                            {rfq.job_category && <> · <span className="capitalize">{String(rfq.job_category).toLowerCase()}</span></>}
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    {rfq.items_summary?.length ? (
-                                                        <div className="space-y-1">
-                                                            {rfq.items_summary.slice(0, 2).map((item: any, i: number) => (
-                                                                <div key={i} className="flex items-center gap-1.5 text-xs">
-                                                                    <span className="w-1.5 h-1.5 rounded-full bg-brand-400 shrink-0" />
-                                                                    <span className="text-surface-700 truncate max-w-[200px]" title={item.description}>{item.description}</span>
-                                                                    <span className="text-surface-400 shrink-0">×{item.quantity} {item.unit}</span>
-                                                                </div>
-                                                            ))}
-                                                            {rfq.item_count > 2 && (
-                                                                <div className="text-[10px] text-brand-600 font-semibold pl-3">+{rfq.item_count - 2} more items</div>
-                                                            )}
-                                                        </div>
-                                                    ) : (
-                                                        <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-50 border border-dashed border-surface-200 text-[11px] text-surface-400 italic">
-                                                            <i className="fi fi-rr-info text-[10px] leading-none" />
-                                                            Item details pending
-                                                        </div>
-                                                    )}
-                                                </td>
-                                                <td>
                                                     {rfq.required_by ? (
-                                                        <div className="flex items-center gap-1.5 text-xs text-surface-600">
-                                                            <i className="fi fi-rr-calendar text-surface-400 leading-none" />
-                                                            <span>{rfq.required_by}</span>
-                                                        </div>
+                                                        <>
+                                                            <div className="text-sm text-surface-700 tabular-nums">{rfq.required_by}</div>
+                                                            {due && <div className={`text-xs font-medium mt-0.5 ${due.cls}`}>{due.text}</div>}
+                                                        </>
                                                     ) : (
-                                                        <span className="text-xs text-surface-300 italic">No deadline</span>
+                                                        <span className="text-xs text-surface-300">—</span>
                                                     )}
                                                 </td>
                                                 <td>
-                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${st.badge}`}>
-                                                        <i className={`fi ${st.icon} text-[10px] leading-none`} />
+                                                    <div className="flex items-center gap-2.5 min-w-0" title={rfq.created_by_designation ? `${rfq.created_by} — ${rfq.created_by_designation}` : rfq.created_by}>
+                                                        <UserAvatar name={rfq.created_by} src={rfq.created_by_avatar} size="sm" />
+                                                        <div className="min-w-0">
+                                                            <div className="text-sm text-surface-800 truncate max-w-[150px]">{rfq.created_by}</div>
+                                                            <div className="text-xs text-surface-400 tabular-nums">{rfq.created_at}</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${st.badge}`}>
+                                                        <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
                                                         {st.label}
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <div className="flex items-center justify-end gap-1.5">
+                                                    <div className="flex items-center justify-end gap-1">
                                                         <Link href={`/rfqs/${rfq.id}`} title="View RFQ details"
-                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-surface-600 hover:bg-surface-100 hover:text-surface-800 transition-colors">
-                                                            <i className="fi fi-rr-eye text-sm leading-none" /> View
+                                                            className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-surface-600 hover:bg-surface-100 hover:text-surface-900 transition-colors">
+                                                            View
                                                         </Link>
                                                         {/* PDF preview temporarily hidden — re-enable when the export is finalised. */}
                                                         {false && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => openRfqPdf(rfq)}
-                                                                title="Preview PDF (download available inside)"
-                                                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors"
-                                                            >
-                                                                <i className="fi fi-rr-file-pdf text-sm leading-none" /> PDF
+                                                            <button type="button" onClick={() => openRfqPdf(rfq)} title="Preview PDF (download available inside)"
+                                                                className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 transition-colors">
+                                                                PDF
                                                             </button>
                                                         )}
                                                         {rfq.status === 'draft' && (
                                                             <>
                                                                 <Link href={`/rfqs/${rfq.id}/edit`} title="Continue this draft"
-                                                                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-white bg-brand-600 hover:bg-brand-500 transition-colors">
-                                                                    <i className="fi fi-rr-edit text-sm leading-none" /> Continue
+                                                                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-colors">
+                                                                    Continue
                                                                 </Link>
                                                                 <button type="button" onClick={() => deleteDraft(rfq)} title="Delete this draft"
-                                                                    className="inline-flex items-center justify-center p-1.5 rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors">
-                                                                    <i className="fi fi-rr-trash text-sm leading-none" />
+                                                                    className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-surface-400 hover:bg-red-50 hover:text-red-600 transition-colors">
+                                                                    <i className="fi fi-rr-trash text-xs leading-none" />
                                                                 </button>
                                                             </>
                                                         )}
                                                         {!rfq.has_quotation && rfq.status === 'pending' && (
                                                             <Link href={`/quotations/create?rfq_id=${rfq.id}`} title="Prepare quotation for this RFQ"
-                                                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-500 transition-colors">
-                                                                <i className="fi fi-rr-coins text-sm leading-none" /> Quote
+                                                                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors">
+                                                                Quote
                                                             </Link>
                                                         )}
                                                     </div>
@@ -324,7 +299,7 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                         {rfq.item_count > 2 && <div className="text-[10px] text-brand-600 font-semibold pl-2.5">+{rfq.item_count - 2} more</div>}
                                     </div>
                                     <div className="flex items-center justify-between text-[10px] text-surface-400 pt-2 border-t border-surface-100">
-                                        <span>{rfq.created_at} · {rfq.created_by}</span>
+                                        <span>Prepared by <span className="font-semibold text-surface-600">{rfq.created_by}</span> · {rfq.created_at}</span>
                                         {rfq.required_by && <span className="flex items-center gap-1"><i className="fi fi-rr-calendar leading-none" /> Due: {rfq.required_by}</span>}
                                     </div>
                                 </Link>

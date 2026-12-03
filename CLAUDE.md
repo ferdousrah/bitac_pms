@@ -154,6 +154,11 @@ holds forever, or the old colour survives the deploy.
 - Animations: `animate-fade-in` for page loads
 - Icons: use Lucide React for most icons; Flaticon classes (`fi fi-rr-*`) are also used in legacy code
 - Currency: `৳` for BDT, numbers formatted `toLocaleString('en-IN', { minimumFractionDigits: 2 })`
+- A person on a list: **`Components/UserAvatar`** (`name`, `src` = the user's `avatar_url`) — the
+  profile photo, the initial when there is none or the file fails to load. Used by Admin → Users and
+  the RFQ list's **Prepared By**. Don't hand-roll another initial badge.
+- Lists stay **calm** (BITAC, 2026-12-03, on the RFQ list: *"khub ginji lagtese"*): plain text over
+  chips and boxes, one coloured pill (status) per row, secondary facts as grey text under the main one.
 
 ## 🤖 Oli (AI Assistant) — The Showpiece Feature
 

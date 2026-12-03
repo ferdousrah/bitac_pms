@@ -73,6 +73,8 @@ class RfqController extends Controller
                 'status'          => $r->status,
                 'source'          => $r->source,
                 'created_by'      => $r->createdBy?->name ?? '—',
+                'created_by_designation' => $r->createdBy?->designation,
+                'created_by_avatar'      => $r->createdBy?->avatar_url,
                 'created_at'      => $r->created_at->format('d/m/Y'),
                 'has_quotation'   => $r->latestQuotation !== null,
                 'source'          => $r->source ?? 'staff',
