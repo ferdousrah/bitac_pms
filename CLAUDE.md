@@ -293,6 +293,11 @@ default. Head Office raising something for a Chattogram job, or a client writing
     (`POST admin/centers`) is `role:super-admin`.
   - ⚠️ **Admin → Roles, Branding and Chatbot settings are now `role:super-admin`** as well as their
     permission — branding is BITAC-wide, and whoever edits roles can give their own role anything.
+  - ⚠️ **A role name may carry brackets** (`RoleController::NAME_PATTERN`, 2026-12-03). The rule
+    allowed only letters/digits/`-`/`_`/space, so **every designation role — "Executive Engineer
+    (IED)", "Assistant Engineer (Shop)" … — refused to save** (reported from production: granting
+    `manage users` to Executive Engineer (IED) "did not save"). The error printed under the name at the
+    top while Update had been clicked at the bottom; the form now scrolls up on a refusal.
 - The user form has a **Centre** field: the super admin picks it (required, except for a role holding
   `view all centres` / super-admin, which may have none); a centre admin's is fixed. The list shows and
   filters by centre (super admin only).

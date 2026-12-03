@@ -23,10 +23,13 @@ export default function RoleCreateEdit({ role, grouped_permissions, assigned }: 
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        // The errors print under the name, at the top — the Update button the
+        // admin usually clicks is at the bottom, so a refusal looked like nothing.
+        const onError = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         if (isEdit) {
-            put(`/admin/roles/${role!.id}`);
+            put(`/admin/roles/${role!.id}`, { onError });
         } else {
-            post('/admin/roles');
+            post('/admin/roles', { onError });
         }
     };
 
@@ -112,7 +115,7 @@ export default function RoleCreateEdit({ role, grouped_permissions, assigned }: 
                                     autoFocus
                                 />
                                 <p className="form-hint">
-                                    Use lowercase letters, numbers, hyphens or underscores. This identifier will be used internally.
+                                    Letters, numbers, spaces, hyphens, underscores, dots and brackets — e.g. "Executive Engineer (IED)".
                                 </p>
                                 {errors.name && <p className="form-error">{errors.name}</p>}
                             </div>

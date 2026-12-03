@@ -14,6 +14,15 @@ class RoleController extends Controller
     /** Roles that should never be edited or deleted from the UI */
     private const PROTECTED_ROLES = ['super-admin', 'super_admin'];
 
+    /**
+     * ⚠️ Parentheses must be allowed: BITAC's designation roles carry their
+     * department in brackets — "Executive Engineer (IED)", "Assistant Engineer
+     * (Shop)". Without them every such role refused to save, and the error sat
+     * under the name field at the top while the admin had clicked Update at the
+     * bottom, so the save simply looked ignored.
+     */
+    private const NAME_PATTERN = '/^[a-z0-9\-_ ().]+$/i';
+
     public function index()
     {
         $roles = Role::with('permissions')
@@ -46,7 +55,7 @@ class RoleController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'          => ['required', 'string', 'max:100', 'unique:roles,name', 'regex:/^[a-z0-9\-_ ]+$/i'],
+            'name'          => ['required', 'string', 'max:100', 'unique:roles,name', 'regex:' . self::NAME_PATTERN],
             'permissions'   => 'array',
             'permissions.*' => 'string|exists:permissions,name',
         ]);
@@ -83,7 +92,7 @@ class RoleController extends Controller
         }
 
         $validated = $request->validate([
-            'name'          => ['required', 'string', 'max:100', 'regex:/^[a-z0-9\-_ ]+$/i', Rule::unique('roles', 'name')->ignore($role->id)],
+            'name'          => ['required', 'string', 'max:100', 'regex:' . self::NAME_PATTERN, Rule::unique('roles', 'name')->ignore($role->id)],
             'permissions'   => 'array',
             'permissions.*' => 'string|exists:permissions,name',
         ]);
