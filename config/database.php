@@ -59,6 +59,11 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            // Unset on production (its MySQL already runs in UTC). A local copy
+            // imported from a production dump sets DB_TIMEZONE=+00:00: the dump's
+            // TIMESTAMP columns are UTC, and a server in local time would read
+            // every one of them 6 hours late.
+            'timezone' => env('DB_TIMEZONE'),
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
