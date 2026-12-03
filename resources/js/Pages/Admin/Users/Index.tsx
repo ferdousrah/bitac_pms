@@ -187,9 +187,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                             </td>
                                             <td>
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                                                        {user.name?.charAt(0)?.toUpperCase()}
-                                                    </div>
+                                                    <UserAvatar user={user} size="sm" />
                                                     <div className="min-w-0">
                                                         <span className="block font-semibold text-surface-900">{user.name}</span>
                                                         {user.designation && (
@@ -299,9 +297,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                             rows.map((user: any) => (
                                 <div key={user.id} className="rounded-xl border border-surface-200 p-4 space-y-3">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
-                                            {user.name?.charAt(0)?.toUpperCase()}
-                                        </div>
+                                        <UserAvatar user={user} size="md" />
                                         <div className="min-w-0 flex-1">
                                             <div className="font-semibold text-surface-900 truncate">{user.name}</div>
                                             <div className="text-sm text-surface-500 truncate">{user.email}</div>
@@ -390,5 +386,22 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                 )}
             </div>
         </AppLayout>
+    );
+}
+
+/** The user's photo, or the first letter of the name when there is none (or it fails to load). */
+function UserAvatar({ user, size }: { user: { name?: string; avatar_url?: string | null }; size: 'sm' | 'md' }) {
+    const [broken, setBroken] = useState(false);
+    const box = size === 'sm' ? 'w-8 h-8 text-xs' : 'w-10 h-10 text-sm';
+    if (user.avatar_url && !broken) {
+        return (
+            <img src={user.avatar_url} alt={user.name ?? ''} onError={() => setBroken(true)}
+                className={`${box} rounded-full object-cover flex-shrink-0 ring-1 ring-surface-200`} />
+        );
+    }
+    return (
+        <div className={`${box} rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold flex-shrink-0`}>
+            {user.name?.charAt(0)?.toUpperCase()}
+        </div>
     );
 }

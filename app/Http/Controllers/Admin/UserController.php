@@ -145,6 +145,7 @@ class UserController extends Controller
                 'id'          => $u->id,
                 'name'        => $u->name,
                 'email'       => $u->email,
+                'avatar_url'  => $u->avatar_url,
                 'designation' => $u->designation,
                 'roles'       => $u->roles->pluck('name'),
                 'section'     => $u->section ? [
