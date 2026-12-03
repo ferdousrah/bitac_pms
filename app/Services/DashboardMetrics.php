@@ -143,10 +143,6 @@ class DashboardMetrics
 
         $pipeline = app(IedReportService::class)->pipeline($centre)['total'];
 
-        $target = collect(app(TargetAchievementService::class)->forYear($fy, $centre));
-        $targetSum   = (float) $target->sum('target');
-        $achievedSum = (float) $target->sum('achieved');
-
         // Orders received this month — dated by the customer's own work order,
         // valued at the quotation it was issued against (TargetAchievementService's rule).
         $orders = DB::table('work_orders')
@@ -171,12 +167,38 @@ class DashboardMetrics
             'pipeline_jobs'    => $pipeline['jobs'],
             'pipeline_value'   => $pipeline['value'],
             'pipeline_oldest'  => $pipeline['oldest_days'],
-            'target'           => [
-                'year'     => $fy,
-                'target'   => round($targetSum, 2),
-                'achieved' => round($achievedSum, 2),
-                'percent'  => $targetSum > 0 ? round($achievedSum / $targetSum * 100, 1) : null,
-            ],
+            'target'           => $this->target(),
+        ];
+    }
+
+    /**
+     * The year's Target vs Achievement for the viewer's centre (all centres when
+     * none is active): totals, where the year should be by now if the target were
+     * met evenly, the month-by-month figures and, when several centres are in
+     * view, each one. Kept apart from money() because more people see it —
+     * IED, PCD and the centre head as well as whoever sees the money.
+     */
+    public function target(): array
+    {
+        $centre  = self::currentCentre();
+        $fy      = FinancialYear::current();
+        $targets = app(TargetAchievementService::class);
+        $rows    = collect($targets->forYear($fy, $centre));
+        $months  = $targets->monthly($fy, $centre);
+        $expected    = (float) (collect($months)->where('future', false)->last()['cum_target'] ?? 0);
+        $targetSum   = (float) $rows->sum('target');
+        $achievedSum = (float) $rows->sum('achieved');
+
+        return [
+            'year'     => $fy,
+            'target'   => round($targetSum, 2),
+            'achieved' => round($achievedSum, 2),
+            'percent'  => $targetSum > 0 ? round($achievedSum / $targetSum * 100, 1) : null,
+            'work_orders' => (int) $rows->sum('work_orders'),
+            'expected_by_now' => round($expected, 2),
+            'months'   => $months,
+            // Every centre side by side — only when the viewer sees more than one.
+            'centres'  => $rows->count() > 1 ? $rows->values()->all() : [],
         ];
     }
 

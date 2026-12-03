@@ -2,6 +2,7 @@ import AppLayout from '@/Layouts/AppLayout';
 import { Link } from '@inertiajs/react';
 import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import { motion } from 'motion/react';
+import TargetAchievementCard from '@/Components/Dashboard/TargetAchievementCard';
 import {
     AreaChart, Area, BarChart, Bar, LineChart, Line,
     PieChart, Pie, Cell, Sector,
@@ -395,7 +396,7 @@ function CustomDonut({ data, total, activeIdx, progress, onSliceClick }: DonutPr
 }
 
 /* ─── Main Dashboard ────────────────────────────────────────────── */
-export default function DashboardIndex({ stats, stages = [], waiting = [], money = null, recentWorkOrders, charts }: any) {
+export default function DashboardIndex({ stats, stages = [], waiting = [], money = null, target = null, recentWorkOrders, charts }: any) {
     // Pie click-to-explode state. -1 means none active.
     const [activePieIdx, setActivePieIdx] = useState<number>(-1);
     // The slice that is *currently being rendered* as active — kept around
@@ -530,30 +531,17 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                     </div>
                 </div>
 
-                {/* ── Business: target, orders, pipeline, collection ── */}
+                {/* ── Target vs Achievement: the year's figure and its months ── */}
+                {target && <TargetAchievementCard t={target} />}
+
+                {/* ── Business: orders, pipeline, collection ── */}
                 {money && (
                     <div className="card animate-fade-in">
-                        <div className="card-header flex items-center justify-between gap-3 flex-wrap">
-                            <div>
-                                <h3 className="text-sm font-bold text-surface-800">Business — FY {money.target.year}</h3>
-                                <p className="text-xs text-surface-400 mt-0.5">From IED Reports, Receivables and the bills — the same figures those pages show</p>
-                            </div>
-                            <Link href="/ied/reports?view=target" className="text-xs font-semibold text-brand-600 hover:text-brand-800">Target vs Achievement →</Link>
+                        <div className="card-header">
+                            <h3 className="text-sm font-bold text-surface-800">Business</h3>
+                            <p className="text-xs text-surface-400 mt-0.5">From IED Reports, Receivables and the bills — the same figures those pages show</p>
                         </div>
-                        <div className="card-body space-y-5">
-                            <div>
-                                <div className="flex items-baseline justify-between gap-3 flex-wrap text-sm">
-                                    <span className="text-surface-600">Work orders received <b className="text-surface-900">{fmtTk(money.target.achieved)}</b>
-                                        {money.target.target > 0 && <> of target <b className="text-surface-900">{fmtTk(money.target.target)}</b></>}</span>
-                                    <span className="font-bold tabular-nums text-surface-900">
-                                        {money.target.percent !== null ? `${money.target.percent}%` : 'No target set'}
-                                    </span>
-                                </div>
-                                <div className="mt-2 h-2.5 rounded-full bg-surface-100 overflow-hidden">
-                                    <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-all"
-                                        style={{ width: `${Math.min(100, money.target.percent ?? 0)}%` }} />
-                                </div>
-                            </div>
+                        <div className="card-body">
                             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
                                 {[
                                     { label: 'Orders this month', value: fmtTk(money.orders_month), sub: `${money.orders_month_count} work order${money.orders_month_count === 1 ? '' : 's'}`, href: '/ied/reports?view=target' },

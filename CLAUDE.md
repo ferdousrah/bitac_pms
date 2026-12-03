@@ -2078,6 +2078,19 @@ three windows meet exactly, with no gap or overlap (verified day by day across f
   `.all`, plus `.nomoney`) — one key would show the first viewer's figures to the next.
 - Verified on a copy of production: 13 checks (stages, money gated, Dhaka sees 64 machines, guest → sign
   in, shop engineer 403, management 200) and both pages looked at in a browser.
+- **Target vs Achievement card** (2026-12-03, `Components/Dashboard/TargetAchievementCard.tsx`, above
+  Business). ⚠️ **Wider than the money** (BITAC: IED, PCD and the centre head all see it): its own
+  `target` prop from `DashboardMetrics::target()`, for money viewers **or** `view rfqs` / `view pcd-inbox` /
+  `review pcd-inbox` / `head notes`. "Full report →" only for `view rfqs` / `view all centres` (who can
+  open IED Reports) — PCD and the centre head get the card without the link. It shows a % ring, Achieved / Target / Remaining, **Expected by end of {month}**
+  and **Ahead of / Behind plan**, and a **running-total line chart** — the target climbing evenly
+  to the year's figure (dashed) and what was achieved up to this month (solid, ends at the current month;
+  bars were tried first and the tiny achieved figure vanished beside twelve tall target bars), its last point labelled with the figure and %, and an **Against target / Achieved only** switch —
+  against a ৳10 crore target a few lakh lies flat on the axis, so the second view puts the achievement on
+  its own scale (each month's orders as bars + the running total), plus one bar per centre when the viewer sees several. Figures from
+  **`TargetAchievementService::monthly()`** — the same work orders and dates as `forYear()`; the year's
+  target is spread evenly over the FY's months (12, or 9 in 2027-28), the last month taking the rounding,
+  so the months sum to the year exactly. "Full report →" opens IED Reports' target tab.
 
 ## ☠️ Nobody deletes a staff account that has worked (2026-10-06)
 

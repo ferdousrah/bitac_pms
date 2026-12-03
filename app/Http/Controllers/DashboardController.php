@@ -28,6 +28,20 @@ class DashboardController extends Controller
         $seesMoney = $user->can('view payments') || $user->can('view reports') || $user->can('view all centres');
         $money     = $seesMoney ? $metrics->money() : null;
 
+        // Target vs Achievement is wider than the money: IED and PCD work to it,
+        // and the centre head answers for it. The figure is the year's orders,
+        // not receivables or anyone's account.
+        $seesTarget = $seesMoney
+            || $user->can('view rfqs') || $user->can('view pcd-inbox') || $user->can('review pcd-inbox')
+            || $user->can('head notes');
+        $target = $seesTarget
+            ? ($money['target'] ?? $metrics->target()) + [
+                // The full report is IED's; a PCD engineer or the centre head
+                // without IED access is not handed a link that 403s.
+                'report_url' => ($user->can('view rfqs') || $user->can('view all centres')) ? '/ied/reports?view=target' : null,
+            ]
+            : null;
+
         // ── Recent Work Orders ────────────────────────────────────────
         $recentWorkOrders = WorkOrder::with([
             'product', 'customer', 'operationSheets.steps', 'sections.section',
@@ -132,6 +146,7 @@ class DashboardController extends Controller
             'stages'           => $stages,
             'waiting'          => $metrics->waitingFor($user),
             'money'            => $money,
+            'target'           => $target,
             'recentWorkOrders' => $recentWorkOrders,
             'userRole'         => $user->getRoleNames()->first(),
             'charts'           => [

@@ -82,6 +82,64 @@ class TargetAchievementService
     }
 
     /**
+     * The year month by month: each month's share of the target (the target
+     * spread evenly over the months of the year — a nine-month 2027-28 splits
+     * nine ways) beside what was received that month, plus running totals.
+     * Same rules as forYear(), so the months add up to its figure exactly.
+     *
+     * @return array<int, array{month:string, label:string, target:float, achieved:float, cum_target:float, cum_achieved:float, current:bool, future:bool}>
+     */
+    public function monthly(string $financialYear, ?int $centerId = null): array
+    {
+        [$start, $end] = FinancialYear::range($financialYear);
+
+        $target = (float) CenterTarget::where('financial_year', $financialYear)
+            ->when($centerId, fn ($q) => $q->where('center_id', $centerId))
+            ->sum('target_amount');
+
+        $byMonth = DB::table('work_orders')
+            ->join('quotations', 'quotations.id', '=', 'work_orders.quotation_id')
+            ->whereNotIn('work_orders.status', self::EXCLUDED_STATUSES)
+            ->whereBetween(
+                DB::raw('COALESCE(work_orders.customer_wo_date, DATE(work_orders.created_at))'),
+                [$start->toDateString(), $end->toDateString()]
+            )
+            ->when($centerId, fn ($q) => $q->where('work_orders.center_id', $centerId))
+            ->groupBy('ym')
+            ->selectRaw("DATE_FORMAT(COALESCE(work_orders.customer_wo_date, DATE(work_orders.created_at)), '%Y-%m') as ym, SUM(quotations.total_amount) as amount")
+            ->pluck('amount', 'ym');
+
+        $months = [];
+        // ⚠️ range() returns CarbonImmutable — the step must be assigned.
+        for ($m = $start->startOfMonth(); $m->lte($end); $m = $m->addMonth()) {
+            $months[] = $m;
+        }
+        $n     = count($months);
+        $share = $n ? round($target / $n, 2) : 0;
+        $now   = now()->format('Y-m');
+
+        $cumT = 0.0; $cumA = 0.0;
+        return array_map(function ($m, $i) use ($byMonth, $share, $n, $target, $now, &$cumT, &$cumA) {
+            $ym = $m->format('Y-m');
+            $achieved = (float) ($byMonth[$ym] ?? 0);
+            // The last month takes the rounding remainder, so the months add up
+            // to the year's target to the paisa.
+            $share = $i === $n - 1 ? round($target - $share * ($n - 1), 2) : $share;
+            $cumT += $share; $cumA += $achieved;
+            return [
+                'month'        => $ym,
+                'label'        => $m->format('M'),
+                'target'       => round($share, 2),
+                'achieved'     => round($achieved, 2),
+                'cum_target'   => round($cumT, 2),
+                'cum_achieved' => round($cumA, 2),
+                'current'      => $ym === $now,
+                'future'       => $ym > $now,
+            ];
+        }, $months, array_keys($months));
+    }
+
+    /**
      * The work orders behind one centre's achievement — so a figure can always
      * be traced back to the documents that make it up.
      */
