@@ -2200,6 +2200,28 @@ three windows meet exactly, with no gap or overlap (verified day by day across f
 - A sector **already attached to customers is deactivated, not deleted** — deleting would blank their classification and skew past reports. An unused one deletes outright.
 - The reporting shape this exists for: `customers` LEFT JOIN `sectors`, grouped by `COALESCE(customer_type,'unspecified')` and sector name.
 
+## ⏭ An approval chain is decided IN ORDER (2026-12-03)
+> Reported from production, Quotation #42: Checked By (Md Rakib Hassan) had not approved, yet it sat on
+> **both** his and the Approved By officer's Approvals list.
+
+- ⚠️ **Nothing enforced the order on quotations or cost estimates.** Submission notified **every**
+  approver; My Approvals listed every pending row; the quotation / estimate page gave Approve to anyone
+  with a pending row; and approve / reject / request changes / forward looked up "a pending row of
+  mine" — so the Approved By officer could pass a document nobody had checked. (Work orders already had
+  the rule — `WorkOrderApprovalService::blockerFor`.)
+- **`App\Support\ApprovalTurn::apply($query, $table)`** is the one rule: a row is on turn when its
+  `level` is the **lowest still pending** on its document. Scopes **`QuotationApproval::onTurn()`** /
+  **`CostEstimateApproval::onTurn()`**; works on `DB::table()` too (the dashboard).
+- Applied to: both show pages' `canApprove`, every approve / reject / request-changes / forward lookup,
+  the submit notification (**only level 1 is told**), My Approvals' Pending tab + count, and the
+  dashboard's *Waiting for you*. **After a level approves, the next level is notified** ("… was
+  approved by X and now needs your approval") — that is the only time they hear of it.
+- ⚠️ **My Approvals' own Approve / Reject wrote the row directly** — no turn, no signature, no next-level
+  notice, no revision history. `PendingApprovalsController` now hands the decision to
+  `QuotationController@approve|reject` / `CostEstimateController@approveEstimate|rejectEstimate`, so a
+  decision from the list is the same act as one on the page.
+- Verified on a copy of production (Q42, rolled back), 13 checks.
+
 ## ✅ Approval Cycle Labels — Cost Estimate & Quotation (2026-07)
 
 - **Work cycle:** the doc is **Prepared By** its creator (NOT an approver), then the chain runs — **first approver = "Checked By"**, **last approver = "Approved By"**, any in-between = "Reviewer N". Single approver = just "Approved By".

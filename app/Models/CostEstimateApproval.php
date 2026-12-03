@@ -17,6 +17,12 @@ class CostEstimateApproval extends Model
     }
 
     public function costEstimate() { return $this->belongsTo(CostEstimate::class); }
+
+    /** Only the rows whose turn it is — the lowest pending level of their estimate. */
+    public function scopeOnTurn($query)
+    {
+        return \App\Support\ApprovalTurn::apply($query, 'cost_estimate_approvals');
+    }
     public function approver()     { return $this->belongsTo(User::class, 'approver_id'); }
 
     /**

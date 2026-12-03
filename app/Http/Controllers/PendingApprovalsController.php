@@ -20,6 +20,9 @@ class PendingApprovalsController extends Controller
         $qQuery = QuotationApproval::with(['quotation.customer', 'quotation.rfq.items.product', 'quotation.createdBy'])
             ->where('approver_id', $userId);
         if ($tab !== 'all') $qQuery->where('status', $tab);
+        // ⚠️ A chain is decided in order — a later level does not see the
+        // document until every level before it has approved.
+        if ($tab === 'pending') $qQuery->onTurn();
         if ($search) {
             $qQuery->whereHas('quotation', fn($q) => $q->where('id', 'like', "%{$search}%")
                 ->orWhereHas('customer', fn($c) => $c->where('name', 'like', "%{$search}%")));
@@ -50,6 +53,7 @@ class PendingApprovalsController extends Controller
         $ceQuery = CostEstimateApproval::with(['costEstimate.customer', 'costEstimate.createdBy'])
             ->where('approver_id', $userId);
         if ($tab !== 'all') $ceQuery->where('status', $tab);
+        if ($tab === 'pending') $ceQuery->onTurn();
         if ($search) {
             $ceQuery->whereHas('costEstimate', fn($q) => $q->where('estimate_no', 'like', "%{$search}%")
                 ->orWhere('job_name', 'like', "%{$search}%")
@@ -85,8 +89,8 @@ class PendingApprovalsController extends Controller
 
         // Counts
         $counts = [
-            'pending'  => QuotationApproval::where('approver_id', $userId)->where('status', 'pending')->count()
-                        + CostEstimateApproval::where('approver_id', $userId)->where('status', 'pending')->count(),
+            'pending'  => QuotationApproval::where('approver_id', $userId)->where('status', 'pending')->onTurn()->count()
+                        + CostEstimateApproval::where('approver_id', $userId)->where('status', 'pending')->onTurn()->count(),
             'approved' => QuotationApproval::where('approver_id', $userId)->where('status', 'approved')->count()
                         + CostEstimateApproval::where('approver_id', $userId)->where('status', 'approved')->count(),
             'rejected' => QuotationApproval::where('approver_id', $userId)->where('status', 'rejected')->count()
@@ -110,44 +114,29 @@ class PendingApprovalsController extends Controller
         ]);
     }
 
-    // ── Quotation Approval Actions ──
+    // ── Actions ──
+    // ⚠️ These used to write the approval row themselves — with no turn order,
+    // no signature, no notice to the next level and no revision history. They
+    // now hand the decision to the document's own approve / reject, so a
+    // decision taken from this list is the same act as one taken on the page.
+
     public function approve(Request $request, QuotationApproval $approval)
     {
-        abort_unless($approval->approver_id === auth()->id() && $approval->status === 'pending', 403);
-        $approval->update(['status' => 'approved', 'remarks' => $request->input('remarks'), 'approved_at' => now()]);
-        if ($approval->quotation->approvals()->where('status', '!=', 'approved')->doesntExist()) {
-            $approval->quotation->update(['status' => 'approved']);
-        }
-        return back()->with('success', 'Quotation approved.');
+        return app(QuotationController::class)->approve($request, $approval->quotation);
     }
 
     public function reject(Request $request, QuotationApproval $approval)
     {
-        abort_unless($approval->approver_id === auth()->id() && $approval->status === 'pending', 403);
-        $request->validate(['remarks' => 'required|string|max:500']);
-        $approval->update(['status' => 'rejected', 'remarks' => $request->input('remarks'), 'approved_at' => now()]);
-        $approval->quotation->update(['status' => 'rejected']);
-        return back()->with('success', 'Quotation rejected.');
+        return app(QuotationController::class)->reject($request, $approval->quotation);
     }
 
-    // ── Cost Estimate Approval Actions ──
     public function approveEstimate(Request $request, CostEstimateApproval $approval)
     {
-        abort_unless($approval->approver_id === auth()->id() && $approval->status === 'pending', 403);
-        $approval->update(['status' => 'approved', 'remarks' => $request->input('remarks'), 'acted_at' => now()]);
-        $ce = $approval->costEstimate;
-        if ($ce->approvals()->where('status', '!=', 'approved')->doesntExist()) {
-            $ce->update(['approval_status' => 'approved', 'status' => 'finalized']);
-        }
-        return back()->with('success', 'Estimate approved.');
+        return app(CostEstimateController::class)->approveEstimate($request, $approval->costEstimate);
     }
 
     public function rejectEstimate(Request $request, CostEstimateApproval $approval)
     {
-        abort_unless($approval->approver_id === auth()->id() && $approval->status === 'pending', 403);
-        $request->validate(['remarks' => 'required|string|max:500']);
-        $approval->update(['status' => 'rejected', 'remarks' => $request->input('remarks'), 'acted_at' => now()]);
-        $approval->costEstimate->update(['approval_status' => 'rejected']);
-        return back()->with('success', 'Estimate rejected.');
+        return app(CostEstimateController::class)->rejectEstimate($request, $approval->costEstimate);
     }
 }

@@ -591,7 +591,7 @@ class QuotationController extends Controller
             $rfq->update(['status' => 'quoted']);
 
             // Notify approvers
-            $approverIds = $quotation->approvals()->pluck('approver_id')->toArray();
+            $approverIds = $quotation->approvals()->onTurn()->pluck('approver_id')->toArray();
             if (!empty($approverIds)) {
                 NotifyService::send($approverIds, 'approval_needed', 'Quotation Awaiting Approval',
                     "Quotation #{$quotation->id} (৳" . number_format($quotation->total_amount) . ") needs your approval",
@@ -972,6 +972,7 @@ class QuotationController extends Controller
         $pendingApproval = $quotation->approvals()
             ->where('approver_id', $user->id)
             ->where('status', 'pending')
+            ->onTurn()
             ->exists();
 
         // Build the revision chain (all versions)
@@ -1311,7 +1312,7 @@ class QuotationController extends Controller
             Rfq::where('id', $quotation->rfq_id)->update(['status' => 'quoted']);
         }
 
-        $approverIds = $quotation->approvals()->pluck('approver_id')->toArray();
+        $approverIds = $quotation->approvals()->onTurn()->pluck('approver_id')->toArray();
         if (!empty($approverIds)) {
             NotifyService::send($approverIds, 'approval_needed', 'Quotation Awaiting Approval',
                 "Quotation #{$quotation->id} (৳" . number_format($quotation->total_amount) . ") needs your approval",
@@ -1330,6 +1331,7 @@ class QuotationController extends Controller
         // the original step.
         $approval = $quotation->approvals()
             ->where('status', 'pending')
+            ->onTurn()
             ->where(function ($q) {
                 $q->where('approver_id', auth()->id())
                   ->orWhere('forwarded_to_user_id', auth()->id());
@@ -1389,6 +1391,18 @@ class QuotationController extends Controller
             );
         }
 
+        // The chain moves on: whoever is next was not told at submission (only
+        // the first level is), so this is the moment they hear about it.
+        if (! $allApproved) {
+            $nextIds = $quotation->approvals()->where('status', 'pending')->onTurn()->pluck('approver_id')->all();
+            if ($nextIds) {
+                NotifyService::send($nextIds, 'approval_needed', 'Quotation Awaiting Approval',
+                    "Quotation #{$quotation->id} (৳" . number_format($quotation->total_amount) . ") was approved by "
+                    . auth()->user()->name . " and now needs your approval",
+                    "/quotations/{$quotation->id}", 'fi-rr-shield-check', 'amber');
+            }
+        }
+
         app(\App\Services\RevisionTracker::class)->trackQuotation(
             $quotation->fresh(),
             'approved',
@@ -1415,6 +1429,7 @@ class QuotationController extends Controller
         $approval = $quotation->approvals()
             ->where('approver_id', auth()->id())
             ->where('status', 'pending')
+            ->onTurn()
             ->first();
 
         if (!$approval) {
@@ -1516,6 +1531,7 @@ class QuotationController extends Controller
     {
         $approval = $quotation->approvals()
             ->where('status', 'pending')
+            ->onTurn()
             ->where(function ($q) {
                 $q->where('approver_id', auth()->id())
                   ->orWhere('forwarded_to_user_id', auth()->id());
@@ -1577,6 +1593,7 @@ class QuotationController extends Controller
         $approval = $quotation->approvals()
             ->where('approver_id', auth()->id())
             ->where('status', 'pending')
+            ->onTurn()
             ->first();
 
         if (!$approval) {

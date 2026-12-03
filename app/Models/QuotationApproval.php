@@ -20,6 +20,12 @@ class QuotationApproval extends Model
         ];
     }
 
+    /** Only the rows whose turn it is — the lowest pending level of their quotation. */
+    public function scopeOnTurn($query)
+    {
+        return \App\Support\ApprovalTurn::apply($query, 'quotation_approvals');
+    }
+
     public function forwardedTo()
     {
         return $this->belongsTo(User::class, 'forwarded_to_user_id');

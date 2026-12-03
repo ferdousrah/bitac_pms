@@ -237,6 +237,7 @@ class CostEstimateController extends Controller
         $pendingApproval = $costEstimate->approvals()
             ->where('approver_id', $user->id)
             ->where('status', 'pending')
+            ->onTurn()
             ->exists();
 
         $estimate = $this->serializeEstimate($costEstimate);
@@ -384,7 +385,7 @@ class CostEstimateController extends Controller
         $costEstimate->update(['approval_status' => 'pending_approval', 'approval_batch' => null]);
 
         // Notify approvers
-        $ids = $costEstimate->approvals()->pluck('approver_id')->toArray();
+        $ids = $costEstimate->approvals()->onTurn()->pluck('approver_id')->toArray();
         if (!empty($ids)) {
             \App\Services\NotifyService::send($ids, 'estimate_approval', 'Cost Estimate Needs Approval',
                 "Estimate {$costEstimate->estimate_no} (৳" . number_format((float) $costEstimate->grand_total) . ") needs your approval",
@@ -446,6 +447,7 @@ class CostEstimateController extends Controller
         // One notification for the job, not one per part.
         $first = $submittable->first();
         $ids = \App\Models\CostEstimateApproval::whereIn('cost_estimate_id', $submittable->pluck('id'))
+            ->onTurn()
             ->pluck('approver_id')->unique()->values()->all();
         if (!empty($ids)) {
             $jobName = $rfqItem->job_description ?: "Job #{$rfqItem->id}";
@@ -484,6 +486,7 @@ class CostEstimateController extends Controller
             $approval = $target->approvals()
                 ->where('approver_id', auth()->id())
                 ->where('status', 'pending')
+                ->onTurn()
                 ->first();
 
             // Skip siblings this approver has already actioned rather than
@@ -537,6 +540,18 @@ class CostEstimateController extends Controller
             return back()->with('error', 'No pending approval found for you on this estimate. It may have already been actioned.');
         }
 
+        // The chain moves on: the next level was not told at submission (only
+        // the first is), so tell them now — once for the whole batch.
+        $nextIds = \App\Models\CostEstimateApproval::whereIn('cost_estimate_id', $targets->pluck('id'))
+            ->where('status', 'pending')->onTurn()
+            ->pluck('approver_id')->unique()->values()->all();
+        if ($nextIds) {
+            \App\Services\NotifyService::send($nextIds, 'estimate_approval', 'Cost Estimate Needs Approval',
+                "Estimate {$costEstimate->estimate_no} was approved by " . auth()->user()->name
+                . ($done > 1 ? " (with {$done} part estimates)" : '') . " and now needs your approval",
+                "/cost-estimates/{$costEstimate->id}", 'fi-rr-calculator', 'amber');
+        }
+
         return back()->with('success', $done > 1
             ? "Job approved — {$done} part estimates."
             : 'Estimate approved.');
@@ -558,6 +573,7 @@ class CostEstimateController extends Controller
             $approval = $target->approvals()
                 ->where('approver_id', auth()->id())
                 ->where('status', 'pending')
+                ->onTurn()
                 ->first();
 
             if (!$approval) continue;
@@ -621,6 +637,7 @@ class CostEstimateController extends Controller
             $approval = $target->approvals()
                 ->where('approver_id', auth()->id())
                 ->where('status', 'pending')
+                ->onTurn()
                 ->first();
 
             if (!$approval) continue;

@@ -298,11 +298,12 @@ class DashboardMetrics
             if ($n > 0) $items[] = compact('label', 'href', 'icon') + ['count' => $n];
         };
 
-        $add('Quotations to approve', DB::table('quotation_approvals')
+        // Only what is on this person's turn — a later level waits for the earlier one.
+        $add('Quotations to approve', \App\Support\ApprovalTurn::apply(DB::table('quotation_approvals'), 'quotation_approvals')
             ->where('status', 'pending')
             ->where(fn ($q) => $q->where('approver_id', $user->id)->orWhere('forwarded_to_user_id', $user->id))->count(),
             '/approvals', 'fi-rr-stamp');
-        $add('Cost estimates to approve', DB::table('cost_estimate_approvals')
+        $add('Cost estimates to approve', \App\Support\ApprovalTurn::apply(DB::table('cost_estimate_approvals'), 'cost_estimate_approvals')
             ->where('status', 'pending')->where('approver_id', $user->id)->count(),
             '/approvals?type=estimate', 'fi-rr-calculator');
 
