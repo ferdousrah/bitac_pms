@@ -463,29 +463,54 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                 </div>
 
                 {/* ── Waiting for you ── */}
-                {waiting.length > 0 && (
-                    <div className="card animate-fade-in">
-                        <div className="card-header flex items-center justify-between">
-                            <div>
-                                <h3 className="text-sm font-bold text-surface-800">Waiting for you</h3>
-                                <p className="text-xs text-surface-400 mt-0.5">What needs your action now</p>
-                            </div>
-                            <span className="badge badge-amber">{waiting.reduce((s: number, w: any) => s + w.count, 0)}</span>
-                        </div>
-                        <div className="card-body grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-                            {waiting.map((w: any) => (
-                                <Link key={w.label} href={w.href}
-                                    className="flex items-center gap-3 rounded-xl border border-surface-200 px-3.5 py-3 hover:border-brand-300 hover:bg-brand-50/40 transition-colors">
-                                    <span className="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
-                                        <i className={`fi ${w.icon} text-sm leading-none`} />
+                {waiting.length > 0 && (() => {
+                    const total = waiting.reduce((s: number, w: any) => s + w.count, 0);
+                    return (
+                        // Amber panel, not a plain card: this is the one section on the
+                        // page that asks the reader to DO something, so it must not read
+                        // like the figures around it.
+                        <div className="relative overflow-hidden rounded-2xl border border-amber-300 bg-gradient-to-br from-amber-50 via-white to-brand-50 shadow-sm animate-fade-in">
+                            <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-amber-400 to-brand-500" />
+                            <div className="flex flex-wrap items-center justify-between gap-3 pl-6 pr-5 py-4 border-b border-amber-200/70">
+                                <div className="flex items-center gap-3.5">
+                                    <span className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30 shrink-0">
+                                        <i className="fi fi-rr-bell text-lg leading-none" />
+                                        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+                                            <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                                            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500 ring-2 ring-white" />
+                                        </span>
                                     </span>
-                                    <span className="flex-1 min-w-0 text-sm font-medium text-surface-700">{w.label}</span>
-                                    <span className="text-lg font-bold tabular-nums text-surface-900">{w.count}</span>
-                                </Link>
-                            ))}
+                                    <div>
+                                        <h3 className="text-base font-bold text-surface-900">Waiting for you</h3>
+                                        <p className="text-xs text-surface-600 mt-0.5">
+                                            {total} {total === 1 ? 'item needs' : 'items need'} your action — click one to open it
+                                        </p>
+                                    </div>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 text-white px-3.5 py-1 text-sm font-bold tabular-nums shadow-sm">
+                                    {total} pending
+                                </span>
+                            </div>
+                            <div className="pl-6 pr-5 py-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                                {waiting.map((w: any) => (
+                                    <Link key={w.label} href={w.href}
+                                        className="group flex items-center gap-3 rounded-xl bg-white border border-amber-200 px-4 py-3.5 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-brand-300 transition-all">
+                                        <span className="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                                            <i className={`fi ${w.icon} text-base leading-none`} />
+                                        </span>
+                                        <span className="flex-1 min-w-0">
+                                            <span className="block text-sm font-semibold text-surface-800 leading-snug">{w.label}</span>
+                                            <span className="block text-xs font-medium text-brand-600 mt-0.5">Open →</span>
+                                        </span>
+                                        <span className="min-w-[2.5rem] h-10 px-2 rounded-lg bg-amber-500 text-white text-lg font-bold tabular-nums flex items-center justify-center shadow-sm">
+                                            {w.count}
+                                        </span>
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                )}
+                    );
+                })()}
 
                 {/* ── Job flow: where every open job is ── */}
                 <div className="card animate-fade-in">
