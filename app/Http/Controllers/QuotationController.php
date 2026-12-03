@@ -2560,17 +2560,26 @@ HTML;
         // no rows, and acceptance behaves as it always did.
         app(\App\Services\WorkOrderApprovalService::class)->createApprovalChain($workOrder);
 
-        // Notify IED officers — they're the gate before PCD now.
-        NotifyService::toPermission(
-            'view rfqs',
-            'work_order_pending_ied_review',
-            'New Work Order — IED review required',
-            "WO {$woNumber} from Quotation #{$quotation->id} ({$quotation->customer?->name}) is awaiting IED acceptance.",
-            "/ied/work-orders/{$workOrder->id}",
-            'fi-rr-paper-plane',
-            'brand',
-            centerId: $workOrder->center_id,
-        );
+        // Who is told: with an acceptance chain, only its first level — the
+        // rest hear when it reaches them. With no chain anyone at IED accepts,
+        // so IED is told, as before.
+        $woTitle = 'New Work Order — IED review required';
+        $woBody  = "WO {$woNumber} from Quotation #{$quotation->id} ({$quotation->customer?->name}) is awaiting IED acceptance.";
+        if ($first = $workOrder->pendingApproval()) {
+            NotifyService::send([$first->approver_id], 'work_order_pending_ied_review', $woTitle, $woBody,
+                "/ied/work-orders/{$workOrder->id}", 'fi-rr-paper-plane', 'brand');
+        } else {
+            NotifyService::toPermission(
+                'view rfqs',
+                'work_order_pending_ied_review',
+                $woTitle,
+                $woBody,
+                "/ied/work-orders/{$workOrder->id}",
+                'fi-rr-paper-plane',
+                'brand',
+                centerId: $workOrder->center_id,
+            );
+        }
 
         return redirect()
             ->route('ied.work-orders.show', $workOrder)

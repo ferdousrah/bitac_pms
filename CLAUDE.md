@@ -1991,6 +1991,11 @@ three windows meet exactly, with no gap or overlap (verified day by day across f
 - Only the approver whose level is pending may accept **or reject**. The handoff to PCD (notes, `pcd_pending`, the PCD + customer notifications) runs **only when the last level approves**. A rejection stamps that step, deletes the pending levels below it, cancels the WO and reopens the quotation — as before.
 - ⚠️ The unique on the settings table is now **`(center_id, document_type, level)`** (`qas_center_doc_level_unique`) — without the type, a work-order level 1 would collide with a quotation level 1 at the same centre. `center_id` stays leftmost so it still backs the centre foreign key. `ApprovalChainController::destroy` re-sequences **within one document type**, or deleting a quotation step would renumber the work-order chain.
 - The inbox Show page renders the chain with each step's state, badges the viewer's own row, and disables Accept/Reject with the reason when it is not their turn.
+- ⚠️ **Who is told follows the chain too** (2026-12-03): issuing a WO used to notify everyone with `view rfqs`, and
+  the dashboard's *Work orders to accept* counted every `ied_pending` job for all of IED — so a job only
+  Anisuzzaman could accept sat on Rakib's "Waiting for you" as well. Now, **with a chain**, only the
+  lowest pending level is notified and counted, and the next level is notified when the one before
+  accepts; **with no chain**, IED is told and counts it, as before.
 
 ## 🕵 The Audit Log records every change (2026-11-19)
 > Reported from production: *"audit log e kono data ashtesena"* — System → Audit Log showed three

@@ -307,9 +307,22 @@ class DashboardMetrics
             ->where('status', 'pending')->where('approver_id', $user->id)->count(),
             '/approvals?type=estimate', 'fi-rr-calculator');
 
-        if ($user->can('view rfqs')) {
-            $add('Work orders to accept', WorkOrder::where('status', 'ied_pending')->count(), '/ied/work-orders', 'fi-rr-paper-plane');
-        }
+        // ⚠️ With an acceptance chain only the approver whose turn it is may
+        // decide (WorkOrderApprovalService::blockerFor) — counting every IED
+        // person put the job on everyone's "Waiting for you". With no chain
+        // configured anyone at IED accepts, as before.
+        $woToAccept = WorkOrder::where('status', 'ied_pending')->where(function ($q) use ($user) {
+            $q->whereExists(fn ($s) => $s->from('work_order_approvals as a')
+                ->whereColumn('a.work_order_id', 'work_orders.id')
+                ->where('a.status', 'pending')
+                ->where('a.approver_id', $user->id)
+                ->whereRaw("a.level = (SELECT MIN(b.level) FROM work_order_approvals b WHERE b.work_order_id = a.work_order_id AND b.status = 'pending')"));
+            if ($user->can('view rfqs')) {
+                $q->orWhereNotExists(fn ($s) => $s->from('work_order_approvals as c')
+                    ->whereColumn('c.work_order_id', 'work_orders.id'));
+            }
+        })->count();
+        $add('Work orders to accept', $woToAccept, '/ied/work-orders', 'fi-rr-paper-plane');
         if ($user->can('review pcd-inbox')) {
             $add('PCD Inbox — to review, release or sign',
                 WorkOrder::whereIn('status', ['pcd_review', 'pcd_release_pending'])->count()

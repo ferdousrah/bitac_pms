@@ -188,6 +188,15 @@ class IedWorkOrderInboxController extends Controller
             if (! $workOrder->fresh()->isFullyApproved()) {
                 $next = $workOrder->fresh()->pendingApproval();
 
+                // The next level was not told when the WO was issued (only the
+                // first is) — this is when it reaches them.
+                if ($next) {
+                    NotifyService::send([$next->approver_id], 'work_order_pending_ied_review',
+                        'Work Order — your acceptance needed',
+                        "WO {$workOrder->wo_number} was approved by " . auth()->user()->name . " and now needs your acceptance.",
+                        "/ied/work-orders/{$workOrder->id}", 'fi-rr-paper-plane', 'brand');
+                }
+
                 return redirect()->route('ied.work-orders.index')->with('success',
                     "WO {$workOrder->wo_number} approved at your level. Now waiting on "
                     . ($next?->approver?->name ?? 'the next approver') . '.');
