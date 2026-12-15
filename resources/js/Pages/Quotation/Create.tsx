@@ -169,15 +169,23 @@ export default function QuotationCreate({
         };
     }, [data.items, data.vat_rate, data.tax_rate, data.discount, data.discount_type]);
 
+    // The buttons are at the foot of a long form; a refusal printed near the
+    // top went unseen and read as "the button does nothing" (RFQ #64).
+    const showFirstError = () => {
+        setTimeout(() => {
+            document.querySelector('.form-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
+    };
+
     const submit = (e: FormEvent, asDraft = false) => {
         e.preventDefault();
         setData('save_as_draft', asDraft);
         if (isEdit) {
             // Update an existing draft — Laravel method spoofing for multipart PUT.
             transform((d: any) => ({ ...d, _method: 'put' }));
-            setTimeout(() => post(`/quotations/${existing.id}`, { forceFormData: true }), 0);
+            setTimeout(() => post(`/quotations/${existing.id}`, { forceFormData: true, onError: showFirstError }), 0);
         } else {
-            setTimeout(() => post('/quotations', { forceFormData: true }), 0);
+            setTimeout(() => post('/quotations', { forceFormData: true, onError: showFirstError }), 0);
         }
     };
 
@@ -419,14 +427,17 @@ export default function QuotationCreate({
                                                 <tr key={idx} className="align-top">
                                                     <td className="px-5 py-3 text-xs text-surface-400 font-mono">{idx + 1}</td>
                                                     <td className="px-3 py-2">
-                                                        <input
-                                                            type="text"
+                                                        <textarea
                                                             value={item.description}
                                                             onChange={e => updateItem(idx, { description: e.target.value })}
-                                                            className="form-input text-sm"
+                                                            className="form-textarea text-sm leading-snug"
+                                                            rows={Math.min(8, Math.max(2, (item.description || '').split('\n').length + Math.floor((item.description || '').length / 90)))}
                                                             placeholder="Item description"
                                                             required
                                                         />
+                                                        {(errors as any)[`items.${idx}.description`] && (
+                                                            <p className="form-error">{(errors as any)[`items.${idx}.description`]}</p>
+                                                        )}
                                                         {item.estimate_no && (
                                                             <div className="text-[10px] text-emerald-600 mt-0.5 font-mono flex items-center gap-1">
                                                                 <i className="fi fi-rr-link text-[9px] leading-none" />
@@ -483,6 +494,12 @@ export default function QuotationCreate({
                                 </div>
                             )}
                             {errors.items && <p className="form-error mt-2">{errors.items}</p>}
+                            {/* Any other line-level refusal (quantity, price, unit) — never let one hide. */}
+                            {Object.entries(errors as Record<string, string>)
+                                .filter(([k]) => /^items\.\d+\.(?!description$)/.test(k))
+                                .map(([k, msg]) => (
+                                    <p key={k} className="form-error mt-1">Line {Number(k.split('.')[1]) + 1}: {msg}</p>
+                                ))}
 
                             {/* VAT & Tax are inherited from the cost estimate and already
                                 embedded in the unit prices. The preparer only decides whether

@@ -1206,6 +1206,25 @@ Every bill already marked paid would have read **unpaid** on deploy, because the
 - Quotation email (`quotations.email` → `emailToCustomer`) attaches **Quotation PDF + Forwarding Letter PDF together** (reuses `pdf()`/`exportForwardingLetterPdf()` via a synthetic `preview=base64` request). Mailables: `RfqLetterMail` (single), `DocumentMail` (multi-attachment).
 - **Needs SMTP** — set `MAIL_*` env (in Coolify for prod) or it flashes an error. RichTextEditor now has a Justify button.
 
+### A quotation line carries the whole job description (2026-12-15)
+> Reported from production, RFQ #64: *"create & submit for approval button e click korle submit hossena."*
+
+- ⚠️ **The job description had no room**: `rfq_items.job_description` VARCHAR(500),
+  `quotation_items.description` and `work_order_items.description` VARCHAR(255). The quotation
+  form prefilled the 352-character description, `store()` refused it (`max:255`) and the form
+  printed **`items.0.description` nowhere**, so the button looked dead. Had it got through,
+  issuing the work order would have failed copying it into `work_order_items` (and IED's
+  "convert a quote request to an RFQ" could already overflow the RFQ column).
+- **All three are TEXT** (migration `..._000106`) — no practical limit (BITAC: *"Text kore dea
+  jaina, tahole kono limit thaklona"*). The rules (RFQ, customer portal RFQ, quotation, Oli's
+  description assist) say **`max:20000`** only so a submission stays inside what TEXT holds
+  (65,535 bytes ≈ 21,800 Bangla characters) instead of hitting a database error.
+- The quotation line description is a **textarea** (line breaks kept — the PDF prints them with
+  `nl2br`), each line shows its own error, any other `items.N.*` error is listed under the table,
+  and a refused submit **scrolls to the first error** (the buttons are at the foot of a long form).
+- Verified on a copy: a 3,250-character description through RFQ item → quotation (to approval) →
+  work order line, the quotation PDF renders (3 pages), and the migration rolls back.
+
 ### Quotation VAT/Tax model (IMPORTANT — don't add tax "on top")
 - Quotation **unit prices are VAT & Tax INCLUSIVE** (mirrors the cost estimate). **Grand Total = Σ line amounts**; VAT/Tax are EMBEDDED and extracted for display only: `base = gross/(1+(vat%+tax%)/100)`. VAT/Tax rates are inherited from the source cost estimate (no manual rate inputs).
 - `quotations.show_tax_breakdown` toggle ("Show VAT & Tax to customer"): **ON** → standard tax invoice with **ex-tax line items** + `Subtotal + VAT + Tax = Grand Total`; **OFF** → inclusive line items, Grand Total reads "(incl. VAT & Tax)". Keep 3 calc sites in sync: `store()`, `update()`, `Quotation/Create.tsx`.

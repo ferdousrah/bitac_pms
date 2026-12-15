@@ -69,7 +69,7 @@ class CustomerRfqController extends Controller
             'notes'                    => 'nullable|string|max:1000',
             'rfq_letter'               => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:10240',
             'items'                    => 'required|array|min:1',
-            'items.*.job_description'  => 'nullable|string|max:500',
+            'items.*.job_description'  => 'nullable|string|max:20000',
             'items.*.product_id'       => 'nullable|exists:products,id',
             'items.*.quantity'         => 'required|numeric|min:0.01',
             'items.*.unit'             => 'nullable|string|max:20',

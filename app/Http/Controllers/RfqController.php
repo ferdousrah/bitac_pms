@@ -518,7 +518,7 @@ class RfqController extends Controller
             'required_by'             => 'nullable|date',
             'notes'                   => 'nullable|string|max:1000',
             'items'                   => 'nullable|array',
-            'items.*.job_description' => 'nullable|string|max:500',
+            'items.*.job_description' => 'nullable|string|max:20000',
             'items.*.product_id'      => 'nullable|exists:products,id',
             'items.*.quantity'        => 'nullable|numeric|min:0',
             'items.*.unit'            => 'nullable|string|max:20',
@@ -916,7 +916,7 @@ HTML;
             // cost estimates hanging off them stay attached.
             'items.*.id'              => 'nullable|integer',
             'items.*.parts.*.id'      => 'nullable|integer',
-            'items.*.job_description' => 'nullable|string|max:500',
+            'items.*.job_description' => 'nullable|string|max:20000',
             'items.*.product_id'      => 'nullable|exists:products,id',
             'items.*.quantity'        => $isDraft ? 'nullable|numeric|min:0' : 'required|numeric|min:0.01',
             'items.*.unit'            => 'nullable|string|max:20',

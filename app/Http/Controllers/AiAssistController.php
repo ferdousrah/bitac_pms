@@ -513,7 +513,7 @@ PROMPT;
     {
         $data = $request->validate([
             'purpose'            => 'nullable|in:item_description,sample_description',
-            'job_description'    => 'nullable|string|max:500',
+            'job_description'    => 'nullable|string|max:20000',
             'existing_text'      => 'nullable|string|max:1500',
             'mode'               => 'nullable|in:suggest,polish',
             'drawings'           => 'nullable|array',
