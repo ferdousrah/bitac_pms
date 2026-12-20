@@ -415,7 +415,7 @@ export default function QuotationCreate({
                                             <tr className="text-[10px] uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100">
                                                 <th className="text-left px-5 py-2 w-10">#</th>
                                                 <th className="text-left px-3 py-2">Description</th>
-                                                <th className="text-right px-3 py-2 w-24">Qty</th>
+                                                <th className="text-right px-3 py-2 w-32">Qty</th>
                                                 <th className="text-left px-3 py-2 w-20">Unit</th>
                                                 <th className="text-right px-3 py-2 w-36">Unit Price</th>
                                                 <th className="text-right px-3 py-2 w-36">Amount</th>
@@ -452,7 +452,7 @@ export default function QuotationCreate({
                                                             step="0.01"
                                                             value={item.quantity}
                                                             onChange={e => updateItem(idx, { quantity: e.target.value })}
-                                                            className="form-input text-sm text-right font-mono"
+                                                            className="form-input text-sm text-right font-mono min-w-[6.5rem] !px-3"
                                                             required
                                                         />
                                                     </td>

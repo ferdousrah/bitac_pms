@@ -157,6 +157,9 @@ holds forever, or the old colour survives the deploy.
 - A person on a list: **`Components/UserAvatar`** (`name`, `src` = the user's `avatar_url`) — the
   profile photo, the initial when there is none or the file fails to load. Used by Admin → Users and
   the RFQ list's **Prepared By**. Don't hand-roll another initial badge.
+- ⚠️ **A number input in a table needs a `min-w`** (2026-12-20). `form-input` pads 16px a side and the browser's
+  spinner takes more, so in a `w-20` column a gate pass Qty of 13 or 100 showed only **"1"** — reported as
+  "two digits cannot be entered". Use `min-w-[6.5rem] !px-3` on the input (a `<th>` width alone is not a floor).
 - Lists stay **calm** (BITAC, 2026-12-03, on the RFQ list: *"khub ginji lagtese"*): plain text over
   chips and boxes, one coloured pill (status) per row, secondary facts as grey text under the main one.
 

@@ -268,10 +268,10 @@ export default function GatePassForm({ rfq, direction, prefilled_items, basePath
                                 <thead>
                                     <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2 w-10">#</th>
-                                        <th className="text-left px-3 py-2">Description</th>
-                                        <th className="text-right px-3 py-2 w-20">Qty</th>
-                                        <th className="text-left px-3 py-2 w-20">Unit</th>
-                                        <th className="text-left px-3 py-2">Condition note</th>
+                                        <th className="text-left px-3 py-2 min-w-[14rem]">Description</th>
+                                        <th className="text-right px-3 py-2 w-32">Qty</th>
+                                        <th className="text-left px-3 py-2 w-28">Unit</th>
+                                        <th className="text-left px-3 py-2 min-w-[12rem]">Condition note</th>
                                         <th className="w-10"></th>
                                     </tr>
                                 </thead>
@@ -297,7 +297,7 @@ export default function GatePassForm({ rfq, direction, prefilled_items, basePath
                                                     max={item.max_quantity ?? undefined}
                                                     value={item.quantity}
                                                     onChange={e => updateItem(idx, { quantity: e.target.value })}
-                                                    className="form-input text-sm text-right font-mono"
+                                                    className="form-input text-sm text-right font-mono min-w-[6.5rem] !px-3"
                                                     required
                                                 />
                                                 {item.max_quantity != null && (
@@ -311,7 +311,7 @@ export default function GatePassForm({ rfq, direction, prefilled_items, basePath
                                                     type="text"
                                                     value={item.unit}
                                                     onChange={e => updateItem(idx, { unit: e.target.value })}
-                                                    className="form-input text-sm"
+                                                    className="form-input text-sm min-w-[5rem] !px-3"
                                                     placeholder="pcs"
                                                 />
                                             </td>
