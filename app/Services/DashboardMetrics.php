@@ -325,8 +325,10 @@ class DashboardMetrics
             ->where('status', 'pending')
             ->where(fn ($q) => $q->where('approver_id', $user->id)->orWhere('forwarded_to_user_id', $user->id))->count(),
             '/approvals', 'fi-rr-stamp');
-        $add('Cost estimates to approve', \App\Support\ApprovalTurn::apply(DB::table('cost_estimate_approvals'), 'cost_estimate_approvals')
-            ->where('status', 'pending')->where('approver_id', $user->id)->count(),
+        // Estimates sent together are one decision, so one in the count.
+        $add('Cost estimates to approve', \App\Http\Controllers\PendingApprovalsController::estimateDecisions(
+            \App\Support\ApprovalTurn::apply(DB::table('cost_estimate_approvals'), 'cost_estimate_approvals')
+                ->where('cost_estimate_approvals.status', 'pending')->where('cost_estimate_approvals.approver_id', $user->id)),
             '/approvals?type=estimate', 'fi-rr-calculator');
 
         // ⚠️ With an acceptance chain only the approver whose turn it is may

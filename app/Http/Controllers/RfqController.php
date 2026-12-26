@@ -297,6 +297,25 @@ class RfqController extends Controller
                     ->where('automation_source', 'auto_estimated')
                     ->first()?->only(['id', 'estimate_no', 'confidence_score', 'grand_total', 'status']),
             ],
+            // Sending the RFQ's cost estimates for approval together.
+            'estimateApproval' => (function () use ($rfq) {
+                $c = CostEstimateController::rfqCandidates($rfq);
+                $est = $c['estimates'];
+                $pending = $est->where('approval_status', 'pending_approval');
+                $batches = $pending->pluck('approval_batch')->filter()->unique()->values();
+                return [
+                    'count'          => $est->count(),
+                    'submittable'    => $est->where('approval_status', 'not_submitted')->count(),
+                    'submittable_total' => round((float) $est->where('approval_status', 'not_submitted')->sum('grand_total'), 2),
+                    'pending'        => $pending->count(),
+                    'approved'       => $est->where('approval_status', 'approved')->count(),
+                    'uncosted_jobs'  => $c['uncosted_jobs'],
+                    'uncosted_parts' => $c['uncosted_parts'],
+                    // The batch to review when everything pending went together.
+                    'review_url'     => $batches->count() === 1 && $pending->count() > 1
+                        ? "/cost-estimates/batch/{$batches->first()}" : null,
+                ];
+            })(),
         ]);
     }
 

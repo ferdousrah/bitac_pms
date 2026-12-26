@@ -602,6 +602,14 @@ Route::middleware(['auth'])->group(function () {
     Route::post('cost-estimates/job/{rfqItem}/submit-approval', [CostEstimateController::class, 'submitJobForApproval'])
         ->middleware('permission:view cost-estimates')
         ->name('cost-estimates.submit-job-approval');
+    // An RFQ's cost estimates go for approval together and are decided on one page.
+    Route::post('cost-estimates/rfq/{rfq}/submit-approval', [CostEstimateController::class, 'submitRfqForApproval'])
+        ->middleware('permission:view cost-estimates')
+        ->name('cost-estimates.submit-rfq-approval');
+    Route::get('cost-estimates/batch/{batch}', [CostEstimateController::class, 'batch'])
+        ->middleware('permission:view cost-estimates')
+        ->whereUuid('batch')
+        ->name('cost-estimates.batch');
     Route::post('cost-estimates/{costEstimate}/approve', [CostEstimateController::class, 'approveEstimate'])
         ->middleware('permission:approve quotations')
         ->name('cost-estimates.approve');

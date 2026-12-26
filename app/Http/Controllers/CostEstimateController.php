@@ -306,6 +306,7 @@ class CostEstimateController extends Controller
             'batchSize'       => $costEstimate->approval_batch
                 ? CostEstimate::where('approval_batch', $costEstimate->approval_batch)->count()
                 : 1,
+            'batchUrl'        => self::batchUrl($costEstimate),
             'canDelete'       => self::deleteBlocker($costEstimate) === null,
             'canSubmit'       => $costEstimate->approval_status === 'not_submitted'
                                 && $costEstimate->status === 'draft'
@@ -430,6 +431,99 @@ class CostEstimateController extends Controller
             return back()->with('error', 'Every estimate on this job has already been submitted for approval.');
         }
 
+        $jobName = $rfqItem->job_description ?: "Job #{$rfqItem->id}";
+        $this->sendBatchForApproval($submittable, 'Job Cost Needs Approval', $jobName);
+
+        $msg = "Job submitted for approval — {$submittable->count()} part estimate(s).";
+        if ($skipped > 0) {
+            $msg .= " {$skipped} already in approval and left as-is.";
+        }
+
+        return back()->with('success', $msg);
+    }
+
+    /**
+     * Send every cost estimate of an RFQ for approval together (BITAC,
+     * 2026-12-26: "rfq dhore 3ta cost estimate ek sathe pathai dilam").
+     *
+     * Same mechanism as the job-wise submit — one approval_batch — so the
+     * approver sees "RFQ #N — K cost estimates" once, reviews them on one
+     * page and one decision covers all of them.
+     */
+    public function submitRfqForApproval(Rfq $rfq)
+    {
+        $c = self::rfqCandidates($rfq);
+
+        if ($c['estimates']->isEmpty()) {
+            return back()->with('error', 'No job on this RFQ has a cost estimate yet.');
+        }
+
+        $submittable = $c['estimates']->where('approval_status', 'not_submitted')->values();
+        $skipped     = $c['estimates']->count() - $submittable->count();
+
+        if ($submittable->isEmpty()) {
+            return back()->with('error', 'Every cost estimate on this RFQ has already been submitted for approval.');
+        }
+
+        $customer = $rfq->customer?->name;
+        $batch = $this->sendBatchForApproval($submittable, 'Cost Estimates Need Approval',
+            "RFQ #{$rfq->id}" . ($customer ? " ({$customer})" : ''));
+
+        $msg = "Sent for approval together — {$submittable->count()} cost estimate(s).";
+        if ($skipped > 0) $msg .= " {$skipped} already in approval and left as-is.";
+        if ($c['uncosted_jobs'] + $c['uncosted_parts'] > 0) {
+            $msg .= ' Not costed yet: ' . collect([
+                $c['uncosted_jobs'] ? "{$c['uncosted_jobs']} job(s)" : null,
+                $c['uncosted_parts'] ? "{$c['uncosted_parts']} part(s)" : null,
+            ])->filter()->implode(', ') . '.';
+        }
+
+        return $submittable->count() > 1
+            ? redirect("/cost-estimates/batch/{$batch}")->with('success', $msg)
+            : back()->with('success', $msg);
+    }
+
+    /**
+     * The estimate that counts for each job of an RFQ — the same choice
+     * RfqItem::jobCostBreakdown() makes, so what goes for approval is what
+     * the quotation will be priced from: every part's effective estimate
+     * when the job is costed part by part, else the newest whole-job one.
+     *
+     * @return array{estimates: \Illuminate\Support\Collection, uncosted_jobs: int, uncosted_parts: int}
+     */
+    public static function rfqCandidates(Rfq $rfq): array
+    {
+        $rfq->loadMissing('items.parts.costEstimates', 'items.itemLevelEstimates');
+
+        $estimates = collect();
+        $uncostedJobs = 0;
+        $uncostedParts = 0;
+
+        foreach ($rfq->items as $item) {
+            $partEstimates = $item->parts->map(fn ($p) => $p->effectiveEstimate())->filter();
+            if ($partEstimates->isNotEmpty()) {
+                $estimates = $estimates->concat($partEstimates);
+                $uncostedParts += $item->parts->count() - $partEstimates->count();
+            } elseif ($e = $item->itemLevelEstimates->first()) {
+                $estimates->push($e);
+            } else {
+                $uncostedJobs++;
+            }
+        }
+
+        return [
+            'estimates'      => $estimates->values(),
+            'uncosted_jobs'  => $uncostedJobs,
+            'uncosted_parts' => $uncostedParts,
+        ];
+    }
+
+    /**
+     * Put estimates into approval as ONE batch: the chain on each, a shared
+     * approval_batch, one notice to whoever's turn it is. Returns the batch.
+     */
+    private function sendBatchForApproval(\Illuminate\Support\Collection $submittable, string $title, string $what): string
+    {
         $batch = (string) \Illuminate\Support\Str::uuid();
         $total = 0.0;
 
@@ -444,29 +538,95 @@ class CostEstimateController extends Controller
             }
         });
 
-        // One notification for the job, not one per part.
-        $first = $submittable->first();
+        // One notification for the batch, not one per estimate.
         $ids = \App\Models\CostEstimateApproval::whereIn('cost_estimate_id', $submittable->pluck('id'))
             ->onTurn()
             ->pluck('approver_id')->unique()->values()->all();
         if (!empty($ids)) {
-            $jobName = $rfqItem->job_description ?: "Job #{$rfqItem->id}";
-            \App\Services\NotifyService::send($ids, 'estimate_approval', 'Job Cost Needs Approval',
-                "{$jobName} — {$submittable->count()} part estimate(s), total ৳" . number_format($total)
-                . ". Approving covers the whole job.",
-                "/cost-estimates/{$first->id}", 'fi-rr-calculator', 'amber');
+            $n = $submittable->count();
+            \App\Services\NotifyService::send($ids, 'estimate_approval', $title,
+                "{$what} — {$n} cost estimate(s), total ৳" . number_format($total)
+                . ($n > 1 ? '. One decision covers all of them.' : '.'),
+                self::batchUrl($submittable->first()), 'fi-rr-calculator', 'amber');
         }
 
         foreach ($submittable as $estimate) {
             app(\App\Services\RevisionTracker::class)->trackEstimate($estimate->fresh(), 'submitted_for_approval');
         }
 
-        $msg = "Job submitted for approval — {$submittable->count()} part estimate(s).";
-        if ($skipped > 0) {
-            $msg .= " {$skipped} already in approval and left as-is.";
-        }
+        return $batch;
+    }
 
-        return back()->with('success', $msg);
+    /** Where a decision on this estimate is taken: its batch page when it has company, else itself. */
+    public static function batchUrl(CostEstimate $e): string
+    {
+        if ($e->approval_batch && CostEstimate::where('approval_batch', $e->approval_batch)->count() > 1) {
+            return "/cost-estimates/batch/{$e->approval_batch}";
+        }
+        return "/cost-estimates/{$e->id}";
+    }
+
+    /**
+     * One page for a batch: every estimate that went for approval together,
+     * the total, the chain, and one Approve / Request changes / Reject that
+     * covers all of them (approveEstimate etc. already loop the batch).
+     */
+    public function batch(string $batch)
+    {
+        $members = CostEstimate::where('approval_batch', $batch)
+            ->with('lines', 'customer', 'createdBy', 'rfq.customer', 'rfqItem.product', 'rfqItem.parts', 'approvals.approver')
+            ->orderBy('id')
+            ->get();
+
+        abort_if($members->isEmpty(), 404);
+
+        $user  = auth()->user();
+        $first = $members->first();
+        $rfq   = $first->rfq;
+
+        // The member the viewer decides on — any one carries the whole batch.
+        $decideOn = \App\Models\CostEstimateApproval::whereIn('cost_estimate_id', $members->pluck('id'))
+            ->where('approver_id', $user->id)->where('status', 'pending')->onTurn()
+            ->value('cost_estimate_id');
+
+        $jobIds = $members->pluck('rfq_item_id')->filter()->unique();
+
+        return Inertia::render('CostEstimate/BatchReview', [
+            'batch' => [
+                'id'          => $batch,
+                'kind'        => $jobIds->count() === 1 && $members->every(fn ($m) => $m->rfq_item_part_id) ? 'job' : 'rfq',
+                'job_name'    => $jobIds->count() === 1 ? ($first->rfqItem?->job_description ?? $first->job_name) : null,
+                'rfq'         => $rfq ? [
+                    'id'              => $rfq->id,
+                    'customer'        => $rfq->customer?->name,
+                    'customer_ref_no' => $rfq->customer_ref_no,
+                ] : null,
+                'customer'    => $first->customer?->name ?? $first->company_name ?? $rfq?->customer?->name,
+                'count'       => $members->count(),
+                'total'       => round((float) $members->sum('grand_total'), 2),
+                'prepared_by' => $members->map(fn ($m) => $m->createdBy?->name)->filter()->unique()->values(),
+                'status'      => $members->pluck('approval_status')->unique()->count() === 1
+                                    ? $first->approval_status : 'mixed',
+                'approvals'   => $first->approvals->map(fn ($a) => [
+                    'id'       => $a->id,
+                    'label'    => $a->label === 'Approved By' ? 'Approver' : $a->label,
+                    'status'   => $a->status,
+                    'approver' => $a->approver?->name,
+                    'remarks'  => $a->remarks,
+                    'acted_at' => $a->acted_at?->format('d M Y H:i'),
+                ])->values(),
+            ],
+            'estimates' => $members->map(function ($m) {
+                $row = self::serializeEstimate($m);
+                $row['approval_status'] = $m->approval_status;
+                $row['job_description'] = $m->rfqItem?->job_description ?? $m->rfqItem?->product?->name;
+                $row['part_name'] = $m->rfq_item_part_id
+                    ? $m->rfqItem?->parts->firstWhere('id', $m->rfq_item_part_id)?->name
+                    : null;
+                return $row;
+            })->values(),
+            'decideOn' => $decideOn,
+        ]);
     }
 
     public function approveEstimate(Request $request, CostEstimate $costEstimate)
@@ -515,8 +675,9 @@ class CostEstimateController extends Controller
                 $remark
             );
 
-            // Notify the preparer (creator) that the estimate was approved
-            if ($target->created_by) {
+            // Notify the preparer (creator) that the estimate was approved —
+            // for a batch, once per preparer after the loop.
+            if ($target->created_by && $targets->count() === 1) {
                 $body = $allApproved
                     ? "Your cost estimate {$target->estimate_no} has been fully approved."
                     : "Your cost estimate {$target->estimate_no} was approved by " . auth()->user()->name . ".";
@@ -540,6 +701,18 @@ class CostEstimateController extends Controller
             return back()->with('error', 'No pending approval found for you on this estimate. It may have already been actioned.');
         }
 
+        if ($targets->count() > 1) {
+            $fully = $targets->every(fn ($t) => $t->fresh()->approval_status === 'approved');
+            foreach ($targets->pluck('created_by')->filter()->unique() as $creatorId) {
+                \App\Services\NotifyService::send($creatorId, 'estimate_approved', 'Cost Estimates Approved',
+                    ($fully
+                        ? "Your {$done} cost estimates sent together have been fully approved."
+                        : "Your {$done} cost estimates sent together were approved by " . auth()->user()->name . '.')
+                    . ($remark ? "\nNote: \"{$remark}\"" : ''),
+                    self::batchUrl($costEstimate), 'fi-rr-check-circle', 'green');
+            }
+        }
+
         // The chain moves on: the next level was not told at submission (only
         // the first is), so tell them now — once for the whole batch.
         $nextIds = \App\Models\CostEstimateApproval::whereIn('cost_estimate_id', $targets->pluck('id'))
@@ -547,13 +720,15 @@ class CostEstimateController extends Controller
             ->pluck('approver_id')->unique()->values()->all();
         if ($nextIds) {
             \App\Services\NotifyService::send($nextIds, 'estimate_approval', 'Cost Estimate Needs Approval',
-                "Estimate {$costEstimate->estimate_no} was approved by " . auth()->user()->name
-                . ($done > 1 ? " (with {$done} part estimates)" : '') . " and now needs your approval",
-                "/cost-estimates/{$costEstimate->id}", 'fi-rr-calculator', 'amber');
+                ($done > 1
+                    ? "{$done} cost estimates sent together were approved by " . auth()->user()->name
+                    : "Estimate {$costEstimate->estimate_no} was approved by " . auth()->user()->name)
+                . " and now need your approval",
+                self::batchUrl($costEstimate), 'fi-rr-calculator', 'amber');
         }
 
         return back()->with('success', $done > 1
-            ? "Job approved — {$done} part estimates."
+            ? "Approved — all {$done} estimates."
             : 'Estimate approved.');
     }
 
@@ -593,8 +768,9 @@ class CostEstimateController extends Controller
                 $remark
             );
 
-            // Notify the preparer that their estimate was rejected
-            if ($target->created_by) {
+            // Notify the preparer that their estimate was rejected — for a
+            // batch, once per preparer after the loop.
+            if ($target->created_by && $targets->count() === 1) {
                 \App\Services\NotifyService::send(
                     $target->created_by,
                     'estimate_rejected',
@@ -613,8 +789,16 @@ class CostEstimateController extends Controller
             return back()->with('error', 'No pending approval found for you on this estimate. It may have already been actioned.');
         }
 
+        if ($targets->count() > 1) {
+            foreach ($targets->pluck('created_by')->filter()->unique() as $creatorId) {
+                \App\Services\NotifyService::send($creatorId, 'estimate_rejected', 'Cost Estimates Rejected',
+                    "Your {$done} cost estimates sent together were rejected by " . auth()->user()->name . ".\nReason: \"{$remark}\"",
+                    self::batchUrl($costEstimate), 'fi-rr-cross-circle', 'red');
+            }
+        }
+
         return back()->with('success', $done > 1
-            ? "Job rejected — {$done} part estimates."
+            ? "Rejected — all {$done} estimates."
             : 'Estimate rejected.');
     }
 
@@ -673,9 +857,24 @@ class CostEstimateController extends Controller
             return back()->with('error', 'No pending approval found for you on this estimate. It may have already been actioned.');
         }
 
-        // Notify the preparer that corrections are needed
+        // Notify the preparer that corrections are needed. A batch goes back
+        // whole (its approval_batch is cleared above, so its page is gone):
+        // each preparer is told once and sent to the RFQ, where the estimates
+        // can be resubmitted together.
+        $remark = $request->input('remarks');
+        if ($done > 1) {
+            $where = $costEstimate->rfq_id ? "/rfqs/{$costEstimate->rfq_id}" : "/cost-estimates/{$costEstimate->id}";
+            foreach ($targets->pluck('created_by')->filter()->unique() as $creatorId) {
+                \App\Services\NotifyService::send($creatorId, 'estimate_changes_requested',
+                    'Changes Requested on Cost Estimates',
+                    auth()->user()->name . " has requested changes on the {$done} cost estimates sent together.\n\"{$remark}\"\n\nPlease review, update, and resubmit them.",
+                    $where, 'fi-rr-edit', 'amber');
+            }
+
+            return redirect($where)->with('success', "Changes requested. All {$done} estimates are back with the preparer.");
+        }
+
         if ($costEstimate->created_by) {
-            $remark = $request->input('remarks');
             \App\Services\NotifyService::send(
                 $costEstimate->created_by,
                 'estimate_changes_requested',
@@ -687,9 +886,7 @@ class CostEstimateController extends Controller
             );
         }
 
-        return back()->with('success', $done > 1
-            ? "Changes requested. All {$done} part estimates are back with the preparer."
-            : 'Changes requested. The estimate is back with the preparer.');
+        return back()->with('success', 'Changes requested. The estimate is back with the preparer.');
     }
 
     public function edit(CostEstimate $costEstimate)

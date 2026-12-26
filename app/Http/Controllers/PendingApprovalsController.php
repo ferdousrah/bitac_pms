@@ -50,7 +50,7 @@ class PendingApprovalsController extends Controller
         });
 
         // ── Cost Estimate Approvals ──
-        $ceQuery = CostEstimateApproval::with(['costEstimate.customer', 'costEstimate.createdBy'])
+        $ceQuery = CostEstimateApproval::with(['costEstimate.customer', 'costEstimate.createdBy', 'costEstimate.rfqItem'])
             ->where('approver_id', $userId);
         if ($tab !== 'all') $ceQuery->where('status', $tab);
         if ($tab === 'pending') $ceQuery->onTurn();
@@ -60,26 +60,49 @@ class PendingApprovalsController extends Controller
                 ->orWhereHas('customer', fn($c) => $c->where('name', 'like', "%{$search}%")));
         }
 
-        $estimateApprovals = ($type === 'quotation') ? collect() : $ceQuery->latest()->get()->map(function ($a) {
-            $e = $a->costEstimate;
-            return [
-                'id'          => $a->id,
-                'type'        => 'estimate',
-                'level'       => $a->level,
-                'label'       => $a->label,
-                'status'      => $a->status,
-                'remarks'     => $a->remarks,
-                'acted_at'    => $a->acted_at?->format('d M Y H:i'),
-                'ref_id'      => $e?->id,
-                'ref_label'   => "Estimate {$e?->estimate_no}",
-                'ref_url'     => "/cost-estimates/{$e?->id}",
-                'customer'    => $e?->customer?->name ?? $e?->company_name ?? '—',
-                'description' => $e?->job_name ?? '—',
-                'amount'      => $e?->grand_total,
-                'created_by'  => $e?->createdBy?->name ?? '—',
-                'created_at'  => $e?->created_at?->format('d M Y'),
-            ];
-        });
+        // ⚠️ Estimates sent together (one approval_batch — a whole job, or a
+        // whole RFQ) are ONE row: one decision covers all of them, so listing
+        // each would ask the approver the same question N times.
+        $estimateApprovals = ($type === 'quotation') ? collect() : $ceQuery->latest()->get()
+            ->groupBy(fn ($a) => $a->costEstimate?->approval_batch ?: "approval-{$a->id}")
+            ->map(function ($group) {
+                $a = $group->first();
+                $e = $a->costEstimate;
+                $row = [
+                    'id'          => $a->id,
+                    'type'        => 'estimate',
+                    'level'       => $a->level,
+                    'label'       => $a->label,
+                    'status'      => $a->status,
+                    'remarks'     => $a->remarks,
+                    'acted_at'    => $a->acted_at?->format('d M Y H:i'),
+                    'ref_id'      => $e?->id,
+                    'ref_label'   => "Estimate {$e?->estimate_no}",
+                    'ref_url'     => "/cost-estimates/{$e?->id}",
+                    'customer'    => $e?->customer?->name ?? $e?->company_name ?? '—',
+                    'description' => $e?->job_name ?? '—',
+                    'amount'      => $e?->grand_total,
+                    'created_by'  => $e?->createdBy?->name ?? '—',
+                    'created_at'  => $e?->created_at?->format('d M Y'),
+                    'batch_count' => 1,
+                ];
+                // The whole batch, not just the rows the search matched.
+                $estimates = $e?->approval_batch
+                    ? \App\Models\CostEstimate::where('approval_batch', $e->approval_batch)->with('createdBy', 'rfqItem')->get()
+                    : collect();
+                if ($estimates->count() > 1) {
+                    $jobs = $estimates->pluck('rfq_item_id')->filter()->unique();
+                    $row['batch_count'] = $estimates->count();
+                    $row['ref_label']   = ($e?->rfq_id ? "RFQ #{$e->rfq_id}" : 'Estimates') . " · {$estimates->count()} estimates";
+                    $row['ref_url']     = "/cost-estimates/batch/{$e->approval_batch}";
+                    $row['description'] = $jobs->count() === 1
+                        ? ($e?->rfqItem?->job_description ?? $e?->job_name ?? '—')
+                        : $estimates->pluck('estimate_no')->implode(', ');
+                    $row['amount']      = round((float) $estimates->sum('grand_total'), 2);
+                    $row['created_by']  = $estimates->map(fn ($x) => $x->createdBy?->name)->filter()->unique()->implode(', ') ?: '—';
+                }
+                return $row;
+            })->values();
 
         // Merge + paginate manually
         $all = $quotationApprovals->concat($estimateApprovals)->sortByDesc('created_at')->values();
@@ -90,11 +113,11 @@ class PendingApprovalsController extends Controller
         // Counts
         $counts = [
             'pending'  => QuotationApproval::where('approver_id', $userId)->where('status', 'pending')->onTurn()->count()
-                        + CostEstimateApproval::where('approver_id', $userId)->where('status', 'pending')->onTurn()->count(),
+                        + self::estimateDecisions(CostEstimateApproval::where('approver_id', $userId)->where('status', 'pending')->onTurn()),
             'approved' => QuotationApproval::where('approver_id', $userId)->where('status', 'approved')->count()
-                        + CostEstimateApproval::where('approver_id', $userId)->where('status', 'approved')->count(),
+                        + self::estimateDecisions(CostEstimateApproval::where('approver_id', $userId)->where('status', 'approved')),
             'rejected' => QuotationApproval::where('approver_id', $userId)->where('status', 'rejected')->count()
-                        + CostEstimateApproval::where('approver_id', $userId)->where('status', 'rejected')->count(),
+                        + self::estimateDecisions(CostEstimateApproval::where('approver_id', $userId)->where('status', 'rejected')),
         ];
 
         return Inertia::render('Approvals/Index', [
@@ -112,6 +135,22 @@ class PendingApprovalsController extends Controller
                 'search' => $search,
             ],
         ]);
+    }
+
+    /**
+     * How many DECISIONS a set of estimate approval rows is — estimates sent
+     * together (one approval_batch) count once. Works on Eloquent and on
+     * DB::table() builders over cost_estimate_approvals (the dashboard).
+     */
+    public static function estimateDecisions($query): int
+    {
+        $ids = (clone $query)->pluck('cost_estimate_approvals.cost_estimate_id')->unique();
+        if ($ids->isEmpty()) return 0;
+
+        // Raw table: no CenterScope may hide an estimate the row points at.
+        return (int) \Illuminate\Support\Facades\DB::table('cost_estimates')->whereIn('id', $ids)
+            ->selectRaw("COUNT(DISTINCT COALESCE(approval_batch, CONCAT('e', id))) as n")
+            ->value('n');
     }
 
     // ── Actions ──

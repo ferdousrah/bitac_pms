@@ -792,6 +792,19 @@ BITAC paper-form layout for routing a job through shops. Editable by PCD: **the 
 - UI: the estimate Show page offers **Submit** and (for a part estimate whose job has >1 submittable estimate) **Submit Whole Job (N)**, warning in the confirm if some parts are uncosted. When `batchSize > 1` an indigo note tells the approver their decision covers all N.
 - ⚠️ **`approval_status` was missing from `CostEstimate::$fillable`** — every `update(['approval_status' => …])` was silently dropped by mass-assignment protection, so estimates never left `not_submitted` (Submit stayed clickable and could stack duplicate chains). Fixed; keep it in `$fillable`.
 
+
+### A whole RFQ's estimates go for approval together (2026-12-26)
+> BITAC: *"ekta rfq er under 3ta item ase, ami 3ta item er cost estimate ready kore rfq dhore 3ta cost estimate ek sathe pathai dilam, approver ra dekhbe rfq#... er cost estimate asse, vitore duke 3ta estimate pabe."* Their choices: **one decision for all** (request changes sends all back), and **no forced per-estimate review**.
+
+- **RFQ page → Jobs card** has a bar: *N cost estimates · K not sent yet (৳…) · awaiting · approved*, **Send all for approval (K)** and, while they are in approval, **Review together**. `RfqController@show` ships it as `estimateApproval`.
+- **`POST cost-estimates/rfq/{rfq}/submit-approval`** (`submitRfqForApproval`) — the same `approval_batch` mechanism as the job-wise submit. **`CostEstimateController::rfqCandidates($rfq)`** picks what goes: per job, every part's `effectiveEstimate()` when the job is costed part by part, else the newest whole-job estimate (`itemLevelEstimates`) — the same choice `jobCostBreakdown()` makes, so what is approved is what the quotation is priced from. Only `not_submitted` ones go; uncosted jobs / parts are named in the confirm and the flash.
+- **`sendBatchForApproval()`** is the one batch writer (job-wise submit uses it too): chain on each, shared uuid, ONE notice to level 1, revision per estimate.
+- **`GET cost-estimates/batch/{uuid}`** (`batch`, page `CostEstimate/BatchReview.tsx`): header (RFQ / job, client, prepared by, total of all), each estimate as a collapsed card (Expand all) with its lines, the cost build-up, Open estimate and PDF; the chain and **Approve all N / Request changes / Reject** in a sticky side card. `decideOn` = a member where the viewer's row is on turn — posting to it decides the batch (approve / reject / request-changes already loop `approvalBatchMembers()`).
+- **`CostEstimateController::batchUrl($e)`** = the batch page when the estimate has company, else the estimate. Every notice in the flow links there: submission, the next level after an approval, and the preparer's approved / rejected notice — **one per preparer per batch**, not one per estimate. A batch **sent back** has no page any more (the batch is cleared), so it redirects to — and the notice links to — the **RFQ**.
+- **My Approvals** shows a batch as **one row** ("RFQ #45 · 3 estimates", summed amount, built from the whole batch even when the search matched one member) linking to the batch page; its Approve decides all. **`PendingApprovalsController::estimateDecisions($query)`** counts decisions (a batch once) for the tab counts and the dashboard's *Cost estimates to approve*.
+- Estimate page: the batch note reads "Sent for approval together … all N" with **Review all N together →**.
+- Verified inside a rolled-back transaction on RFQ #45 (3 jobs, chain of 2), 27 checks + the job-wise submit.
+
 ## ✍️ Signatures — multiple per user, picked when signing (2026-09)
 
 > A signature image is the WHOLE block. Read this before touching any signature.
@@ -800,6 +813,7 @@ BITAC paper-form layout for routing a job through shops. Editable by PCD: **the 
 - ⚠️ **The image is sized by WIDTH only, never height.** It is a whole block — pen stroke plus four or five lines of name/designation/contacts — so pinning a height squashed all of that into ~17mm and the writing came out unreadable (and only ~23mm wide). `imageMaxWidthPt` is the width it prints at; the height follows the scan's own proportions. ~180pt / 63mm on a quotation, which matches the printed original. `blankHeightPt` only sizes the empty space when there is NO image.
 - **`App\Support\SignatureBlock::html()` is the one renderer.** Image present → image alone. **No image → the typed lines**, so an unsigned document still names who it is for. **Role labels** (`Prepared By` / `Checked By` / `Approved By` / `Issued By` / `Inspector`) are the office speaking, not signatory details, and always print. Don't hand-roll a signature block again.
 - ⚠️ **A drawn signature is only a squiggle** — the pad at approval/issue time captures no name or designation, so a document signed that way names nobody. The picker says so. If that becomes a problem, the fix is a per-signature "details are in the image" flag, not un-picking image-only.
+
 
 ### Where they live
 - **`user_signatures`** (`user_id`, `label`, `path`, `is_default`) replaces the single `users.signature_path`. The migration copies every existing signature across as that user's default. The old column is **read-only fallback** — nothing writes it.

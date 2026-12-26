@@ -13,7 +13,9 @@ const TAB_CONFIG: Record<string, { label: string; icon: string; color: string }>
 function ApproveModal({ approval, onClose }: { approval: any; onClose: () => void }) {
     const { data, setData, post, processing } = useForm({ remarks: '' });
     const url = approval.type === 'estimate' ? `/approvals/estimate/${approval.id}/approve` : `/approvals/${approval.id}/approve`;
-    const label = approval.type === 'estimate' ? 'Cost Estimate' : 'Quotation';
+    const label = approval.type === 'estimate'
+        ? (approval.batch_count > 1 ? `all ${approval.batch_count} Cost Estimates` : 'Cost Estimate')
+        : 'Quotation';
     return (
         <>
             <div className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm animate-fade-in" onClick={onClose} />
@@ -50,7 +52,9 @@ function ApproveModal({ approval, onClose }: { approval: any; onClose: () => voi
 function RejectModal({ approval, onClose }: { approval: any; onClose: () => void }) {
     const { data, setData, post, processing, errors } = useForm({ remarks: '' });
     const url = approval.type === 'estimate' ? `/approvals/estimate/${approval.id}/reject` : `/approvals/${approval.id}/reject`;
-    const label = approval.type === 'estimate' ? 'Cost Estimate' : 'Quotation';
+    const label = approval.type === 'estimate'
+        ? (approval.batch_count > 1 ? `all ${approval.batch_count} Cost Estimates` : 'Cost Estimate')
+        : 'Quotation';
     return (
         <>
             <div className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm animate-fade-in" onClick={onClose} />
@@ -106,7 +110,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                 <div className="page-header">
                     <div>
                         <h1 className="page-title">My Approvals</h1>
-                        <p className="page-subtitle">Quotations assigned to you for approval</p>
+                        <p className="page-subtitle">Quotations and cost estimates waiting for your decision</p>
                     </div>
                 </div>
 
@@ -170,7 +174,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                                     <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-semibold border ${
                                                         a.type === 'estimate' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-purple-50 text-purple-700 border-purple-200'
                                                     }`}>
-                                                        {a.type === 'estimate' ? '📐 Estimate' : '💰 Quotation'}
+                                                        {a.type === 'estimate' ? (a.batch_count > 1 ? `📐 ${a.batch_count} estimates together` : '📐 Estimate') : '💰 Quotation'}
                                                     </span>
                                                 </div>
                                             </td>

@@ -28,7 +28,7 @@ const APPROVAL_STATUS: Record<string, { dot: string; text: string; label: string
 const fmt = (v: any) => Number(v ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtInt = (v: any) => Number(v ?? 0).toLocaleString('en-IN');
 
-export default function CostEstimateShow({ estimate, revisions = [], rfqAttachments = [], rfqLetter = null, comments = [], canSubmit, canApprove, canReject, jobSubmission = null, batchSize = 1, canDelete = false }: any) {
+export default function CostEstimateShow({ estimate, revisions = [], rfqAttachments = [], rfqLetter = null, comments = [], canSubmit, canApprove, canReject, jobSubmission = null, batchSize = 1, batchUrl = null, canDelete = false }: any) {
     const currentVersion = revisions[0]?.revision_no ?? null;
     const sectionLines = (section: string) => estimate.lines.filter((l: any) => l.section === section);
 
@@ -386,9 +386,13 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                     <div className="flex items-start gap-2 p-2.5 rounded-lg bg-indigo-50 border border-indigo-200">
                                         <i className="fi fi-rr-layers text-indigo-600 text-xs leading-none mt-0.5" />
                                         <div className="text-[11px] text-indigo-900 leading-relaxed">
-                                            Submitted as a <span className="font-bold">whole job</span> — approving or
-                                            rejecting here applies to all <span className="font-bold">{batchSize}</span> part
-                                            estimates of this job at once.
+                                            Sent for approval <span className="font-bold">together</span> — approving or
+                                            rejecting here applies to all <span className="font-bold">{batchSize}</span> estimates at once.
+                                            {batchUrl && batchUrl.includes('/batch/') && (
+                                                <Link href={batchUrl} className="block mt-1 font-semibold text-indigo-700 hover:underline">
+                                                    Review all {batchSize} together →
+                                                </Link>
+                                            )}
                                         </div>
                                     </div>
                                 )}

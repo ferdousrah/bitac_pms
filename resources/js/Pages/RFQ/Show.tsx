@@ -1,5 +1,5 @@
 import AppLayout from '@/Layouts/AppLayout';
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import FilePreviewModal, { PreviewableFile } from '@/Components/FilePicker/FilePreviewModal';
 import PdfPopupModal from '@/Components/PdfPopupModal';
@@ -238,7 +238,55 @@ function ReferenceDetails({ item, onPreview }: { item: any; onPreview: (files: a
     );
 }
 
-export default function RFQShow({ rfq }: any) {
+/**
+ * Send the RFQ's cost estimates for approval together — the approver gets
+ * "RFQ #N · K estimates" once and decides them on one page.
+ */
+function EstimateApprovalBar({ rfqId, info }: { rfqId: number; info: any }) {
+    const [sending, setSending] = useState(false);
+    if (!info || info.count === 0) return null;
+
+    const uncosted = [
+        info.uncosted_jobs ? `${info.uncosted_jobs} job(s)` : null,
+        info.uncosted_parts ? `${info.uncosted_parts} part(s)` : null,
+    ].filter(Boolean).join(' and ');
+
+    const send = () => {
+        const n = info.submittable;
+        let msg = n > 1
+            ? `Send all ${n} cost estimates of this RFQ for approval together?\n\nThe approver will decide them as one.`
+            : 'Send this cost estimate for approval?';
+        if (uncosted) msg += `\n\nNote: ${uncosted} not costed yet — they will not be included.`;
+        if (!confirm(msg)) return;
+        setSending(true);
+        router.post(`/cost-estimates/rfq/${rfqId}/submit-approval`, {}, { preserveScroll: true, onFinish: () => setSending(false) });
+    };
+
+    return (
+        <div className="mx-5 mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-surface-200 bg-surface-50 px-4 py-3">
+            <div className="min-w-0 flex-1 text-sm text-surface-700">
+                <span className="font-semibold text-surface-900">{info.count} cost estimate{info.count === 1 ? '' : 's'}</span>
+                {info.submittable > 0 && <> · <span>{info.submittable} not sent yet (৳{Number(info.submittable_total).toLocaleString('en-IN', { minimumFractionDigits: 2 })})</span></>}
+                {info.pending > 0 && <> · <span className="text-amber-700">{info.pending} awaiting approval</span></>}
+                {info.approved > 0 && <> · <span className="text-emerald-700">{info.approved} approved</span></>}
+                {uncosted && <div className="text-xs text-amber-700 mt-0.5">Not costed yet: {uncosted}</div>}
+            </div>
+            {info.review_url && (
+                <Link href={info.review_url} className="btn-outline btn-sm">
+                    <i className="fi fi-rr-layers text-xs leading-none" /> Review together
+                </Link>
+            )}
+            {info.submittable > 0 && (
+                <button type="button" onClick={send} disabled={sending} className="btn-primary btn-sm">
+                    <i className="fi fi-rr-paper-plane text-xs leading-none" />
+                    {sending ? 'Sending…' : info.submittable > 1 ? `Send all for approval (${info.submittable})` : 'Send for approval'}
+                </button>
+            )}
+        </div>
+    );
+}
+
+export default function RFQShow({ rfq, estimateApproval = null }: any) {
     // Aggregate: does any item have reference material?
     const anyReference = rfq.items?.some((i: any) => i.reference_type && i.reference_type !== 'none');
 
@@ -350,6 +398,7 @@ export default function RFQShow({ rfq }: any) {
                                 <h3 className="text-sm font-bold text-surface-900">Jobs</h3>
                                 <p className="text-xs text-surface-400 mt-0.5">{rfq.items?.length ?? 0} item(s) in this request</p>
                             </div>
+                            <EstimateApprovalBar rfqId={rfq.id} info={estimateApproval} />
                             <div className="card-body overflow-x-auto">
                                 {/* Desktop table */}
                                 <div className="hidden sm:block">
