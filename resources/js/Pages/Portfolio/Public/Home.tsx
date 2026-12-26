@@ -71,7 +71,7 @@ export default function Home({ slides, featured, services, news, events, photos,
                             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-brand-500/30 blur-3xl" />
                             <i className="fi fi-rr-quote-right absolute top-6 right-7 text-5xl text-white/10 leading-none" />
                             <div className="relative">
-                                <div className="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-300">Our mission</div>
+                                <div className="text-caption uppercase tracking-[0.2em] font-bold text-amber-300">Our mission</div>
                                 <p className="text-lg leading-relaxed mt-3 text-white/90 font-medium">{site?.mission}</p>
 
                                 {services.length > 0 && (
@@ -92,7 +92,7 @@ export default function Home({ slides, featured, services, news, events, photos,
                         </div>
                         <div className="absolute -bottom-6 -left-6 hidden sm:flex items-center gap-3 rounded-2xl bg-white shadow-xl shadow-surface-900/10 border border-surface-100 px-5 py-4">
                             <span className="text-3xl font-extrabold text-brand-600 tabular-nums">{stats.years}+</span>
-                            <span className="text-[11px] leading-tight font-semibold text-surface-500 uppercase tracking-wider">
+                            <span className="text-caption leading-tight font-semibold text-surface-500 uppercase tracking-wider">
                                 years serving<br />the nation
                             </span>
                         </div>
@@ -220,7 +220,7 @@ function EngineeringHero({ site, stats, bitac, services }: { site: any; stats: S
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28 grid lg:grid-cols-12 gap-12 items-center">
                 <div className="lg:col-span-7 animate-fade-in">
                     <div className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-white/[0.07] border border-white/10 text-white/80 text-xs font-semibold backdrop-blur">
-                        <span className="px-2.5 py-1 rounded-full bg-brand-500 text-white text-[10px] font-bold uppercase tracking-wider">Since 1962</span>
+                        <span className="px-2.5 py-1 rounded-full bg-brand-500 text-white text-2xs font-bold uppercase tracking-wider">Since 1962</span>
                         {bitac?.ministry_bn || 'Ministry of Industries'} · Government of Bangladesh
                     </div>
 
@@ -349,7 +349,7 @@ function FloatCard({ className, icon, value, title, label }: {
                     <i className={`fi ${icon} text-base leading-none`} />
                 </span>
                 <span className="min-w-0">
-                    <span className="block text-[10px] uppercase tracking-wider font-semibold text-amber-300">{label}</span>
+                    <span className="block text-2xs uppercase tracking-wider font-semibold text-amber-300">{label}</span>
                     {value ? (
                         <span className="block text-xl font-extrabold text-white tabular-nums leading-none mt-1">{value}</span>
                     ) : (
@@ -379,7 +379,7 @@ function StatsStrip({ stats }: { stats: Stats }) {
                         </span>
                         <span>
                             <span className="block text-3xl font-extrabold text-white tabular-nums leading-none">{value}</span>
-                            <span className="block text-[11px] text-white/50 mt-1.5 uppercase tracking-wider font-semibold">{label}</span>
+                            <span className="block text-caption text-white/50 mt-1.5 uppercase tracking-wider font-semibold">{label}</span>
                         </span>
                     </div>
                 ))}
@@ -408,7 +408,7 @@ function Process() {
                     <li key={title} className="group text-center">
                         <span className="relative mx-auto w-16 h-16 rounded-2xl bg-white border border-surface-200 shadow-lg shadow-surface-900/5 flex items-center justify-center text-brand-600 group-hover:bg-brand-600 group-hover:text-white group-hover:border-brand-600 group-hover:-translate-y-1 transition-all duration-300">
                             <i className={`fi ${icon} text-xl leading-none`} />
-                            <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-ink-900 text-white text-[10px] font-bold flex items-center justify-center tabular-nums ring-4 ring-white">
+                            <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-ink-900 text-white text-2xs font-bold flex items-center justify-center tabular-nums ring-4 ring-white">
                                 {i + 1}
                             </span>
                         </span>
@@ -444,7 +444,7 @@ function ClientMarquee({ clients }: { clients: { name: string; logo?: string | n
                                 <ClientMark name={c.name} logo={c.logo} className="w-14 h-10 rounded-xl text-sm" />
                                 <span className="text-sm font-semibold text-surface-700 whitespace-nowrap">{c.name}</span>
                                 {c.type && (
-                                    <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                                    <span className={`text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
                                         c.type === 'Government' ? 'bg-emerald-50 text-emerald-700' : 'bg-sky-50 text-sky-700'
                                     }`}>
                                         {c.type === 'Government' ? 'Govt' : 'Private'}
@@ -551,7 +551,7 @@ function NewsGrid({ news }: { news: NewsRow[] }) {
                             <span className="min-w-0 py-1 pr-2 flex flex-col">
                                 <span className="flex items-center gap-2">
                                     <KindBadge kind={n.kind} />
-                                    <span className="text-[11px] text-surface-400">{n.published}</span>
+                                    <span className="text-caption text-surface-400">{n.published}</span>
                                 </span>
                                 <span className="block text-[15px] font-bold text-surface-900 mt-2 leading-snug line-clamp-2 group-hover:text-brand-700 transition-colors">
                                     {n.title}
@@ -580,7 +580,7 @@ function EventsPanel({ events }: { events: NewsRow[] }) {
             <div className="relative">
                 <div className="flex items-center justify-between">
                     <div>
-                        <div className="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-300">Diary</div>
+                        <div className="text-caption uppercase tracking-[0.2em] font-bold text-amber-300">Diary</div>
                         <h3 className="text-xl font-bold text-white mt-1">Upcoming events</h3>
                     </div>
                     <span className="w-11 h-11 rounded-2xl bg-white/10 text-amber-300 flex items-center justify-center">
@@ -595,17 +595,17 @@ function EventsPanel({ events }: { events: NewsRow[] }) {
                             <Link key={e.slug} href={`/portfolio/news/${e.slug}`}
                                   className="group flex gap-4 p-3 rounded-2xl bg-white/[0.05] border border-white/10 hover:bg-white/[0.1] hover:border-brand-400/40 transition-all">
                                 <span className="w-16 shrink-0 rounded-xl bg-white text-center py-2.5 shadow-lg shadow-black/20">
-                                    <span className="block text-[10px] uppercase font-bold tracking-wider text-brand-600">{month}</span>
+                                    <span className="block text-2xs uppercase font-bold tracking-wider text-brand-600">{month}</span>
                                     <span className="block text-2xl font-extrabold text-surface-900 leading-none mt-0.5 tabular-nums">{day}</span>
-                                    {year && <span className="block text-[9px] text-surface-400 mt-0.5 tabular-nums">{year}</span>}
+                                    {year && <span className="block text-2xs text-surface-400 mt-0.5 tabular-nums">{year}</span>}
                                 </span>
                                 <span className="min-w-0 py-1">
                                     <span className="block text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-brand-200 transition-colors">
                                         {e.title}
                                     </span>
                                     {e.location && (
-                                        <span className="flex items-center gap-1.5 text-[11px] text-white/50 mt-2">
-                                            <i className="fi fi-rr-marker text-[10px] leading-none" />{e.location}
+                                        <span className="flex items-center gap-1.5 text-caption text-white/50 mt-2">
+                                            <i className="fi fi-rr-marker text-2xs leading-none" />{e.location}
                                         </span>
                                     )}
                                 </span>

@@ -122,12 +122,12 @@ export default function IedComplaintsIndex({ complaints, stats, filters }: any) 
                                                 {c.work_order ? (
                                                     <div>
                                                         <div className="font-bold text-surface-900 text-sm">Job #{c.work_order.job_number ?? '—'}</div>
-                                                        <div className="text-[11px] text-surface-400 font-mono mt-0.5">{c.work_order.wo_number}</div>
+                                                        <div className="text-caption text-surface-400 font-mono mt-0.5">{c.work_order.wo_number}</div>
                                                     </div>
                                                 ) : <span className="text-surface-300">—</span>}
                                             </td>
                                             <td>
-                                                <span className={`badge ${CATEGORY_BADGE[c.category] ?? 'badge-slate'} text-[10px]`}>{CATEGORY_LABEL[c.category] ?? c.category}</span>
+                                                <span className={`badge ${CATEGORY_BADGE[c.category] ?? 'badge-slate'} text-2xs`}>{CATEGORY_LABEL[c.category] ?? c.category}</span>
                                             </td>
                                             <td>
                                                 <span className={`badge ${STATUS_BADGE[c.status] ?? 'badge-slate'}`}>{String(c.status).replace(/_/g, ' ')}</span>
@@ -137,7 +137,7 @@ export default function IedComplaintsIndex({ complaints, stats, filters }: any) 
                                                 {c.responded_at ? (
                                                     <div>
                                                         <div>{c.responded_at}</div>
-                                                        {c.responded_by && <div className="text-[10px] text-surface-400">by {c.responded_by}</div>}
+                                                        {c.responded_by && <div className="text-2xs text-surface-400">by {c.responded_by}</div>}
                                                     </div>
                                                 ) : <span className="text-surface-300">—</span>}
                                             </td>
@@ -168,7 +168,7 @@ function StatTile({ label, value, icon, color }: any) {
             </div>
             <div>
                 <div className="text-2xl font-bold text-surface-900 leading-none">{value}</div>
-                <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider mt-1">{label}</div>
+                <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider mt-1">{label}</div>
             </div>
         </div>
     );

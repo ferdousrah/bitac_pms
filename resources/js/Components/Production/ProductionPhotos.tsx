@@ -74,14 +74,14 @@ export default function ProductionPhotos({ data, uploadUrl, completeUrl }: { dat
             <div className="card-header flex items-center justify-between gap-2">
                 <div>
                     <h3 className="text-sm font-bold text-surface-900">{completeUrl ? 'Job Completion' : 'Production Photos'}</h3>
-                    <p className="text-[11px] text-surface-500 mt-0.5">
+                    <p className="text-caption text-surface-500 mt-0.5">
                         {completeUrl
                             ? `Production photos — at least ${data.min} to complete the job`
                             : `Photos of the finished work — PCD needs at least ${data.min} to complete the job`}
                     </p>
                 </div>
-                <span className={`shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${short === 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>
-                    <i className="fi fi-rr-camera text-[10px] mr-1" />{have}{data.locked ? '' : ` / ${data.min}`}
+                <span className={`shrink-0 text-caption font-bold px-2 py-0.5 rounded-full ${short === 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>
+                    <i className="fi fi-rr-camera text-2xs mr-1" />{have}{data.locked ? '' : ` / ${data.min}`}
                 </span>
             </div>
             <div className="card-body space-y-4">
@@ -90,7 +90,7 @@ export default function ProductionPhotos({ data, uploadUrl, completeUrl }: { dat
                         <div className="flex items-center gap-2 text-sm font-semibold">
                             <i className="fi fi-rr-badge-check text-sm leading-none" /> Job completed
                         </div>
-                        <div className="text-[11px] opacity-80 mt-0.5">{data.completed.by ?? 'Automatically'} · {data.completed.at}</div>
+                        <div className="text-caption opacity-80 mt-0.5">{data.completed.by ?? 'Automatically'} · {data.completed.at}</div>
                         {data.completed.note && <div className="text-xs mt-1.5 whitespace-pre-line">{data.completed.note}</div>}
                     </div>
                 )}
@@ -103,7 +103,7 @@ export default function ProductionPhotos({ data, uploadUrl, completeUrl }: { dat
                                     <img src={p.url} alt={p.caption || p.filename} loading="lazy" className="w-full h-full object-cover" />
                                 </button>
                                 {p.caption && (
-                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-1.5 pt-4 pb-1 text-[10px] font-medium text-white truncate pointer-events-none">
+                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-1.5 pt-4 pb-1 text-2xs font-medium text-white truncate pointer-events-none">
                                         {p.caption}
                                     </div>
                                 )}
@@ -131,7 +131,7 @@ export default function ProductionPhotos({ data, uploadUrl, completeUrl }: { dat
                                         onChange={(e) => setStaged((all) => all.map((x, j) => j === i ? { ...x, caption: e.target.value } : x))}
                                         placeholder="Caption (optional, e.g. Finished shaft, front view)"
                                         className="form-input !py-1 text-xs" />
-                                    <div className="text-[10px] text-surface-500 truncate mt-0.5">{s.file.name} · {(s.file.size / 1024).toFixed(0)} KB</div>
+                                    <div className="text-2xs text-surface-500 truncate mt-0.5">{s.file.name} · {(s.file.size / 1024).toFixed(0)} KB</div>
                                 </div>
                                 <button type="button" onClick={() => unstage(i)} className="text-surface-400 hover:text-red-600 text-xs shrink-0" title="Remove">✕</button>
                             </div>
@@ -153,7 +153,7 @@ export default function ProductionPhotos({ data, uploadUrl, completeUrl }: { dat
                         className="w-full flex flex-col items-center justify-center gap-1 p-3 rounded-lg border-2 border-dashed border-brand-200 bg-brand-50/30 hover:bg-brand-50 transition-colors">
                         <i className="fi fi-rr-camera text-brand-500 text-base leading-none" />
                         <span className="text-xs font-semibold text-brand-700">Add production photos</span>
-                        <span className="text-[10px] text-surface-500">JPG / PNG / WebP · up to 10 at a time · max 10 MB each</span>
+                        <span className="text-2xs text-surface-500">JPG / PNG / WebP · up to 10 at a time · max 10 MB each</span>
                     </button>
                 )}
                 <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden"

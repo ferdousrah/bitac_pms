@@ -55,22 +55,22 @@ export default function GatePassOut({ passes, filters, customers = [], counts = 
                 <div className="card">
                     <div className="card-body flex flex-wrap items-end gap-3">
                         <div className="relative flex-1 min-w-[14rem]">
-                            <label className="form-label !text-[11px]">Search</label>
-                            <i className="fi fi-rr-search absolute left-3 bottom-[0.7rem] text-[11px] leading-none text-surface-400" />
+                            <label className="form-label !text-caption">Search</label>
+                            <i className="fi fi-rr-search absolute left-3 bottom-[0.7rem] text-caption leading-none text-surface-400" />
                             <input className="form-input !py-1.5 !pl-8 text-sm w-full" placeholder="Pass no., client, item, vehicle…  (Enter)"
                                 value={f.search ?? ''} onChange={(e) => setF({ ...f, search: e.target.value })}
                                 onKeyDown={(e) => e.key === 'Enter' && go()} />
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">From</label>
+                            <label className="form-label !text-caption">From</label>
                             <input type="date" className="form-input !py-1.5 text-sm" value={f.date_from ?? ''} onChange={(e) => go({ date_from: e.target.value })} />
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">To</label>
+                            <label className="form-label !text-caption">To</label>
                             <input type="date" className="form-input !py-1.5 text-sm" value={f.date_to ?? ''} onChange={(e) => go({ date_to: e.target.value })} />
                         </div>
                         <div className="min-w-[14rem]">
-                            <label className="form-label !text-[11px]">Client</label>
+                            <label className="form-label !text-caption">Client</label>
                             <select className="form-select !py-1.5 text-sm w-full" value={f.customer_id ?? ''} onChange={(e) => go({ customer_id: e.target.value })}>
                                 <option value="">All clients</option>
                                 {customers.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -98,7 +98,7 @@ export default function GatePassOut({ passes, filters, customers = [], counts = 
                         ) : (
                             <table className="w-full text-[13px]">
                                 <thead>
-                                    <tr className="border-b border-surface-200 text-[10px] uppercase tracking-wider text-surface-400 font-bold">
+                                    <tr className="border-b border-surface-200 text-2xs uppercase tracking-wider text-surface-400 font-bold">
                                         <th className="text-left px-4 py-2.5 w-40">Pass</th>
                                         <th className="text-left px-3 py-2.5">Client</th>
                                         <th className="text-left px-3 py-2.5">Items going out</th>
@@ -111,17 +111,17 @@ export default function GatePassOut({ passes, filters, customers = [], counts = 
                                         <tr key={p.id} className="border-b border-surface-50 hover:bg-brand-50/30 transition-colors align-top">
                                             <td className="px-4 py-3">
                                                 <div className="font-semibold text-surface-900">{p.pass_no}</div>
-                                                <div className="text-[11px] text-surface-500">{p.pass_date}</div>
+                                                <div className="text-caption text-surface-500">{p.pass_date}</div>
                                                 <span className={`badge ${STATUS_BADGE[p.status] ?? 'badge-slate'} mt-1`}>{STATUS_LABEL[p.status] ?? p.status}</span>
                                             </td>
                                             <td className="px-3 py-3 max-w-[16rem]">
                                                 <div className="font-semibold text-surface-800 line-clamp-2">{p.customer}</div>
                                                 {(p.rep || p.vehicle_no) && (
-                                                    <div className="text-[11px] text-surface-500 mt-0.5">
+                                                    <div className="text-caption text-surface-500 mt-0.5">
                                                         {p.rep}{p.rep && p.vehicle_no ? ' · ' : ''}{p.vehicle_no && <span>Vehicle {p.vehicle_no}</span>}
                                                     </div>
                                                 )}
-                                                {p.rfq_id && <div className="text-[11px] text-surface-400">RFQ #{p.rfq_id}</div>}
+                                                {p.rfq_id && <div className="text-caption text-surface-400">RFQ #{p.rfq_id}</div>}
                                             </td>
                                             <td className="px-3 py-3">
                                                 <ul className="space-y-0.5">
@@ -132,11 +132,11 @@ export default function GatePassOut({ passes, filters, customers = [], counts = 
                                                         </li>
                                                     ))}
                                                 </ul>
-                                                {p.items.length > 3 && <div className="text-[11px] text-surface-400 mt-0.5">+{p.items.length - 3} more</div>}
+                                                {p.items.length > 3 && <div className="text-caption text-surface-400 mt-0.5">+{p.items.length - 3} more</div>}
                                             </td>
                                             <td className="px-3 py-3 text-[12px] text-surface-600">
                                                 <div>{p.issued_by ?? '—'}</div>
-                                                {p.approved_by && <div className="text-[11px] text-emerald-700">Approved · {p.approved_by}</div>}
+                                                {p.approved_by && <div className="text-caption text-emerald-700">Approved · {p.approved_by}</div>}
                                             </td>
                                             <td className="px-4 py-3 text-right">
                                                 <button type="button" className="btn-outline btn-sm"

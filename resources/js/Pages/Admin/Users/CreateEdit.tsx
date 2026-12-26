@@ -190,7 +190,7 @@ export default function UserCreateEdit({ user, roles, sections = [], centers = [
                                         />
                                         <div className="flex-1 flex flex-col gap-1.5">
                                             <label className="btn-outline cursor-pointer text-xs self-start">
-                                                <i className="fi fi-rr-refresh text-[10px] leading-none" />
+                                                <i className="fi fi-rr-refresh text-2xs leading-none" />
                                                 Replace
                                                 <input
                                                     type="file"
@@ -204,7 +204,7 @@ export default function UserCreateEdit({ user, roles, sections = [], centers = [
                                                 onClick={clearSignature}
                                                 className="text-xs text-red-600 hover:text-red-700 self-start flex items-center gap-1 mt-1"
                                             >
-                                                <i className="fi fi-rr-trash text-[10px] leading-none" />
+                                                <i className="fi fi-rr-trash text-2xs leading-none" />
                                                 Remove signature
                                             </button>
                                         </div>
@@ -452,7 +452,7 @@ export default function UserCreateEdit({ user, roles, sections = [], centers = [
                     <form onSubmit={submitHandover} className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto">
                         <div className="px-5 py-3 border-b border-surface-100">
                             <h3 className="text-sm font-bold text-surface-900">Hand over {user.name}'s post</h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">The new person signs in with <b>{user.email}</b> and the password you set here.</p>
+                            <p className="text-caption text-surface-500 mt-0.5">The new person signs in with <b>{user.email}</b> and the password you set here.</p>
                         </div>
                         <div className="p-5 space-y-4">
                             <div>

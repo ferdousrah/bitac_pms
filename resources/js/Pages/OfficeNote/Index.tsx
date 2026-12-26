@@ -40,7 +40,7 @@ export default function OfficeNoteIndex({ notes, filters = {}, awaitingCount = 0
                         <button onClick={() => go({ tab: 'awaiting', status: '' })}
                             className={`px-4 py-1.5 rounded-lg text-sm font-semibold inline-flex items-center gap-2 ${tab === 'awaiting' ? 'bg-white shadow-sm text-surface-900' : 'text-surface-500'}`}>
                             Waiting for my signature
-                            {awaitingCount > 0 && <span className="px-1.5 rounded-md bg-amber-500 text-white text-[11px]">{awaitingCount}</span>}
+                            {awaitingCount > 0 && <span className="px-1.5 rounded-md bg-amber-500 text-white text-caption">{awaitingCount}</span>}
                         </button>
                     </div>
                     <Link href="/office-notes/create" className="btn-primary">
@@ -78,7 +78,7 @@ export default function OfficeNoteIndex({ notes, filters = {}, awaitingCount = 0
                         ) : (
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2 w-28">No.</th>
                                         <th className="text-left px-3 py-2">Subject</th>
                                         <th className="text-left px-3 py-2 w-32">Department</th>
@@ -93,17 +93,17 @@ export default function OfficeNoteIndex({ notes, filters = {}, awaitingCount = 0
                                             <td className="px-4 py-2.5 font-mono text-xs text-surface-600">{n.note_no ?? '—'}</td>
                                             <td className="px-3 py-2.5">
                                                 <Link href={`/office-notes/${n.id}`} className="font-semibold text-surface-900 hover:text-brand-700">{n.subject}</Link>
-                                                <p className="text-[11px] text-surface-400">by {n.created_by}</p>
+                                                <p className="text-caption text-surface-400">by {n.created_by}</p>
                                             </td>
                                             <td className="px-3 py-2.5 text-xs text-surface-700" style={{ fontFamily: 'Nikosh, sans-serif', fontSize: 14 }}>{n.department ?? '—'}</td>
                                             <td className="px-3 py-2.5 text-xs text-surface-500">{n.note_date ?? '—'}</td>
                                             <td className="px-3 py-2.5">
-                                                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold uppercase whitespace-nowrap ${NOTE_BADGE[n.status] ?? NOTE_BADGE.draft}`}>{n.status_label}</span>
-                                                {n.awaiting_me && <p className="text-[10px] font-semibold text-amber-700 mt-0.5">your signature</p>}
+                                                <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold uppercase whitespace-nowrap ${NOTE_BADGE[n.status] ?? NOTE_BADGE.draft}`}>{n.status_label}</span>
+                                                {n.awaiting_me && <p className="text-2xs font-semibold text-amber-700 mt-0.5">your signature</p>}
                                             </td>
                                             <td className="px-4 py-2.5">
                                                 <div className="flex items-center justify-end gap-1.5">
-                                                    <Link href={`/office-notes/${n.id}`} className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100">Open</Link>
+                                                    <Link href={`/office-notes/${n.id}`} className="px-2 py-1 rounded-lg text-caption font-semibold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100">Open</Link>
                                                     <button onClick={() => setPdf({ open: true, url: `/office-notes/${n.id}/pdf?preview=base64&lang=bn`, title: n.subject })} title="PDF"
                                                         className="w-7 h-7 inline-flex items-center justify-center rounded-lg text-surface-500 hover:bg-surface-100"><i className="fi fi-rr-file-pdf text-xs leading-none" /></button>
                                                     {canEnvelope && (

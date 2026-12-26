@@ -66,7 +66,7 @@ const statusChip = (text: string, tone: 'slate' | 'amber' | 'green') => {
         amber: 'bg-white text-amber-700 border-amber-200',
         green: 'bg-white text-emerald-700 border-emerald-200',
     };
-    return `text-[9px] px-1.5 py-0.5 rounded border font-bold uppercase tracking-wide ${tones[tone]}`;
+    return `text-2xs px-1.5 py-0.5 rounded border font-bold uppercase tracking-wide ${tones[tone]}`;
 };
 
 /**
@@ -93,8 +93,8 @@ export default function JobDocuments({ documents, className = '' }: { documents:
     }) => (
         <div className="space-y-1.5">
             <div className="flex items-center gap-1.5">
-                <i className={`fi ${icon} text-[11px] leading-none ${TONES[tone].head}`} />
-                <p className={`text-[10px] uppercase tracking-wider font-bold ${TONES[tone].head}`}>
+                <i className={`fi ${icon} text-caption leading-none ${TONES[tone].head}`} />
+                <p className={`text-2xs uppercase tracking-wider font-bold ${TONES[tone].head}`}>
                     {label}{n !== undefined && n > 1 ? ` (${n})` : ''}
                 </p>
             </div>
@@ -111,14 +111,14 @@ export default function JobDocuments({ documents, className = '' }: { documents:
             </div>
             <div className="min-w-0 flex-1">
                 <div className="font-bold text-surface-900 text-sm truncate leading-tight">{title}</div>
-                {subtitle && <p className="text-[11px] text-surface-500 truncate mt-0.5">{subtitle}</p>}
+                {subtitle && <p className="text-caption text-surface-500 truncate mt-0.5">{subtitle}</p>}
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
                 {badge}
                 {action}
                 <button type="button" onClick={onOpen} title="Open PDF"
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold shadow-sm transition-colors ${TONES[tone].btn}`}>
-                    <i className="fi fi-rr-file-pdf text-[10px] leading-none" /> PDF
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-caption font-bold shadow-sm transition-colors ${TONES[tone].btn}`}>
+                    <i className="fi fi-rr-file-pdf text-2xs leading-none" /> PDF
                 </button>
             </div>
         </div>
@@ -135,7 +135,7 @@ export default function JobDocuments({ documents, className = '' }: { documents:
                     </div>
                     <div className="min-w-0">
                         <h3 className="text-sm font-bold text-emerald-900 leading-tight">Documents</h3>
-                        <p className="text-[11px] text-emerald-700/70 leading-tight mt-0.5">
+                        <p className="text-caption text-emerald-700/70 leading-tight mt-0.5">
                             Everything that came with this job from IED
                         </p>
                     </div>
@@ -214,8 +214,8 @@ export default function JobDocuments({ documents, className = '' }: { documents:
                                         badge={<span className={statusChip(gp.status, 'slate')}>{gp.status.replace(/_/g, ' ')}</span>}
                                         action={gp.out_url ? (
                                             <Link href={gp.out_url} title={`Send ${gp.outstanding ?? ''} back out on a Gate Pass Out`}
-                                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-amber-300 text-amber-800 bg-amber-50 hover:bg-amber-100 transition-colors">
-                                                <i className="fi fi-rr-sign-out-alt text-[10px] leading-none" /> Gate Pass Out
+                                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-caption font-bold border border-amber-300 text-amber-800 bg-amber-50 hover:bg-amber-100 transition-colors">
+                                                <i className="fi fi-rr-sign-out-alt text-2xs leading-none" /> Gate Pass Out
                                             </Link>
                                         ) : null}
                                         onOpen={() => open(gp.pdf_url, gp.pass_no || `${label} #${gp.id}`)} />

@@ -77,7 +77,7 @@ export default function UpdateAvatarForm({ avatarUrl, userName, status }: Props)
                         </div>
                     )}
                     {preview && (
-                        <span className="absolute -top-1 -right-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-500 text-white shadow-sm">
+                        <span className="absolute -top-1 -right-1 px-2 py-0.5 rounded-full text-2xs font-bold uppercase tracking-wider bg-amber-500 text-white shadow-sm">
                             Preview
                         </span>
                     )}

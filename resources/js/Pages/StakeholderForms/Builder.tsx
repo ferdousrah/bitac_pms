@@ -114,9 +114,9 @@ export default function StakeholderFormBuilder({ form, sections: initSections, q
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                     <div className="flex items-center gap-2">
                         <Link href="/ied/stakeholder-forms" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                            <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back
+                            <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back
                         </Link>
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border ${
                             form.status === 'published' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                             : form.status === 'closed' ? 'bg-rose-50 text-rose-700 border-rose-200'
                             : 'bg-slate-50 text-slate-600 border-slate-200'
@@ -150,7 +150,7 @@ export default function StakeholderFormBuilder({ form, sections: initSections, q
                     <div className="card sticky top-4 self-start">
                         <div className="card-header">
                             <h3 className="text-sm font-bold text-surface-900">Add Question</h3>
-                            <p className="text-[11px] text-surface-400 mt-0.5">Click a type to add</p>
+                            <p className="text-caption text-surface-400 mt-0.5">Click a type to add</p>
                         </div>
                         <div className="card-body p-2 space-y-1">
                             {QUESTION_TYPES.map(qt => (
@@ -162,7 +162,7 @@ export default function StakeholderFormBuilder({ form, sections: initSections, q
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-xs font-semibold text-surface-900">{qt.label}</div>
-                                        <div className="text-[10px] text-surface-400 truncate">{qt.hint}</div>
+                                        <div className="text-2xs text-surface-400 truncate">{qt.hint}</div>
                                     </div>
                                 </button>
                             ))}
@@ -174,7 +174,7 @@ export default function StakeholderFormBuilder({ form, sections: initSections, q
                                 </div>
                                 <div className="flex-1">
                                     <div className="text-xs font-semibold text-surface-900">Add Section</div>
-                                    <div className="text-[10px] text-surface-400">Group related questions</div>
+                                    <div className="text-2xs text-surface-400">Group related questions</div>
                                 </div>
                             </button>
                         </div>
@@ -188,7 +188,7 @@ export default function StakeholderFormBuilder({ form, sections: initSections, q
                             <div className="card-body">
                                 <h2 className="text-xl font-bold text-surface-900">{form.title}</h2>
                                 {form.description && <p className="text-sm text-surface-500 mt-1">{form.description}</p>}
-                                <p className="text-[11px] text-surface-400 mt-2">Year {form.year} · {questions.length} question{questions.length !== 1 ? 's' : ''}{sections.length > 0 && ` · ${sections.length} section${sections.length !== 1 ? 's' : ''}`}</p>
+                                <p className="text-caption text-surface-400 mt-2">Year {form.year} · {questions.length} question{questions.length !== 1 ? 's' : ''}{sections.length > 0 && ` · ${sections.length} section${sections.length !== 1 ? 's' : ''}`}</p>
                             </div>
                         </div>
 
@@ -344,8 +344,8 @@ function QuestionCard({ question, index, sections, onUpdate, onRemove, onMoveUp,
                             ))}
                             <button type="button"
                                 onClick={() => onUpdate({ options: [...(question.options ?? []), `Option ${question.options.length + 1}`] })}
-                                className="text-[11px] text-brand-600 hover:text-brand-700 font-semibold inline-flex items-center gap-1 mt-1">
-                                <i className="fi fi-rr-plus text-[10px] leading-none" /> Add option
+                                className="text-caption text-brand-600 hover:text-brand-700 font-semibold inline-flex items-center gap-1 mt-1">
+                                <i className="fi fi-rr-plus text-2xs leading-none" /> Add option
                             </button>
                         </div>
                     )}
@@ -353,14 +353,14 @@ function QuestionCard({ question, index, sections, onUpdate, onRemove, onMoveUp,
 
                 {/* Footer */}
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-surface-100">
-                    <div className="flex items-center gap-3 text-[11px] text-surface-500">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold uppercase tracking-wider text-[9px]">
-                            <i className={`fi ${typeMeta?.icon} text-[9px] leading-none`} /> {typeMeta?.label}
+                    <div className="flex items-center gap-3 text-caption text-surface-500">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold uppercase tracking-wider text-2xs">
+                            <i className={`fi ${typeMeta?.icon} text-2xs leading-none`} /> {typeMeta?.label}
                         </span>
                         {sections.length > 0 && (
                             <select value={question.section_index ?? ''}
                                 onChange={e => onUpdate({ section_index: e.target.value === '' ? null : parseInt(e.target.value) })}
-                                className="form-select text-[11px] py-1 px-2 w-auto">
+                                className="form-select text-caption py-1 px-2 w-auto">
                                 <option value="">No section</option>
                                 {sections.map((s: Section, i: number) => <option key={i} value={i}>{s.title}</option>)}
                             </select>

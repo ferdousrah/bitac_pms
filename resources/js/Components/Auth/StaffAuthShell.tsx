@@ -62,7 +62,7 @@ export default function StaffAuthShell({ title, bitac, children }: {
                     </div>
                 </main>
 
-                <footer className="relative px-6 sm:px-10 py-6 flex items-center justify-between text-xs text-white/40">
+                <footer className="relative px-6 sm:px-10 py-6 flex items-center justify-between text-xs text-white/60">
                     <span>&copy; {new Date().getFullYear()} BITAC</span>
                     <a href="https://technocratsbd.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                         Developed by <span className="font-semibold text-white/60">Technocrats</span>

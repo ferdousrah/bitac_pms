@@ -49,7 +49,7 @@ export default function CustomerDocumentsIndex({ workOrders, standaloneGatePasse
                                     </div>
                                     <div>
                                         <h3 className="text-sm font-bold text-surface-900">Gate Passes</h3>
-                                        <p className="text-[11px] text-surface-500 mt-0.5">Print and show these at BITAC's gate when bringing or collecting items.</p>
+                                        <p className="text-caption text-surface-500 mt-0.5">Print and show these at BITAC's gate when bringing or collecting items.</p>
                                     </div>
                                 </div>
                             </div>
@@ -70,20 +70,20 @@ export default function CustomerDocumentsIndex({ workOrders, standaloneGatePasse
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-1.5">
                                                 <span className="font-mono text-xs font-bold text-surface-900">{gp.pass_no}</span>
-                                                <span className="inline-flex px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-surface-100 text-surface-600">
+                                                <span className="inline-flex px-1.5 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-surface-100 text-surface-600">
                                                     {gp.direction === 'in' ? 'Gate Pass In' : 'Gate Pass Out'}
                                                 </span>
                                             </div>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">
+                                            <div className="text-2xs text-surface-400 mt-0.5">
                                                 {gp.pass_date ?? gp.issued_at} · RFQ #{gp.rfq_id}
                                                 {gp.customer_ref_no && <span> · Ref: {gp.customer_ref_no}</span>}
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-2 shrink-0">
-                                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 text-rose-700 text-[10px] font-bold">
-                                                <i className="fi fi-rr-file-pdf text-[9px] leading-none" /> PDF
+                                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 text-rose-700 text-2xs font-bold">
+                                                <i className="fi fi-rr-file-pdf text-2xs leading-none" /> PDF
                                             </span>
-                                            <i className="fi fi-rr-arrow-right text-[10px] text-surface-300 leading-none" />
+                                            <i className="fi fi-rr-arrow-right text-2xs text-surface-300 leading-none" />
                                         </div>
                                     </div>
                                 ))}
@@ -129,9 +129,9 @@ function JobCard({ wo, onPreview }: { wo: any; onPreview: (t: PdfTarget) => void
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-surface-400">{docCount} document{docCount === 1 ? '' : 's'}</span>
+                    <span className="text-caption text-surface-400">{docCount} document{docCount === 1 ? '' : 's'}</span>
                     <Link href={`/customer/work-orders/${wo.id}`} className="btn-outline btn-xs">
-                        <i className="fi fi-rr-eye text-[10px]" /> Open
+                        <i className="fi fi-rr-eye text-2xs" /> Open
                     </Link>
                 </div>
             </div>
@@ -310,15 +310,15 @@ function DocLink({ onClick, label, sub, badge, ext = 'PDF' }: any) {
             onClick={onClick}
             className="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg bg-white border border-surface-100 hover:border-brand-300 hover:shadow-sm transition-all text-left"
         >
-            <div className="w-9 h-9 rounded-lg bg-red-50 text-red-700 text-[10px] font-bold flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-red-50 text-red-700 text-2xs font-bold flex items-center justify-center shrink-0">
                 {ext}
             </div>
             <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-surface-800 truncate font-mono">{label}</div>
-                {sub && <div className="text-[10px] text-surface-500 truncate">{sub}</div>}
+                {sub && <div className="text-2xs text-surface-500 truncate">{sub}</div>}
             </div>
             {badge && (
-                <span className={`badge ${STATUS_BADGE[badge] ?? 'badge-slate'} text-[9px] shrink-0`}>
+                <span className={`badge ${STATUS_BADGE[badge] ?? 'badge-slate'} text-2xs shrink-0`}>
                     {String(badge).replace(/_/g, ' ')}
                 </span>
             )}

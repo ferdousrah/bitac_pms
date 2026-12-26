@@ -56,7 +56,7 @@ export default function NCRIndex({ ncrs, filters }: any) {
                         </div>
                         <div>
                             <div className="text-lg font-bold text-surface-900 leading-none tabular-nums">{total}</div>
-                            <div className="text-[10px] text-surface-500 uppercase tracking-wider font-semibold">Total</div>
+                            <div className="text-2xs text-surface-500 uppercase tracking-wider font-semibold">Total</div>
                         </div>
                     </div>
                 </div>
@@ -187,7 +187,7 @@ export default function NCRIndex({ ncrs, filters }: any) {
 
                                 <p className="text-sm text-surface-700 line-clamp-2">{ncr.defect_description}</p>
 
-                                <div className="flex items-center justify-between text-[10px] text-surface-400 pt-2 border-t border-surface-100">
+                                <div className="flex items-center justify-between text-2xs text-surface-400 pt-2 border-t border-surface-100">
                                     <span className="capitalize">
                                         <i className="fi fi-rr-settings text-xs leading-none mr-1" />
                                         {formatValue(ncr.disposition)}

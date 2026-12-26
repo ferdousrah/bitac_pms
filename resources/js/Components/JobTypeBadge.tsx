@@ -16,8 +16,8 @@ interface Props {
 }
 
 const SIZE_CLASSES = {
-    xs: 'px-1.5 py-0.5 text-[9px]',
-    sm: 'px-2 py-0.5 text-[10px]',
+    xs: 'px-1.5 py-0.5 text-2xs',
+    sm: 'px-2 py-0.5 text-2xs',
 };
 
 export default function JobTypeBadge({ type, size = 'sm', onlyRnd = false }: Props) {
@@ -31,7 +31,7 @@ export default function JobTypeBadge({ type, size = 'sm', onlyRnd = false }: Pro
     if (isRnd) {
         return (
             <span className={`inline-flex items-center gap-1 rounded-md bg-purple-50 text-purple-700 border border-purple-200 font-bold uppercase tracking-wider ${cls}`}>
-                <i className="fi fi-rr-lab text-[9px] leading-none" />
+                <i className="fi fi-rr-lab text-2xs leading-none" />
                 R&amp;D
             </span>
         );
@@ -39,7 +39,7 @@ export default function JobTypeBadge({ type, size = 'sm', onlyRnd = false }: Pro
 
     return (
         <span className={`inline-flex items-center gap-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-bold uppercase tracking-wider ${cls}`}>
-            <i className="fi fi-rr-tools text-[9px] leading-none" />
+            <i className="fi fi-rr-tools text-2xs leading-none" />
             Regular
         </span>
     );

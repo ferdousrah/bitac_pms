@@ -475,7 +475,7 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                     : 'text-surface-500 hover:text-surface-700'
                                             }`}
                                         >
-                                            <i className="fi fi-rr-lab text-[10px] leading-none mr-1" />
+                                            <i className="fi fi-rr-lab text-2xs leading-none mr-1" />
                                             R&amp;D
                                         </button>
                                     </div>
@@ -519,7 +519,7 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                             <div className="text-xs font-semibold text-surface-900 truncate">
                                                 {data.rfq_letter_title || 'RFQ letter'}
                                             </div>
-                                            <div className="text-[10px] text-surface-400 uppercase tracking-wider mt-0.5">
+                                            <div className="text-2xs text-surface-400 uppercase tracking-wider mt-0.5">
                                                 Currently attached · {existingLetterExt}
                                             </div>
                                         </div>
@@ -527,14 +527,14 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                             href={existingLetterUrl + (existingLetterUrl.includes('?') ? '&' : '?') + 'preview=1'}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="text-[11px] font-semibold text-brand-600 hover:underline shrink-0"
+                                            className="text-caption font-semibold text-brand-600 hover:underline shrink-0"
                                         >
                                             View
                                         </a>
                                         <button
                                             type="button"
                                             onClick={() => setData('remove_rfq_letter', true)}
-                                            className="text-[11px] font-semibold text-rose-600 hover:underline shrink-0"
+                                            className="text-caption font-semibold text-rose-600 hover:underline shrink-0"
                                         >
                                             Remove
                                         </button>
@@ -542,8 +542,8 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                 )}
 
                                 {existingLetterUrl && data.remove_rfq_letter && !data.rfq_letter && (
-                                    <div className="flex items-center justify-between px-3 py-2 mb-2 rounded-lg border border-rose-200 bg-rose-50/60 text-[11px] text-rose-700">
-                                        <span><i className="fi fi-rr-trash text-[10px] leading-none mr-1" /> Existing letter will be removed on save.</span>
+                                    <div className="flex items-center justify-between px-3 py-2 mb-2 rounded-lg border border-rose-200 bg-rose-50/60 text-caption text-rose-700">
+                                        <span><i className="fi fi-rr-trash text-2xs leading-none mr-1" /> Existing letter will be removed on save.</span>
                                         <button
                                             type="button"
                                             onClick={() => setData('remove_rfq_letter', false)}
@@ -582,7 +582,7 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                 <button
                                                     type="button"
                                                     onClick={() => setData('rfq_letter', null)}
-                                                    className="ml-2 text-[10px] text-rose-600 hover:underline"
+                                                    className="ml-2 text-2xs text-rose-600 hover:underline"
                                                 >
                                                     clear
                                                 </button>
@@ -703,19 +703,19 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                 <div className="flex items-center gap-2">
                                                     <i className="fi fi-rr-cubes text-indigo-500 text-xs leading-none" />
                                                     <span className="text-xs font-semibold text-surface-700">Parts</span>
-                                                    <span className="text-[10px] text-surface-400">quantity = what ONE {item.unit || 'unit'} of the job takes</span>
+                                                    <span className="text-2xs text-surface-400">quantity = what ONE {item.unit || 'unit'} of the job takes</span>
                                                     {item.parts.length > 0 && (
-                                                        <span className="badge badge-slate text-[10px]">{item.parts.length}</span>
+                                                        <span className="badge badge-slate text-2xs">{item.parts.length}</span>
                                                     )}
                                                 </div>
                                                 <button type="button" onClick={() => addPart(index)}
                                                     className="btn-ghost btn-xs text-indigo-600 hover:bg-indigo-50">
-                                                    <i className="fi fi-rr-plus text-[10px] leading-none" /> Add Part
+                                                    <i className="fi fi-rr-plus text-2xs leading-none" /> Add Part
                                                 </button>
                                             </div>
 
                                             {item.parts.length === 0 ? (
-                                                <p className="text-[11px] text-surface-400 italic">
+                                                <p className="text-caption text-surface-400 italic">
                                                     No parts added. Use this to break the job into individual parts — part numbers are assigned automatically,
                                                     and each part is cost-estimated separately.
                                                 </p>
@@ -724,7 +724,7 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                     {item.parts.map((pt: Part, pIndex: number) => (
                                                         <div key={pIndex} className="flex items-center gap-2">
                                                             <span
-                                                                className="shrink-0 w-12 text-center font-mono text-[11px] font-bold px-1.5 py-1.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100"
+                                                                className="shrink-0 w-12 text-center font-mono text-caption font-bold px-1.5 py-1.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100"
                                                                 title="Part No. — assigned automatically">
                                                                 {partNo(pIndex, item.parts.length)}
                                                             </span>
@@ -819,7 +819,7 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                         }`}>
                                                             <i className={`fi ${opt.icon} text-xs leading-none`} />
                                                         </div>
-                                                        <div className={`text-[10px] font-semibold text-center ${
+                                                        <div className={`text-2xs font-semibold text-center ${
                                                             item.reference_type === opt.value ? 'text-brand-700' : 'text-surface-600'
                                                         }`}>
                                                             {opt.label}
@@ -835,13 +835,13 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                             <i className="fi fi-rr-drafting-compass text-blue-500 text-xs leading-none" />
                                                             Drawings / Blueprints
                                                             {item.drawings.length > 0 && (
-                                                                <span className="px-1.5 py-0.5 rounded bg-blue-200 text-blue-800 text-[9px] font-bold">
+                                                                <span className="px-1.5 py-0.5 rounded bg-blue-200 text-blue-800 text-2xs font-bold">
                                                                     {item.drawings.length}
                                                                 </span>
                                                             )}
                                                         </span>
                                                         <button type="button" onClick={() => openPicker(index, 'drawing')}
-                                                            className="text-[10px] font-semibold text-blue-600 hover:text-blue-800 underline decoration-dotted">
+                                                            className="text-2xs font-semibold text-blue-600 hover:text-blue-800 underline decoration-dotted">
                                                             📂 Pick from Gallery
                                                         </button>
                                                     </div>
@@ -866,12 +866,12 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                                             {name}
                                                                         </span>
                                                                         {att.kind === 'gallery' && (
-                                                                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">
+                                                                            <span className="text-2xs px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">
                                                                                 gallery
                                                                             </span>
                                                                         )}
                                                                         {att.kind === 'upload' && (
-                                                                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 font-bold">
+                                                                            <span className="text-2xs px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 font-bold">
                                                                                 new
                                                                             </span>
                                                                         )}
@@ -889,8 +889,8 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                             addUploadedFiles(index, 'drawings', e.target.files);
                                                             e.target.value = '';
                                                         }}
-                                                        className="w-full text-xs file:mr-2 file:px-2.5 file:py-1 file:rounded-md file:border-0 file:text-[10px] file:font-semibold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200" />
-                                                    <p className="text-[10px] text-blue-600">PDF, JPG, PNG, DWG, DXF · max 10 MB each · select multiple at once</p>
+                                                        className="w-full text-xs file:mr-2 file:px-2.5 file:py-1 file:rounded-md file:border-0 file:text-2xs file:font-semibold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200" />
+                                                    <p className="text-2xs text-blue-600">PDF, JPG, PNG, DWG, DXF · max 10 MB each · select multiple at once</p>
                                                 </div>
                                             )}
 
@@ -906,7 +906,7 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                         </label>
                                                     </div>
                                                     <div className="form-group">
-                                                        <label className="form-label text-[10px] text-amber-800">Sample Condition / Description</label>
+                                                        <label className="form-label text-2xs text-amber-800">Sample Condition / Description</label>
                                                         <textarea value={item.sample_description}
                                                             onChange={e => setItemField(index, 'sample_description', e.target.value)}
                                                             rows={2} placeholder="e.g. Brass fitting, 2-inch, good condition..."
@@ -925,16 +925,16 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                     </div>
                                                     <div className="form-group">
                                                         <div className="flex items-center justify-between mb-1">
-                                                            <label className="form-label text-[10px] text-amber-800 mb-0 flex items-center gap-1.5">
+                                                            <label className="form-label text-2xs text-amber-800 mb-0 flex items-center gap-1.5">
                                                                 Sample Photos <span className="form-label-optional">(optional)</span>
                                                                 {item.sample_photos.length > 0 && (
-                                                                    <span className="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[9px] font-bold">
+                                                                    <span className="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-2xs font-bold">
                                                                         {item.sample_photos.length}
                                                                     </span>
                                                                 )}
                                                             </label>
                                                             <button type="button" onClick={() => openPicker(index, 'sample_photo')}
-                                                                className="text-[10px] font-semibold text-amber-700 hover:text-amber-900 underline decoration-dotted">
+                                                                className="text-2xs font-semibold text-amber-700 hover:text-amber-900 underline decoration-dotted">
                                                                 📂 Pick from Gallery
                                                             </button>
                                                         </div>
@@ -953,12 +953,12 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                                                 {name}
                                                                             </span>
                                                                             {att.kind === 'gallery' && (
-                                                                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">
+                                                                                <span className="text-2xs px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">
                                                                                     gallery
                                                                                 </span>
                                                                             )}
                                                                             {att.kind === 'upload' && (
-                                                                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">
+                                                                                <span className="text-2xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">
                                                                                     new
                                                                                 </span>
                                                                             )}
@@ -976,8 +976,8 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                                                                 addUploadedFiles(index, 'sample_photos', e.target.files);
                                                                 e.target.value = '';
                                                             }}
-                                                            className="w-full text-xs file:mr-2 file:px-2.5 file:py-1 file:rounded-md file:border-0 file:text-[10px] file:font-semibold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200" />
-                                                        <p className="text-[10px] text-amber-600 mt-1">Select multiple at once · max 5 MB each</p>
+                                                            className="w-full text-xs file:mr-2 file:px-2.5 file:py-1 file:rounded-md file:border-0 file:text-2xs file:font-semibold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200" />
+                                                        <p className="text-2xs text-amber-600 mt-1">Select multiple at once · max 5 MB each</p>
                                                     </div>
                                                 </div>
                                             )}
@@ -1017,12 +1017,12 @@ export default function RFQCreate({ customers, products, jobCategories, rfq }: a
                             <span className="text-xs text-surface-400 inline-flex items-center gap-1.5">
                                 {autosaving ? (
                                     <>
-                                        <i className="fi fi-rr-refresh text-[10px] leading-none animate-spin" />
+                                        <i className="fi fi-rr-refresh text-2xs leading-none animate-spin" />
                                         Saving draft…
                                     </>
                                 ) : (
                                     <>
-                                        <i className="fi fi-rr-cloud-check text-[10px] leading-none text-emerald-500" />
+                                        <i className="fi fi-rr-cloud-check text-2xs leading-none text-emerald-500" />
                                         Draft saved at {savedAt}
                                     </>
                                 )}

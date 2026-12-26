@@ -167,7 +167,7 @@ export default function JobCostingEdit({ job, entries, materials, operations, cu
                 <div className="card">
                     <div className="card-body flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                         <div className="min-w-0">
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-1">
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-1">
                                 Edit Job Costing · RFQ #{job.rfq_id}
                             </div>
                             <h2 className="text-lg font-bold text-surface-900">{job.job_description}</h2>
@@ -214,22 +214,22 @@ export default function JobCostingEdit({ job, entries, materials, operations, cu
                             <button type="button"
                                 onClick={() => active ? toggle(i) : startPart(i)}
                                 className="w-full flex flex-wrap items-center gap-3 px-4 py-3 text-left">
-                                <span className="shrink-0 font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                <span className="shrink-0 font-mono text-caption font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
                                     {p.part_no}
                                 </span>
                                 <span className="font-semibold text-surface-900">{p.name}</span>
                                 <span className="text-xs text-surface-400">×{p.quantity} {p.unit}</span>
-                                {p.estimate_no && <span className="font-mono text-[10px] font-bold text-brand-600">{p.estimate_no}</span>}
-                                {ap && <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${ap.cls}`}>{ap.label}</span>}
-                                {dirty && <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 font-semibold">{exists ? 'Changed' : 'New'}</span>}
+                                {p.estimate_no && <span className="font-mono text-2xs font-bold text-brand-600">{p.estimate_no}</span>}
+                                {ap && <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold ${ap.cls}`}>{ap.label}</span>}
+                                {dirty && <span className="text-2xs px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 font-semibold">{exists ? 'Changed' : 'New'}</span>}
                                 {emptyNew && (
-                                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-100 text-surface-500 border border-surface-200 font-semibold"
+                                    <span className="text-2xs px-1.5 py-0.5 rounded bg-surface-100 text-surface-500 border border-surface-200 font-semibold"
                                         title="Add at least one cost line — an empty part is not saved">
                                         empty — not saved yet
                                     </span>
                                 )}
                                 {dirty && decided && (
-                                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-semibold">
+                                    <span className="text-2xs px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-semibold">
                                         approval will reset
                                     </span>
                                 )}
@@ -243,7 +243,7 @@ export default function JobCostingEdit({ job, entries, materials, operations, cu
                                         </>
                                     ) : (
                                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold">
-                                            <i className="fi fi-rr-plus text-[10px] leading-none" /> Start estimate for this part
+                                            <i className="fi fi-rr-plus text-2xs leading-none" /> Start estimate for this part
                                         </span>
                                     )}
                                 </span>
@@ -270,9 +270,9 @@ export default function JobCostingEdit({ job, entries, materials, operations, cu
                 <div className="sticky bottom-4 z-30">
                     <div className="rounded-2xl bg-surface-900 text-white shadow-premium-lg px-5 py-3 flex flex-wrap items-center gap-4">
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider text-white/50 font-semibold">Job total (live)</div>
+                            <div className="text-2xs uppercase tracking-wider text-white/50 font-semibold">Job total (live)</div>
                             <div className="text-xl font-bold tabular-nums">{fmt(jobTotal)}</div>
-                            <div className="text-[11px] text-white/60 tabular-nums">{fmt(unitTotal)} per {job.job_unit} × {job.job_quantity}</div>
+                            <div className="text-caption text-white/60 tabular-nums">{fmt(unitTotal)} per {job.job_unit} × {job.job_quantity}</div>
                         </div>
                         <div className="text-xs text-white/60">
                             {hasChanges

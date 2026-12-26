@@ -35,29 +35,29 @@ export default function DeliveryChallans({ challans, filters, customers = [] }: 
                 <div className="card">
                     <div className="card-body flex flex-wrap items-end gap-3">
                         <div className="relative flex-1 min-w-[14rem]">
-                            <label className="form-label !text-[11px]">Search</label>
-                            <i className="fi fi-rr-search absolute left-3 bottom-[0.7rem] text-[11px] leading-none text-surface-400" />
+                            <label className="form-label !text-caption">Search</label>
+                            <i className="fi fi-rr-search absolute left-3 bottom-[0.7rem] text-caption leading-none text-surface-400" />
                             <input className="form-input !py-1.5 !pl-8 text-sm w-full" placeholder="Challan no., job, client, vehicle…  (Enter)"
                                 value={f.search ?? ''} onChange={(e) => setF({ ...f, search: e.target.value })}
                                 onKeyDown={(e) => e.key === 'Enter' && go()} />
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">From</label>
+                            <label className="form-label !text-caption">From</label>
                             <input type="date" className="form-input !py-1.5 text-sm" value={f.date_from ?? ''} onChange={(e) => go({ date_from: e.target.value })} />
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">To</label>
+                            <label className="form-label !text-caption">To</label>
                             <input type="date" className="form-input !py-1.5 text-sm" value={f.date_to ?? ''} onChange={(e) => go({ date_to: e.target.value })} />
                         </div>
                         <div className="min-w-[13rem]">
-                            <label className="form-label !text-[11px]">Client</label>
+                            <label className="form-label !text-caption">Client</label>
                             <select className="form-select !py-1.5 text-sm w-full" value={f.customer_id ?? ''} onChange={(e) => go({ customer_id: e.target.value })}>
                                 <option value="">All clients</option>
                                 {customers.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
                             </select>
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">Status</label>
+                            <label className="form-label !text-caption">Status</label>
                             <select className="form-select !py-1.5 text-sm" value={f.status ?? ''} onChange={(e) => go({ status: e.target.value })}>
                                 <option value="">Any</option>
                                 <option value="delivered">Delivered</option>
@@ -65,7 +65,7 @@ export default function DeliveryChallans({ challans, filters, customers = [] }: 
                             </select>
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">Bill</label>
+                            <label className="form-label !text-caption">Bill</label>
                             <select className="form-select !py-1.5 text-sm" value={f.billed ?? ''} onChange={(e) => go({ billed: e.target.value })}>
                                 <option value="">Any</option>
                                 <option value="yes">Billed</option>
@@ -94,7 +94,7 @@ export default function DeliveryChallans({ challans, filters, customers = [] }: 
                         ) : (
                             <table className="w-full text-[13px]">
                                 <thead>
-                                    <tr className="border-b border-surface-200 text-[10px] uppercase tracking-wider text-surface-400 font-bold">
+                                    <tr className="border-b border-surface-200 text-2xs uppercase tracking-wider text-surface-400 font-bold">
                                         <th className="text-left px-4 py-2.5">Challan</th>
                                         <th className="text-left px-3 py-2.5">Job / client</th>
                                         <th className="text-center px-3 py-2.5 w-28">Quantity</th>
@@ -107,7 +107,7 @@ export default function DeliveryChallans({ challans, filters, customers = [] }: 
                                         <tr key={c.id} className="border-b border-surface-50 hover:bg-brand-50/30 transition-colors">
                                             <td className="px-4 py-3">
                                                 <div className="font-semibold text-surface-900">{c.challan_number}</div>
-                                                <div className="text-[11px] text-surface-500">{c.date}{c.vehicle_number ? ` · ${c.vehicle_number}` : ''}</div>
+                                                <div className="text-caption text-surface-500">{c.date}{c.vehicle_number ? ` · ${c.vehicle_number}` : ''}</div>
                                                 <div className="flex items-center gap-1.5 mt-1">
                                                     <span className={`badge ${STATUS_BADGE[c.status] ?? 'badge-slate'} capitalize`}>{c.status}</span>
                                                     <DeliveryTypeBadge type={c.type} />
@@ -115,7 +115,7 @@ export default function DeliveryChallans({ challans, filters, customers = [] }: 
                                             </td>
                                             <td className="px-3 py-3 max-w-[20rem]">
                                                 <div className="font-semibold text-surface-800">{c.job}</div>
-                                                <div className="text-[11px] text-surface-500 truncate">{c.customer}</div>
+                                                <div className="text-caption text-surface-500 truncate">{c.customer}</div>
                                             </td>
                                             <td className="px-3 py-3 text-center tabular-nums text-surface-700">
                                                 {qty(c.quantity)} <span className="text-surface-400">of {qty(c.ordered)}</span>
@@ -124,8 +124,8 @@ export default function DeliveryChallans({ challans, filters, customers = [] }: 
                                                 {c.invoice
                                                     ? <Link href={`/invoices/${c.invoice.id}`} className="text-brand-600 hover:underline font-semibold">{c.invoice.number}</Link>
                                                     : c.status === 'delivered'
-                                                        ? <Link href={`/invoices/raise?delivery=${c.id}`} className="text-[11px] text-rose-600 font-semibold hover:underline">Not billed yet — Raise bill</Link>
-                                                        : <span className="text-[11px] text-rose-600 font-semibold">Not billed yet</span>}
+                                                        ? <Link href={`/invoices/raise?delivery=${c.id}`} className="text-caption text-rose-600 font-semibold hover:underline">Not billed yet — Raise bill</Link>
+                                                        : <span className="text-caption text-rose-600 font-semibold">Not billed yet</span>}
                                             </td>
                                             <td className="px-4 py-3 text-right">
                                                 <button type="button" className="btn-outline btn-sm"

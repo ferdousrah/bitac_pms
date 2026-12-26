@@ -579,7 +579,7 @@ export default function FilesIndex({ files, subfolders, currentFolder, breadcrum
                                                 )}
                                             </div>
                                             <div className="font-bold text-sm text-surface-900 truncate" title={folder.name}>{folder.name}</div>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">
+                                            <div className="text-2xs text-surface-400 mt-0.5">
                                                 {folder.file_count} file{folder.file_count !== 1 ? 's' : ''}
                                                 {folder.subfolder_count > 0 && ` · ${folder.subfolder_count} subfolder${folder.subfolder_count > 1 ? 's' : ''}`}
                                             </div>
@@ -588,7 +588,7 @@ export default function FilesIndex({ files, subfolders, currentFolder, breadcrum
                                             {isDragOver && (
                                                 <div className={`absolute inset-0 ${colors.bg} bg-opacity-95 rounded-lg flex flex-col items-center justify-center pointer-events-none z-[5]`}>
                                                     <Upload className={`w-6 h-6 ${colors.icon} mb-1 animate-bounce`} />
-                                                    <span className={`text-[10px] font-bold ${colors.icon} uppercase`}>Drop to upload</span>
+                                                    <span className={`text-2xs font-bold ${colors.icon} uppercase`}>Drop to upload</span>
                                                 </div>
                                             )}
                                         </div>
@@ -678,9 +678,9 @@ export default function FilesIndex({ files, subfolders, currentFolder, breadcrum
                                             <div className="text-xs font-semibold text-surface-900 truncate" title={file.original_name}>
                                                 {file.original_name}
                                             </div>
-                                            <div className="text-[10px] text-surface-500 mt-0.5 flex items-center justify-between">
+                                            <div className="text-2xs text-surface-500 mt-0.5 flex items-center justify-between">
                                                 <span>{file.human_size}</span>
-                                                <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${colors.bg} ${colors.text}`}>
+                                                <span className={`px-1.5 py-0.5 rounded text-2xs font-bold uppercase ${colors.bg} ${colors.text}`}>
                                                     {file.category.replace('_', ' ')}
                                                 </span>
                                             </div>
@@ -899,7 +899,7 @@ function StatCard({ label, value, icon: Icon, color }: any) {
                         <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                        <div className="text-[10px] text-surface-400 font-semibold uppercase truncate">{label}</div>
+                        <div className="text-2xs text-surface-400 font-semibold uppercase truncate">{label}</div>
                         <div className="text-lg font-bold text-surface-900">{value}</div>
                     </div>
                 </div>

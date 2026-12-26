@@ -74,7 +74,7 @@ function MiniBarChart({ data, animate }: { data: { label: string; value: number 
                             x={i * (barW + 8) + 4 + barW / 2}
                             y={195}
                             textAnchor="middle"
-                            className="fill-white/70 text-[9px]"
+                            className="fill-white/70 text-2xs"
                         >
                             {d.label.length > 8 ? d.label.slice(0, 7) + '…' : d.label}
                         </text>
@@ -82,7 +82,7 @@ function MiniBarChart({ data, animate }: { data: { label: string; value: number 
                             x={i * (barW + 8) + 4 + barW / 2}
                             y={175 - h}
                             textAnchor="middle"
-                            className="fill-white font-bold text-[10px]"
+                            className="fill-white font-bold text-2xs"
                             initial={animate ? { opacity: 0 } : false}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.4 + i * 0.08 }}
@@ -180,7 +180,7 @@ function MiniLineChart({ data, animate }: { data: { label: string; value: number
                 />
             ))}
             {data.map((d, i) => (
-                <text key={i} x={points[i].x} y={h + 15} textAnchor="middle" className="fill-white/60 text-[9px]">
+                <text key={i} x={points[i].x} y={h + 15} textAnchor="middle" className="fill-white/60 text-2xs">
                     {d.label.length > 6 ? d.label.slice(0, 5) + '…' : d.label}
                 </text>
             ))}
@@ -651,7 +651,7 @@ export default function PresentationViewer({ data, onClose, conversationId }: Pr
                     <Presentation className="w-5 h-5 text-indigo-400" />
                     <div>
                         <div className="text-white font-bold text-sm">{data.title}</div>
-                        <div className="text-white/40 text-[10px]">
+                        <div className="text-white/40 text-2xs">
                             Slide {currentSlide + 1} of {totalSlides} · {formatTime(elapsed)}
                         </div>
                     </div>
@@ -665,7 +665,7 @@ export default function PresentationViewer({ data, onClose, conversationId }: Pr
                             <button
                                 key={s}
                                 onClick={() => setSpeed(s)}
-                                className={`text-[10px] px-1.5 py-0.5 rounded font-mono transition-colors ${
+                                className={`text-2xs px-1.5 py-0.5 rounded font-mono transition-colors ${
                                     speed === s ? 'bg-indigo-500 text-white' : 'text-white/50 hover:text-white'
                                 }`}
                             >
@@ -804,7 +804,7 @@ export default function PresentationViewer({ data, onClose, conversationId }: Pr
                                     <MessageSquare className="w-4 h-4 text-indigo-400" />
                                     Ask Oli a Question
                                 </div>
-                                <div className="text-white/40 text-[10px] mt-1">Voice or type your question — Oli will answer in context</div>
+                                <div className="text-white/40 text-2xs mt-1">Voice or type your question — Oli will answer in context</div>
                             </div>
 
                             {/* Messages */}
@@ -813,7 +813,7 @@ export default function PresentationViewer({ data, onClose, conversationId }: Pr
                                     <div className="text-center text-white/30 text-sm mt-8">
                                         <Mic className="w-8 h-8 mx-auto mb-3 opacity-50" />
                                         <p>Ask anything — even beyond this presentation</p>
-                                        <p className="text-[10px] mt-2 text-white/20 leading-relaxed">
+                                        <p className="text-2xs mt-2 text-white/20 leading-relaxed">
                                             Oli can fetch live data from the system to answer questions
                                             not covered in the slides.
                                         </p>
@@ -827,7 +827,7 @@ export default function PresentationViewer({ data, onClose, conversationId }: Pr
                                                 <button
                                                     key={i}
                                                     onClick={() => handleQaSubmit(q)}
-                                                    className="block w-full text-left px-3 py-1.5 rounded-lg bg-white/5 text-white/40 text-[11px]
+                                                    className="block w-full text-left px-3 py-1.5 rounded-lg bg-white/5 text-white/40 text-caption
                                                                hover:bg-white/10 hover:text-white/60 transition-colors"
                                                 >
                                                     "{q}"
@@ -959,7 +959,7 @@ export default function PresentationViewer({ data, onClose, conversationId }: Pr
                 </div>
 
                 {/* Keyboard hints */}
-                <div className="flex items-center justify-center gap-4 mt-2 text-[10px] text-white/30">
+                <div className="flex items-center justify-center gap-4 mt-2 text-2xs text-white/30">
                     <span>← → Navigate</span>
                     <span>Space Next</span>
                     <span>P Play/Pause</span>

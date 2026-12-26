@@ -220,7 +220,7 @@ export default function ProductionQueue({ section, jobs, upcoming, completed = [
                             </Link>
                             {can_switch && available_sections.length > 1 && (
                                 <div>
-                                    <label className="form-label-optional text-[10px]">Switch section</label>
+                                    <label className="form-label-optional text-2xs">Switch section</label>
                                     <select
                                         value={section.id}
                                         onChange={(e) => switchSection(Number(e.target.value))}
@@ -263,7 +263,7 @@ export default function ProductionQueue({ section, jobs, upcoming, completed = [
                                     }`}
                                 >
                                     {label}
-                                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md tabular-nums ${
+                                    <span className={`text-caption font-bold px-1.5 py-0.5 rounded-md tabular-nums ${
                                         tab === key ? 'bg-brand-50 text-brand-700' : 'bg-surface-200/80 text-surface-500'
                                     }`}>{count}</span>
                                 </button>
@@ -271,7 +271,7 @@ export default function ProductionQueue({ section, jobs, upcoming, completed = [
                         </div>
 
                         <div className="relative w-full sm:w-72">
-                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                             <input
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
@@ -432,25 +432,25 @@ function UpcomingCard({ u, sl }: { u: UpcomingJob; sl?: number }) {
             {/* Distance chip */}
             <div className="shrink-0 w-16 text-center">
                 <div className="text-lg font-bold text-surface-700 leading-none">{u.stops_away}</div>
-                <div className="text-[10px] text-surface-400 mt-0.5">stop{u.stops_away === 1 ? '' : 's'} away</div>
+                <div className="text-2xs text-surface-400 mt-0.5">stop{u.stops_away === 1 ? '' : 's'} away</div>
             </div>
             <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-mono text-xs font-semibold text-surface-700">Job# {u.job_number ?? '—'}</span>
-                    <span className="badge badge-slate text-[10px]">Pending here</span>
-                    {u.is_overdue && <span className="badge badge-red text-[10px]">Overdue</span>}
+                    <span className="badge badge-slate text-2xs">Pending here</span>
+                    {u.is_overdue && <span className="badge badge-red text-2xs">Overdue</span>}
                     {u.progress != null && (
-                        <span className="text-[11px] text-surface-400">{u.progress}% job done</span>
+                        <span className="text-caption text-surface-400">{u.progress}% job done</span>
                     )}
                 </div>
                 <h3 className="text-sm font-semibold text-surface-900 mt-1">{u.customer ?? '—'}</h3>
                 {u.product && <p className="text-xs text-surface-500 mt-0.5 truncate">{u.product}</p>}
                 <div className="flex items-center gap-3 mt-2 text-xs text-surface-500 flex-wrap">
                     <span className="inline-flex items-center gap-1 text-brand-600">
-                        <i className="fi fi-rr-marker text-[10px]" /> Now at <span className="font-semibold">{u.current.name ?? '—'}</span>
+                        <i className="fi fi-rr-marker text-2xs" /> Now at <span className="font-semibold">{u.current.name ?? '—'}</span>
                     </span>
-                    <span><i className="fi fi-rr-cube text-[10px]" /> qty {nf(u.quantity)}</span>
-                    {u.due_date && <span><i className="fi fi-rr-calendar text-[10px]" /> Due {u.due_date}</span>}
+                    <span><i className="fi fi-rr-cube text-2xs" /> qty {nf(u.quantity)}</span>
+                    {u.due_date && <span><i className="fi fi-rr-calendar text-2xs" /> Due {u.due_date}</span>}
                 </div>
             </div>
             <div className="shrink-0">
@@ -500,7 +500,7 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                     <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-mono text-xs font-semibold text-surface-700">Job# {job.work_order.job_number ?? '—'}</span>
                         {job.item && (
-                            <span className="badge badge-amber text-[10px]">Item {job.item.sequence}</span>
+                            <span className="badge badge-amber text-2xs">Item {job.item.sequence}</span>
                         )}
                         <JobTypeBadge type={job.work_order.job_type} size="xs" />
                         {/* On the Completed tab the status and the priority are
@@ -513,40 +513,40 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                             </span>
                         )}
                         {job.material_status === 'received' && (
-                            <span className="badge badge-green"><i className="fi fi-rr-check text-[9px]" /> Material in</span>
+                            <span className="badge badge-green"><i className="fi fi-rr-check text-2xs" /> Material in</span>
                         )}
                         {job.material_status === 'partially_received' && (
-                            <span className="badge badge-amber"><i className="fi fi-rr-chart-pie-alt text-[9px]" /> Material partly in</span>
+                            <span className="badge badge-amber"><i className="fi fi-rr-chart-pie-alt text-2xs" /> Material partly in</span>
                         )}
                         {job.material_status === 'not_received' && (
-                            <span className="badge badge-red"><i className="fi fi-rr-cross-small text-[9px]" /> Material not received</span>
+                            <span className="badge badge-red"><i className="fi fi-rr-cross-small text-2xs" /> Material not received</span>
                         )}
                         {job.ready_to_transfer && (
-                            <span className="badge badge-amber"><i className="fi fi-rr-paper-plane text-[9px]" /> Ready to transfer</span>
+                            <span className="badge badge-amber"><i className="fi fi-rr-paper-plane text-2xs" /> Ready to transfer</span>
                         )}
                         {/* Operations named on me — an engineer has to be able to
                             pick his own work out of the shop's whole queue. */}
                         {!!job.my_steps && job.my_steps > 0 && (
                             <span className="badge badge-blue">
-                                <i className="fi fi-rr-user text-[9px]" /> {job.my_steps} operation{job.my_steps === 1 ? '' : 's'} yours
+                                <i className="fi fi-rr-user text-2xs" /> {job.my_steps} operation{job.my_steps === 1 ? '' : 's'} yours
                             </span>
                         )}
                         {/* Who holds this job at this shop. */}
                         {job.assigned_to
                             ? <span className={`badge ${job.awaiting_receipt ? 'badge-amber' : 'badge-green'}`}>
-                                <i className="fi fi-rr-user-gear text-[9px]" /> {job.assigned_to}
+                                <i className="fi fi-rr-user-gear text-2xs" /> {job.assigned_to}
                                 {job.awaiting_receipt ? ' · not received' : ''}
                                 {job.assigned_by ? ` · from ${job.assigned_by}` : ''}
                               </span>
                             : job.shop_flow_active
-                                ? <span className="badge badge-blue"><i className="fi fi-rr-inbox text-[9px]" /> to forward</span>
+                                ? <span className="badge badge-blue"><i className="fi fi-rr-inbox text-2xs" /> to forward</span>
                                 : null}
                         {!done && (
                             <span className={`badge ${PRIORITY_BADGE[job.work_order.priority] ?? 'badge-slate'} capitalize`}>
                                 {job.work_order.priority}
                             </span>
                         )}
-                        <span className="text-[11px] text-surface-400">
+                        <span className="text-caption text-surface-400">
                             Step {job.sequence}
                             {job.sheet_number && <span className="font-mono"> · Sheet {job.sheet_number}</span>}
                         </span>
@@ -567,21 +567,21 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
 
                     <div className="flex items-center gap-3 mt-2 text-xs text-surface-500">
                         <span>
-                            <i className="fi fi-rr-cube text-[10px]" />{' '}
+                            <i className="fi fi-rr-cube text-2xs" />{' '}
                             {job.received_qty !== null
                                 ? <>received {job.received_qty} / {job.item ? job.item.quantity : job.work_order.quantity} {job.item?.unit ?? 'pcs'}</>
                                 : <>qty {job.item ? `${job.item.quantity} ${job.item.unit}` : job.work_order.quantity}</>}
                         </span>
                         {job.steps_total != null && (
                             <span>
-                                <i className="fi fi-rr-list-check text-[10px]" />{' '}
+                                <i className="fi fi-rr-list-check text-2xs" />{' '}
                                 {job.steps_done}/{job.steps_total} ops done
                             </span>
                         )}
-                        {job.work_order.due_date && <span><i className="fi fi-rr-calendar text-[10px]" /> Due {job.work_order.due_date}</span>}
+                        {job.work_order.due_date && <span><i className="fi fi-rr-calendar text-2xs" /> Due {job.work_order.due_date}</span>}
                         {job.started_at && <span className="text-surface-400">· started {job.started_at}</span>}
                         {done && job.completed_at && (
-                            <span className="text-emerald-600"><i className="fi fi-rr-check text-[10px]" /> finished {job.completed_at}</span>
+                            <span className="text-emerald-600"><i className="fi fi-rr-check text-2xs" /> finished {job.completed_at}</span>
                         )}
                     </div>
 
@@ -589,8 +589,8 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                     {!!job.waiting_on?.length && (
                         <div className="flex flex-wrap items-center gap-1.5 mt-2">
                             {job.waiting_on.map((name) => (
-                                <span key={name} className="inline-flex items-center gap-1 text-[11px] text-surface-600 bg-surface-100 border border-surface-200 rounded-md px-1.5 py-0.5">
-                                    <i className="fi fi-rr-time-twenty-four text-[9px]" /> {name} — waiting on the previous operation
+                                <span key={name} className="inline-flex items-center gap-1 text-caption text-surface-600 bg-surface-100 border border-surface-200 rounded-md px-1.5 py-0.5">
+                                    <i className="fi fi-rr-time-twenty-four text-2xs" /> {name} — waiting on the previous operation
                                 </span>
                             ))}
                         </div>
@@ -601,26 +601,26 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                     {!!job.assignment_summary && job.assignment_summary.open > 0 && (
                         <div className="flex flex-wrap items-center gap-1.5 mt-2">
                             {job.assignment_summary.sub_sections.map((name) => (
-                                <span key={name} className="inline-flex items-center gap-1 text-[11px] text-violet-700 bg-violet-50 border border-violet-200 rounded-md px-1.5 py-0.5">
-                                    <i className="fi fi-rr-corner-down-right text-[9px]" /> {name}
+                                <span key={name} className="inline-flex items-center gap-1 text-caption text-violet-700 bg-violet-50 border border-violet-200 rounded-md px-1.5 py-0.5">
+                                    <i className="fi fi-rr-corner-down-right text-2xs" /> {name}
                                 </span>
                             ))}
                             {job.assignment_summary.people.map((name) => (
-                                <span key={name} className="inline-flex items-center gap-1 text-[11px] text-sky-700 bg-sky-50 border border-sky-200 rounded-md px-1.5 py-0.5">
-                                    <i className="fi fi-rr-user text-[9px]" /> {name}
+                                <span key={name} className="inline-flex items-center gap-1 text-caption text-sky-700 bg-sky-50 border border-sky-200 rounded-md px-1.5 py-0.5">
+                                    <i className="fi fi-rr-user text-2xs" /> {name}
                                 </span>
                             ))}
                             {/* ⚠️ The one thing that stops work moving: a bench
                                 picked with nobody named does not reach it. */}
                             {job.assignment_summary.no_person > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
-                                    <i className="fi fi-rr-hourglass-end text-[9px]" />
+                                <span className="inline-flex items-center gap-1 text-caption text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
+                                    <i className="fi fi-rr-hourglass-end text-2xs" />
                                     {job.assignment_summary.no_person} of {job.assignment_summary.open} need a person
                                 </span>
                             )}
                             {job.assignment_summary.no_sub_section > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-surface-500 bg-surface-100 border border-surface-200 rounded-md px-1.5 py-0.5">
-                                    <i className="fi fi-rr-corner-down-right text-[9px]" />
+                                <span className="inline-flex items-center gap-1 text-caption text-surface-500 bg-surface-100 border border-surface-200 rounded-md px-1.5 py-0.5">
+                                    <i className="fi fi-rr-corner-down-right text-2xs" />
                                     {job.assignment_summary.no_sub_section} without a sub-section
                                 </span>
                             )}
@@ -630,20 +630,20 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                     {job.rework && (
                         <div className="mt-3 px-3 py-2.5 rounded-xl bg-rose-100/70 border border-rose-200">
                             <div className="flex items-center gap-2 text-xs">
-                                <i className="fi fi-rr-undo-alt text-rose-700 text-[11px]" />
+                                <i className="fi fi-rr-undo-alt text-rose-700 text-caption" />
                                 <span className="font-bold text-rose-900">Rework requested by {job.rework.from_section}</span>
                                 <span className="text-rose-600">· {job.rework.transferred_at}</span>
                             </div>
                             <div className="text-xs text-rose-900/80 mt-1 line-clamp-2">
                                 {job.rework.note}
                             </div>
-                            <div className="text-[10px] text-rose-700 mt-1">Flagged by {job.rework.transferred_by}</div>
+                            <div className="text-2xs text-rose-700 mt-1">Flagged by {job.rework.transferred_by}</div>
                         </div>
                     )}
 
                     {isAwaiting && (
                         <div className="mt-3 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700">
-                            <i className="fi fi-rr-time-twenty-four text-[11px]" /> Waiting for an earlier section to finish their rework before this section resumes.
+                            <i className="fi fi-rr-time-twenty-four text-caption" /> Waiting for an earlier section to finish their rework before this section resumes.
                         </div>
                     )}
                 </div>
@@ -663,9 +663,9 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                             )}
                             title="Work order issued by PCD"
                             aria-label="Open the work order PDF"
-                            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100 transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-caption font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100 transition-colors"
                         >
-                            <i className="fi fi-rr-file-pdf text-[11px] leading-none" />
+                            <i className="fi fi-rr-file-pdf text-caption leading-none" />
                             <span className="hidden xl:inline">Work Order</span>
                         </button>
                     )}
@@ -679,9 +679,9 @@ function JobCard({ job, onPdf, done = false, sl }: { job: QueueJob & { assigned_
                             )}
                             title="Operation sheet for this item"
                             aria-label="Open the operation sheet PDF"
-                            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-caption font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 transition-colors"
                         >
-                            <i className="fi fi-rr-file-pdf text-[11px] leading-none" />
+                            <i className="fi fi-rr-file-pdf text-caption leading-none" />
                             <span className="hidden xl:inline">Op Sheet</span>
                         </button>
                     )}

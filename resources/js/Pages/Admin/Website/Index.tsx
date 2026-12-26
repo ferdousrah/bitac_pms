@@ -172,7 +172,7 @@ export default function WebsiteIndex({ tab, hero, text, services, partners, offi
 
 function Count({ n, on }: { n: number; on: boolean }) {
     return (
-        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded tabular-nums ${
+        <span className={`text-2xs font-bold px-1.5 py-0.5 rounded tabular-nums ${
             on ? 'bg-surface-100 text-surface-600' : 'bg-surface-200 text-surface-600'
         }`}>{n}</span>
     );
@@ -247,7 +247,7 @@ function Field({ label, hint, error, children }: {
         <div className="form-group">
             <label className="form-label">{label}</label>
             {children}
-            {hint && <div className="text-[11px] text-surface-400 mt-1">{hint}</div>}
+            {hint && <div className="text-caption text-surface-400 mt-1">{hint}</div>}
             {error && <div className="form-error">{error}</div>}
         </div>
     );
@@ -326,7 +326,7 @@ function HeroTab({ slides }: { slides: HeroRow[] }) {
                                             <i className="fi fi-rr-picture text-surface-500" />
                                         </div>
                                     )}
-                                    <span className="absolute bottom-1 left-1 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/60 text-white">
+                                    <span className="absolute bottom-1 left-1 text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/60 text-white">
                                         {x.kind}
                                     </span>
                                 </div>
@@ -337,19 +337,19 @@ function HeroTab({ slides }: { slides: HeroRow[] }) {
                                         </span>
                                         {!x.is_active && <span className="badge-slate">Hidden</span>}
                                         {!x.has_media && <span className="badge-amber">No media</span>}
-                                        <span className="text-[11px] text-surface-400 tabular-nums">#{x.sort}</span>
+                                        <span className="text-caption text-surface-400 tabular-nums">#{x.sort}</span>
                                     </div>
                                     {x.subtitle && (
                                         <p className="text-xs text-surface-600 mt-1 leading-relaxed line-clamp-2">{x.subtitle}</p>
                                     )}
                                     {x.cta_label && (
-                                        <div className="text-[11px] text-brand-700 mt-1.5">
-                                            <i className="fi fi-rr-link text-[9px] mr-1" />{x.cta_label} → {x.cta_url}
+                                        <div className="text-caption text-brand-700 mt-1.5">
+                                            <i className="fi fi-rr-link text-2xs mr-1" />{x.cta_label} → {x.cta_url}
                                         </div>
                                     )}
                                     {x.credit && (
-                                        <div className="text-[11px] text-surface-400 mt-1 truncate">
-                                            <i className="fi fi-rr-copyright text-[9px] mr-1" />{x.credit}
+                                        <div className="text-caption text-surface-400 mt-1 truncate">
+                                            <i className="fi fi-rr-copyright text-2xs mr-1" />{x.credit}
                                         </div>
                                     )}
                                 </div>
@@ -401,7 +401,7 @@ function HeroTab({ slides }: { slides: HeroRow[] }) {
                                        onChange={(e) => add.setData('video_url', e.target.value)}
                                        placeholder="https://www.youtube.com/watch?v=…" />
                             </Field>
-                            <div className="alert alert-info text-[11px] leading-relaxed">
+                            <div className="alert alert-info text-caption leading-relaxed">
                                 YouTube always draws its own watermark and title over the picture, and no
                                 setting turns that off. The slide is zoomed slightly and cropped so they
                                 fall outside the frame, which works — but a video file uploaded here is the
@@ -692,7 +692,7 @@ function ServicesTab({ services, icons }: { services: ServiceRow[]; icons: IconR
                                     <div className="flex items-center gap-2">
                                         <span className="text-sm font-bold text-surface-900">{x.title}</span>
                                         {!x.is_active && <span className="badge-slate">Hidden</span>}
-                                        <span className="text-[11px] text-surface-400 tabular-nums">#{x.sort}</span>
+                                        <span className="text-caption text-surface-400 tabular-nums">#{x.sort}</span>
                                     </div>
                                     {x.summary && (
                                         <p className="text-xs text-surface-600 mt-1 leading-relaxed line-clamp-2">{x.summary}</p>
@@ -924,13 +924,13 @@ function PartnersTab({ partners, kinds }: { partners: PartnerRow[]; kinds: KindR
                                         {!x.is_active && <span className="badge-slate">Hidden</span>}
                                         {!x.has_logo && <span className="badge-amber">No logo</span>}
                                     </div>
-                                    <div className="text-[11px] text-surface-500 mt-0.5 capitalize">
+                                    <div className="text-caption text-surface-500 mt-0.5 capitalize">
                                         {x.kind} · #{x.sort}
                                     </div>
-                                    {x.note && <div className="text-[11px] text-surface-400 mt-0.5 truncate">{x.note}</div>}
+                                    {x.note && <div className="text-caption text-surface-400 mt-0.5 truncate">{x.note}</div>}
                                     {x.url && (
                                         <a href={x.url} target="_blank" rel="noreferrer"
-                                           className="text-[11px] text-brand-600 hover:text-brand-700 truncate block mt-0.5">
+                                           className="text-caption text-brand-600 hover:text-brand-700 truncate block mt-0.5">
                                             {x.url}
                                         </a>
                                     )}
@@ -1115,20 +1115,20 @@ function OfficesTab({ offices, centers }: { offices: OfficeRow[]; centers: Cente
                                 <h2 className="font-semibold text-surface-900">{o.name}</h2>
                                 {o.is_head_office && <span className="badge-amber">Head office</span>}
                                 {!o.is_active && <span className="badge-slate">Hidden</span>}
-                                <span className="text-[11px] text-surface-400 font-mono">#{o.slug}</span>
+                                <span className="text-caption text-surface-400 font-mono">#{o.slug}</span>
                             </div>
                             <div className="text-xs text-surface-500 mt-1 space-y-0.5">
                                 <div>
-                                    <i className="fi fi-rr-marker text-[10px] mr-1.5" />{o.shown_address || '—'}
+                                    <i className="fi fi-rr-marker text-2xs mr-1.5" />{o.shown_address || '—'}
                                     {!o.address && o.shown_address && <span className="ml-1.5 text-surface-400">(from {o.center_name} letterhead)</span>}
                                 </div>
                                 <div>
-                                    <i className="fi fi-rr-phone-call text-[10px] mr-1.5" />{o.shown_phone || '—'}
-                                    {o.fax && <span className="ml-3"><i className="fi fi-rr-print text-[10px] mr-1" />{o.fax}</span>}
-                                    {o.shown_email && <span className="ml-3"><i className="fi fi-rr-envelope text-[10px] mr-1" />{o.shown_email}</span>}
+                                    <i className="fi fi-rr-phone-call text-2xs mr-1.5" />{o.shown_phone || '—'}
+                                    {o.fax && <span className="ml-3"><i className="fi fi-rr-print text-2xs mr-1" />{o.fax}</span>}
+                                    {o.shown_email && <span className="ml-3"><i className="fi fi-rr-envelope text-2xs mr-1" />{o.shown_email}</span>}
                                 </div>
                                 <div className="text-surface-400">
-                                    <i className="fi fi-rr-map-marker text-[10px] mr-1.5" />
+                                    <i className="fi fi-rr-map-marker text-2xs mr-1.5" />
                                     {o.latitude !== null ? `Pin ${o.latitude}, ${o.longitude}` : `Map search: ${o.map_query || '(name + address)'}`}
                                 </div>
                             </div>
@@ -1155,7 +1155,7 @@ function OfficesTab({ offices, centers }: { offices: OfficeRow[]; centers: Cente
 
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-surface-50 text-left text-[11px] uppercase tracking-wider text-surface-500">
+                            <thead className="bg-surface-50 text-left text-caption uppercase tracking-wider text-surface-500">
                                 <tr>
                                     <th className="px-4 py-2.5 w-12">Sl</th>
                                     <th className="px-4 py-2.5">Contact person</th>
@@ -1200,7 +1200,7 @@ function OfficesTab({ offices, centers }: { offices: OfficeRow[]; centers: Cente
                     <div className="px-4 py-3 border-t border-surface-100">
                         <button type="button" onClick={() => setContactEdit({ office: o, contact: null })}
                                 className="text-xs font-semibold text-brand-700 hover:text-brand-800">
-                            <i className="fi fi-rr-user-add text-[11px] mr-1.5" />Add contact person
+                            <i className="fi fi-rr-user-add text-caption mr-1.5" />Add contact person
                         </button>
                     </div>
                 </div>
@@ -1298,7 +1298,7 @@ function OfficeModal({ office, centers, onClose }: { office: OfficeRow | null; c
                                        placeholder="90.3990" />
                             </Field>
                         </div>
-                        <p className="text-[11px] text-surface-500">
+                        <p className="text-caption text-surface-500">
                             An exact pin wins over the search. To get one: right-click the building in Google Maps
                             and click the numbers at the top of the menu — they copy as &ldquo;latitude, longitude&rdquo;.
                         </p>
@@ -1443,7 +1443,7 @@ function NewsTab({ news }: { news: NewsRow[] }) {
             ) : (
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
-                        <thead className="bg-surface-50 text-left text-[11px] uppercase tracking-wider text-surface-500">
+                        <thead className="bg-surface-50 text-left text-caption uppercase tracking-wider text-surface-500">
                             <tr>
                                 <th className="px-4 py-3 w-12">Sl</th>
                                 <th className="px-4 py-3">Title</th>
@@ -1466,12 +1466,12 @@ function NewsTab({ news }: { news: NewsRow[] }) {
                                                   </span>}
                                             <div className="min-w-0">
                                                 <div className="font-medium text-surface-900 truncate max-w-md">{n.title}</div>
-                                                {n.location && <div className="text-[11px] text-surface-500 truncate">{n.location}</div>}
+                                                {n.location && <div className="text-caption text-surface-500 truncate">{n.location}</div>}
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${KIND_TONE[n.kind] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
+                                        <span className={`text-2xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${KIND_TONE[n.kind] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
                                             {n.kind}
                                         </span>
                                     </td>
@@ -1575,22 +1575,22 @@ function MediaTab({ kind, rows, albums }: { kind: 'photo' | 'video'; rows: Galle
                                 </div>
                                 <div className="p-3">
                                     <div className="text-xs font-semibold text-surface-900 truncate">{g.title || '(untitled)'}</div>
-                                    <div className="flex items-center gap-2 mt-1 text-[11px] text-surface-400">
+                                    <div className="flex items-center gap-2 mt-1 text-caption text-surface-400">
                                         {g.album && <span className="truncate">{g.album}</span>}
                                         {g.taken_on && <span className="tabular-nums">{g.taken_on}</span>}
                                         <span className="tabular-nums">#{g.sort}</span>
                                     </div>
                                     <div className="flex items-center gap-1 mt-2">
                                         <button type="button" onClick={() => setEditing(g)}
-                                                className="text-[11px] font-semibold text-brand-700 hover:text-brand-800 px-2 py-1 rounded hover:bg-brand-50">
+                                                className="text-caption font-semibold text-brand-700 hover:text-brand-800 px-2 py-1 rounded hover:bg-brand-50">
                                             Edit
                                         </button>
                                         <button type="button" onClick={() => toggle(g)}
-                                                className="text-[11px] font-semibold text-surface-500 hover:text-surface-700 px-2 py-1 rounded hover:bg-surface-100">
+                                                className="text-caption font-semibold text-surface-500 hover:text-surface-700 px-2 py-1 rounded hover:bg-surface-100">
                                             {g.is_active ? 'Hide' : 'Show'}
                                         </button>
                                         <button type="button" onClick={() => remove(g)}
-                                                className="text-[11px] font-semibold text-surface-400 hover:text-red-600 px-2 py-1 rounded hover:bg-red-50 ml-auto">
+                                                className="text-caption font-semibold text-surface-400 hover:text-red-600 px-2 py-1 rounded hover:bg-red-50 ml-auto">
                                             Delete
                                         </button>
                                     </div>
@@ -1781,7 +1781,7 @@ function LinksTab({ links, groups }: { links: LinkRow[]; groups: string[] }) {
                                 <div className="card-body text-sm text-surface-500 py-8 text-center">No links in this group.</div>
                             ) : (
                                 <table className="w-full text-sm">
-                                    <thead className="bg-surface-50 text-left text-[11px] uppercase tracking-wider text-surface-500">
+                                    <thead className="bg-surface-50 text-left text-caption uppercase tracking-wider text-surface-500">
                                         <tr>
                                             <th className="px-4 py-2.5 w-12">Sl</th>
                                             <th className="px-4 py-2.5">Label</th>
@@ -1796,24 +1796,24 @@ function LinksTab({ links, groups }: { links: LinkRow[]; groups: string[] }) {
                                                 <td colSpan={5} className="px-4 py-3">
                                                     <form onSubmit={(e) => submitEdit(e, l.id)} className="flex flex-wrap items-end gap-3">
                                                         <div className="grow min-w-[10rem]">
-                                                            <label className="form-label text-[11px]">Label</label>
+                                                            <label className="form-label text-caption">Label</label>
                                                             <input className="form-input py-2 text-sm" value={edit.data.label}
                                                                    onChange={(e) => edit.setData('label', e.target.value)} />
                                                         </div>
                                                         <div className="grow min-w-[14rem]">
-                                                            <label className="form-label text-[11px]">URL</label>
+                                                            <label className="form-label text-caption">URL</label>
                                                             <input className="form-input py-2 text-sm" value={edit.data.url}
                                                                    onChange={(e) => edit.setData('url', e.target.value)} />
                                                         </div>
                                                         <div className="w-36">
-                                                            <label className="form-label text-[11px]">Group</label>
+                                                            <label className="form-label text-caption">Group</label>
                                                             <select className="form-input py-2 text-sm capitalize" value={edit.data.group}
                                                                     onChange={(e) => edit.setData('group', e.target.value)}>
                                                                 {groups.map((gg) => <option key={gg} value={gg}>{gg}</option>)}
                                                             </select>
                                                         </div>
                                                         <div className="w-20">
-                                                            <label className="form-label text-[11px]">Order</label>
+                                                            <label className="form-label text-caption">Order</label>
                                                             <input type="number" min={0} className="form-input py-2 text-sm" value={edit.data.sort}
                                                                    onChange={(e) => edit.setData('sort', Number(e.target.value))} />
                                                         </div>

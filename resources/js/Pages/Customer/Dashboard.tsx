@@ -77,11 +77,11 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                             <div className="card-header flex items-center justify-between">
                                 <div>
                                     <h3 className="text-sm font-bold text-surface-900">Recent Orders</h3>
-                                    <p className="text-[11px] text-surface-400 mt-0.5">Latest work orders BITAC is producing for you</p>
+                                    <p className="text-caption text-surface-400 mt-0.5">Latest work orders BITAC is producing for you</p>
                                 </div>
                                 {recentOrders.length > 0 && (
                                     <Link href="/customer/work-orders" className="text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1">
-                                        All orders <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                        All orders <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                     </Link>
                                 )}
                             </div>
@@ -105,7 +105,7 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex items-center gap-2">
                                                             <span className="font-mono text-xs font-bold text-surface-900">{wo.wo_number}</span>
-                                                            <span className={`badge ${STATUS_BADGE[wo.status] ?? 'badge-slate'} !text-[9px]`}>{wo.status_label}</span>
+                                                            <span className={`badge ${STATUS_BADGE[wo.status] ?? 'badge-slate'} !text-2xs`}>{wo.status_label}</span>
                                                         </div>
                                                         <div className="text-xs text-surface-600 mt-0.5 truncate">{wo.product}</div>
                                                         {wo.progress_pct > 0 && (
@@ -114,13 +114,13 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                                                     <div className="h-full bg-gradient-to-r from-brand-400 to-brand-600 rounded-full transition-all"
                                                                          style={{ width: `${wo.progress_pct}%` }} />
                                                                 </div>
-                                                                <span className="text-[10px] font-mono font-semibold text-surface-500 shrink-0">{wo.progress_pct}%</span>
+                                                                <span className="text-2xs font-mono font-semibold text-surface-500 shrink-0">{wo.progress_pct}%</span>
                                                             </div>
                                                         )}
                                                     </div>
                                                     <div className="text-right shrink-0">
                                                         <div className="font-mono font-semibold text-sm text-surface-900">{Number(wo.quantity).toLocaleString('en-IN')}</div>
-                                                        <div className="text-[10px] text-surface-400">qty</div>
+                                                        <div className="text-2xs text-surface-400">qty</div>
                                                     </div>
                                                 </Link>
                                             </li>
@@ -135,11 +135,11 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                             <div className="card-header flex items-center justify-between">
                                 <div>
                                     <h3 className="text-sm font-bold text-surface-900">Recent Invoices</h3>
-                                    <p className="text-[11px] text-surface-400 mt-0.5">Billing activity from BITAC accounts</p>
+                                    <p className="text-caption text-surface-400 mt-0.5">Billing activity from BITAC accounts</p>
                                 </div>
                                 {recentInvoices.length > 0 && (
                                     <Link href="/customer/invoices" className="text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1">
-                                        All invoices <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                        All invoices <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                     </Link>
                                 )}
                             </div>
@@ -161,7 +161,7 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <div className="font-mono text-xs font-bold text-surface-900">{inv.invoice_number}</div>
-                                                    <div className="text-[10px] text-surface-400 mt-0.5">
+                                                    <div className="text-2xs text-surface-400 mt-0.5">
                                                         {inv.status === 'paid' ? 'Paid' : `Due ${inv.due_date ?? '—'}`}
                                                     </div>
                                                 </div>
@@ -184,7 +184,7 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                             <div className="card-header flex items-center justify-between">
                                 <div>
                                     <h3 className="text-sm font-bold text-surface-900">My RFQs</h3>
-                                    <p className="text-[11px] text-surface-400 mt-0.5">{lifetime?.rfqs_pending ?? 0} pending review</p>
+                                    <p className="text-caption text-surface-400 mt-0.5">{lifetime?.rfqs_pending ?? 0} pending review</p>
                                 </div>
                                 {recentRfqs?.length > 0 && (
                                     <Link href="/customer/rfqs" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
@@ -200,7 +200,7 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                         </div>
                                         <p className="text-xs text-surface-500">No RFQs submitted yet.</p>
                                         <Link href="/customer/rfqs/create" className="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-brand-600 hover:text-brand-700">
-                                            Submit your first RFQ <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                            Submit your first RFQ <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                         </Link>
                                     </div>
                                 ) : (
@@ -213,15 +213,15 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                                         <div className="flex-1 min-w-0">
                                                             <div className="flex items-center gap-1.5">
                                                                 <span className="font-mono text-xs font-bold text-brand-600">#{r.id}</span>
-                                                                <span className={`inline-flex px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${badge.class}`}>
+                                                                <span className={`inline-flex px-1.5 py-0.5 rounded text-2xs font-bold uppercase tracking-wider border ${badge.class}`}>
                                                                     {badge.label}
                                                                 </span>
                                                             </div>
-                                                            <div className="text-[10px] text-surface-400 mt-0.5">
+                                                            <div className="text-2xs text-surface-400 mt-0.5">
                                                                 {r.item_count} item{r.item_count !== 1 ? 's' : ''} · {r.created_at}
                                                             </div>
                                                         </div>
-                                                        <i className="fi fi-rr-arrow-right text-[10px] leading-none text-surface-300" />
+                                                        <i className="fi fi-rr-arrow-right text-2xs leading-none text-surface-300" />
                                                     </Link>
                                                 </li>
                                             );
@@ -236,7 +236,7 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                             <div className="card overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50 border-amber-100">
                                 <div className="card-header bg-transparent">
                                     <h3 className="text-sm font-bold text-amber-900">How BITAC works</h3>
-                                    <p className="text-[11px] text-amber-700/80 mt-0.5">5 simple steps from request to delivery</p>
+                                    <p className="text-caption text-amber-700/80 mt-0.5">5 simple steps from request to delivery</p>
                                 </div>
                                 <div className="card-body space-y-2.5">
                                     {[
@@ -247,12 +247,12 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                         { n: 5, t: 'Delivery & invoice', d: 'Goods dispatched, invoice issued' },
                                     ].map(s => (
                                         <div key={s.n} className="flex items-start gap-3">
-                                            <div className="w-6 h-6 rounded-full bg-white text-amber-700 text-[10px] font-bold flex items-center justify-center shrink-0 shadow-sm ring-1 ring-amber-200">
+                                            <div className="w-6 h-6 rounded-full bg-white text-amber-700 text-2xs font-bold flex items-center justify-center shrink-0 shadow-sm ring-1 ring-amber-200">
                                                 {s.n}
                                             </div>
                                             <div className="flex-1">
                                                 <div className="text-xs font-bold text-amber-900">{s.t}</div>
-                                                <div className="text-[11px] text-amber-700/80 leading-snug">{s.d}</div>
+                                                <div className="text-caption text-amber-700/80 leading-snug">{s.d}</div>
                                             </div>
                                         </div>
                                     ))}
@@ -269,10 +269,10 @@ export default function CustomerDashboard({ customer, stats, lifetime, recentOrd
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-xs font-bold text-surface-900">Need help?</div>
-                                        <p className="text-[11px] text-surface-500 mt-0.5">BITAC IED team is here to assist with your order or quotation.</p>
+                                        <p className="text-caption text-surface-500 mt-0.5">BITAC IED team is here to assist with your order or quotation.</p>
                                         <Link href="/customer/complaints/create"
                                             className="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-700">
-                                            Send a message <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                            Send a message <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                         </Link>
                                     </div>
                                 </div>
@@ -303,13 +303,13 @@ function StatCard({ label, value, sublabel, icon, tone, href, isText }: any) {
                     <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${TONE_BG[tone]} flex items-center justify-center shrink-0`}>
                         <i className={`fi ${icon} text-sm leading-none`} />
                     </div>
-                    <i className="fi fi-rr-arrow-up-right opacity-0 group-hover:opacity-100 text-[10px] text-surface-300 transition-opacity leading-none mt-1" />
+                    <i className="fi fi-rr-arrow-up-right opacity-0 group-hover:opacity-100 text-2xs text-surface-300 transition-opacity leading-none mt-1" />
                 </div>
                 <div className={`mt-3 ${isText ? 'font-bold text-base' : 'font-bold text-2xl'} text-surface-900 leading-tight font-mono`}>
                     {value ?? 0}
                 </div>
-                <div className="text-[10px] text-surface-400 uppercase tracking-wider font-semibold mt-0.5">{label}</div>
-                <div className="text-[10px] text-surface-400 mt-0.5">{sublabel}</div>
+                <div className="text-2xs text-surface-400 uppercase tracking-wider font-semibold mt-0.5">{label}</div>
+                <div className="text-2xs text-surface-400 mt-0.5">{sublabel}</div>
             </div>
         </Link>
     );
@@ -326,7 +326,7 @@ function EmptyState({ icon, title, body, actionHref, actionLabel }: any) {
             <p className="text-xs text-surface-500 mt-1 max-w-sm mx-auto leading-relaxed">{body}</p>
             {actionHref && (
                 <Link href={actionHref} className="inline-flex items-center gap-1 mt-4 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 text-xs font-semibold hover:bg-brand-100 transition-colors">
-                    {actionLabel} <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                    {actionLabel} <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                 </Link>
             )}
         </div>

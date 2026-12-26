@@ -121,7 +121,7 @@ export default function MeetingsIndex({ meetings, filters }: Props) {
                                                 <h3 className="font-bold text-surface-900 text-sm">{m.title}</h3>
                                                 {m.topic && <p className="text-xs text-surface-400 mt-0.5 line-clamp-1">{m.topic}</p>}
                                             </div>
-                                            <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${st.bg} ${st.text}`}>
+                                            <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-2xs font-bold ${st.bg} ${st.text}`}>
                                                 <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
                                                 {st.label}
                                             </span>
@@ -143,7 +143,7 @@ export default function MeetingsIndex({ meetings, filters }: Props) {
                                             <div className="flex items-center gap-1">
                                                 <div className="flex -space-x-1.5">
                                                     {m.online_participants.slice(0, 4).map((p, i) => (
-                                                        <div key={i} className="w-6 h-6 rounded-full bg-brand-100 border-2 border-white flex items-center justify-center text-[8px] font-bold text-brand-600"
+                                                        <div key={i} className="w-6 h-6 rounded-full bg-brand-100 border-2 border-white flex items-center justify-center text-2xs font-bold text-brand-600"
                                                             title={p.user.name}>
                                                             {p.user.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
                                                         </div>
@@ -154,7 +154,7 @@ export default function MeetingsIndex({ meetings, filters }: Props) {
                                                     </div>
                                                 </div>
                                                 {m.online_participants.length > 4 && (
-                                                    <span className="text-[10px] text-surface-400 ml-1">+{m.online_participants.length - 4} more</span>
+                                                    <span className="text-2xs text-surface-400 ml-1">+{m.online_participants.length - 4} more</span>
                                                 )}
                                             </div>
                                         )}
@@ -162,7 +162,7 @@ export default function MeetingsIndex({ meetings, filters }: Props) {
                                         {/* Meeting code + actions */}
                                         <div className="flex items-center justify-between pt-2 border-t border-surface-100">
                                             <button onClick={() => copyCode(m.meeting_code)}
-                                                className="flex items-center gap-1 text-[10px] text-surface-400 hover:text-surface-600 font-mono transition-colors">
+                                                className="flex items-center gap-1 text-2xs text-surface-400 hover:text-surface-600 font-mono transition-colors">
                                                 <Copy className="w-3 h-3" />
                                                 {m.meeting_code}
                                             </button>

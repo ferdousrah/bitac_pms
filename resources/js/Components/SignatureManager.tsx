@@ -96,7 +96,7 @@ export default function SignatureManager({
                                 {s.url ? (
                                     <img src={s.url} alt={s.label} className="max-h-full max-w-full object-contain" />
                                 ) : (
-                                    <span className="text-[10px] text-surface-400">file missing</span>
+                                    <span className="text-2xs text-surface-400">file missing</span>
                                 )}
                             </div>
 
@@ -106,7 +106,7 @@ export default function SignatureManager({
                                         {s.label}
                                     </span>
                                     {s.is_default && (
-                                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-500 text-white font-bold uppercase tracking-wider shrink-0">
+                                        <span className="text-2xs px-1.5 py-0.5 rounded bg-brand-500 text-white font-bold uppercase tracking-wider shrink-0">
                                             Default
                                         </span>
                                     )}
@@ -134,7 +134,7 @@ export default function SignatureManager({
                                     className="text-xs font-semibold text-red-600 hover:text-red-700 transition-colors"
                                     title="Remove this signature"
                                 >
-                                    <i className="fi fi-rr-trash text-[10px] leading-none mr-1" />
+                                    <i className="fi fi-rr-trash text-2xs leading-none mr-1" />
                                     Remove
                                 </button>
                             </div>
@@ -156,7 +156,7 @@ export default function SignatureManager({
                 event bubbles to the outer one, which saved the user and
                 navigated away before the upload could fire. */}
             <div className="rounded-xl border border-surface-200 p-4 space-y-3">
-                <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider">
+                <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider">
                     Add a signature
                 </div>
 

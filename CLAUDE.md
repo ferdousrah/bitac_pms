@@ -160,6 +160,20 @@ holds forever, or the old colour survives the deploy.
 - ⚠️ **A number input in a table needs a `min-w`** (2026-12-20). `form-input` pads 16px a side and the browser's
   spinner takes more, so in a `w-20` column a gate pass Qty of 13 or 100 showed only **"1"** — reported as
   "two digits cannot be entered". Use `min-w-[6.5rem] !px-3` on the input (a `<th>` width alone is not a floor).
+- ⚠️ **Readability rules of the app-wide polish (2026-12-26).** It was done in the shared layer
+  (`tailwind.config.js`, `app.css`, `AppLayout`) — no page logic or route changed. Keep to it:
+  - **Nothing smaller than 11px.** `text-2xs` (11) · `text-caption` (12) · `text-xs` (13) · `text-sm`.
+    Never write `text-[9px]` / `text-[10px]` again (~1,900 of them were replaced).
+  - **Muted text is a CSS variable.** `text-surface-300/400/500` read `--tx-*` (app.css): dark enough on
+    white, and light again inside a dark surface (`.on-dark`, `bg-ink-*`, `bg-surface-800/900` …). A new
+    dark panel built any other way needs **`on-dark`**, or its muted text is dark on dark.
+  - Inside `.premium-table`, `text-right` on a `<th>` now works; put it on both the `th` and the `td` of a
+    figure column. Don't set a text colour on the `td` rule — it beats the cell's own muted class.
+  - `font-mono` is Inter now (no dotted zeros). `Head` titles: `AppLayout` sets the tab title from a string
+    `header`; the app name is appended once.
+  - Page title in the top bar truncates on a phone; it used to sit under the buttons.
+  - A repeated row action is an outline button (Users → Deactivate is red **text**, not a red block).
+  - The RFQ page's Jobs table leaves out Product Type / Notes when no job has one.
 - Lists stay **calm** (BITAC, 2026-12-03, on the RFQ list: *"khub ginji lagtese"*): plain text over
   chips and boxes, one coloured pill (status) per row, secondary facts as grey text under the main one.
 

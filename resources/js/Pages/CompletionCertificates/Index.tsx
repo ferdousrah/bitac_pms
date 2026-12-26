@@ -117,24 +117,24 @@ export default function CompletionCertificatesIndex({ certificates, filters, sta
                                     <tr key={c.id}>
                                         <td>
                                             <span className="font-mono text-xs font-bold text-indigo-600">{c.certificate_number}</span>
-                                            {c.client_ref_no && <div className="text-[10px] text-surface-500 mt-0.5">Client ref: {c.client_ref_no}</div>}
+                                            {c.client_ref_no && <div className="text-2xs text-surface-500 mt-0.5">Client ref: {c.client_ref_no}</div>}
                                         </td>
                                         <td>
                                             <Link href={`/ied/jobs/${c.wo_id}`} className="font-mono text-xs font-semibold text-brand-600 hover:underline">
                                                 {c.wo_number}
                                             </Link>
-                                            {c.product && <div className="text-[10px] text-surface-400 mt-0.5 max-w-[180px] truncate">{c.product}</div>}
+                                            {c.product && <div className="text-2xs text-surface-400 mt-0.5 max-w-[180px] truncate">{c.product}</div>}
                                         </td>
                                         <td className="text-sm text-surface-700">{c.customer ?? '—'}</td>
                                         <td className="text-sm text-surface-700">
                                             {c.issued_by_name}
-                                            {c.issued_by_designation && <div className="text-[10px] text-surface-400">{c.issued_by_designation}</div>}
+                                            {c.issued_by_designation && <div className="text-2xs text-surface-400">{c.issued_by_designation}</div>}
                                         </td>
                                         <td>
-                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border whitespace-nowrap ${SOURCE_BADGE[c.source] ?? SOURCE_BADGE.customer}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border whitespace-nowrap ${SOURCE_BADGE[c.source] ?? SOURCE_BADGE.customer}`}>
                                                 {SOURCE_LABEL[c.source] ?? c.source}
                                             </span>
-                                            {c.source === 'ied' && c.uploaded_by && <div className="text-[10px] text-surface-400 mt-0.5">by {c.uploaded_by}</div>}
+                                            {c.source === 'ied' && c.uploaded_by && <div className="text-2xs text-surface-400 mt-0.5">by {c.uploaded_by}</div>}
                                         </td>
                                         <td className="text-center">
                                             {c.rating ? (
@@ -147,18 +147,18 @@ export default function CompletionCertificatesIndex({ certificates, filters, sta
                                         <td className="text-right">
                                             <div className="flex items-center justify-end gap-1">
                                                 <a href={`/ied/completion-certificates/${c.id}/preview`} target="_blank" rel="noreferrer" className="btn-ghost btn-xs">
-                                                    <i className="fi fi-rr-eye text-[11px] leading-none" /> View
+                                                    <i className="fi fi-rr-eye text-caption leading-none" /> View
                                                 </a>
                                                 <a href={`/ied/completion-certificates/${c.id}/download`} className="btn-ghost btn-xs" title="Download">
-                                                    <i className="fi fi-rr-download text-[11px] leading-none" />
+                                                    <i className="fi fi-rr-download text-caption leading-none" />
                                                 </a>
                                                 {c.can_edit && (
                                                     <>
                                                         <button onClick={() => setModal({ cert: c })} className="btn-ghost btn-xs" title="Replace / correct">
-                                                            <i className="fi fi-rr-edit text-[11px] leading-none" />
+                                                            <i className="fi fi-rr-edit text-caption leading-none" />
                                                         </button>
                                                         <button onClick={() => destroy(c)} className="btn-ghost btn-xs text-rose-600 hover:bg-rose-50" title="Delete">
-                                                            <i className="fi fi-rr-trash text-[11px] leading-none" />
+                                                            <i className="fi fi-rr-trash text-caption leading-none" />
                                                         </button>
                                                     </>
                                                 )}
@@ -366,8 +366,8 @@ function JobLine({ j }: { j: Job }) {
         <span className="block min-w-0">
             <span className="flex items-center gap-2 flex-wrap">
                 <span className="font-mono text-xs font-bold text-surface-900">{j.wo_number}</span>
-                {j.job_number && <span className="font-mono text-[11px] text-surface-500">Job {j.job_number}</span>}
-                <span className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                {j.job_number && <span className="font-mono text-caption text-surface-500">Job {j.job_number}</span>}
+                <span className={`text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
                     j.delivered ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
                 }`}>{j.delivered ? j.status_label : `${j.status_label} — not delivered yet`}</span>
             </span>
@@ -390,7 +390,7 @@ function Stat({ label, value, tone, icon }: { label: string; value: any; tone: s
         <div className="bg-white rounded-2xl border border-surface-100 p-4">
             <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 truncate">{label}</div>
+                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 truncate">{label}</div>
                     <div className="font-bold text-2xl text-surface-900 mt-1 font-mono leading-none">{value}</div>
                 </div>
                 <div className={`w-10 h-10 rounded-xl ${tones[tone]} flex items-center justify-center shrink-0`}>

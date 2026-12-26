@@ -108,7 +108,7 @@ export default function PcdInbox({ jobs, stats }: any) {
 
                 {/* Page header */}
                 <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] font-bold text-amber-600">Production Control · PCD</div>
+                    <div className="text-caption uppercase tracking-[0.15em] font-bold text-amber-600">Production Control · PCD</div>
                     <h1 className="text-2xl font-extrabold text-surface-900 mt-0.5">Job Queue</h1>
                     <p className="text-sm text-surface-500">Jobs handed off from IED awaiting PCD processing</p>
                 </div>
@@ -162,7 +162,7 @@ export default function PcdInbox({ jobs, stats }: any) {
 
                     <div className="card-body p-0">
                         {filteredJobs.length > 0 && (
-                            <div className="hidden lg:flex items-center px-5 py-2 text-[10px] uppercase tracking-wider font-bold text-surface-400 border-b border-surface-100 bg-surface-50/40">
+                            <div className="hidden lg:flex items-center px-5 py-2 text-2xs uppercase tracking-wider font-bold text-surface-400 border-b border-surface-100 bg-surface-50/40">
                                 <span className="flex-1">Job</span>
                                 <span className="w-[300px] text-center">PCD Workflow</span>
                                 <span className="w-44 text-right">Actions</span>
@@ -189,7 +189,7 @@ export default function PcdInbox({ jobs, stats }: any) {
                                                     <span className={`font-bold text-sm ${isClosed ? 'line-through text-surface-500' : 'text-surface-900'}`}>#{job.job_number ?? job.customer_po_no ?? job.wo_number}</span>
                                                     <JobTypeBadge type={job.job_type} size="xs" />
                                                     {isCompleted(job) ? (
-                                                        <span className="badge badge-green"><i className="fi fi-rr-badge-check text-[9px]" /> Completed</span>
+                                                        <span className="badge badge-green"><i className="fi fi-rr-badge-check text-2xs" /> Completed</span>
                                                     ) : (
                                                         <span className={`badge ${STATUS_BADGE[job.status] ?? 'badge-slate'} capitalize`}>{statusLabel(job.status)}</span>
                                                     )}
@@ -212,11 +212,11 @@ export default function PcdInbox({ jobs, stats }: any) {
                                                 <div className="flex lg:justify-center w-full lg:w-[300px] shrink-0">
                                                     {isCompleted(job) ? (
                                                         <span className="text-xs text-emerald-700 font-semibold">
-                                                            <i className="fi fi-rr-camera text-[10px] mr-1" />{job.photo_count} photos · completed {job.completed_at}
+                                                            <i className="fi fi-rr-camera text-2xs mr-1" />{job.photo_count} photos · completed {job.completed_at}
                                                         </span>
                                                     ) : (
                                                         <span className={`text-xs font-semibold px-2 py-1 rounded-lg ${job.photo_count >= (stats.min_photos ?? 2) ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>
-                                                            <i className="fi fi-rr-camera text-[10px] mr-1" />
+                                                            <i className="fi fi-rr-camera text-2xs mr-1" />
                                                             {job.photo_count} of {stats.min_photos ?? 2} photos
                                                             {job.photo_count >= (stats.min_photos ?? 2) ? ' — ready to complete' : ''}
                                                         </span>
@@ -265,7 +265,7 @@ export default function PcdInbox({ jobs, stats }: any) {
                                         disabled={safePage <= 1}
                                         className="px-2 py-1 rounded-md border border-surface-200 text-surface-600 hover:bg-surface-50 disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
-                                        <i className="fi fi-rr-angle-left text-[10px] leading-none" />
+                                        <i className="fi fi-rr-angle-left text-2xs leading-none" />
                                     </button>
                                     <span className="px-1 font-semibold text-surface-600">Page {safePage} of {totalPages}</span>
                                     <button
@@ -274,7 +274,7 @@ export default function PcdInbox({ jobs, stats }: any) {
                                         disabled={safePage >= totalPages}
                                         className="px-2 py-1 rounded-md border border-surface-200 text-surface-600 hover:bg-surface-50 disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
-                                        <i className="fi fi-rr-angle-right text-[10px] leading-none" />
+                                        <i className="fi fi-rr-angle-right text-2xs leading-none" />
                                     </button>
                                 </div>
                             )}
@@ -336,7 +336,7 @@ export default function PcdInbox({ jobs, stats }: any) {
                                 <label className="block border-2 border-dashed border-surface-200 rounded-xl px-4 py-5 text-center cursor-pointer hover:border-brand-300 hover:bg-brand-50/20 transition-colors">
                                     <i className="fi fi-rr-cloud-upload text-2xl text-surface-400 leading-none" />
                                     <div className="text-sm font-semibold text-surface-700 mt-2">Click to upload</div>
-                                    <div className="text-[11px] text-surface-400 mt-0.5">PDF, JPG, PNG, DOC, XLS · up to 20 MB each (max 10 files)</div>
+                                    <div className="text-caption text-surface-400 mt-0.5">PDF, JPG, PNG, DOC, XLS · up to 20 MB each (max 10 files)</div>
                                     <input
                                         type="file"
                                         multiple
@@ -353,7 +353,7 @@ export default function PcdInbox({ jobs, stats }: any) {
                                                 <div className="flex items-center gap-2 min-w-0">
                                                     <i className="fi fi-rr-document text-surface-400 text-sm shrink-0" />
                                                     <span className="text-xs font-medium text-surface-700 truncate">{f.name}</span>
-                                                    <span className="text-[10px] text-surface-400 shrink-0">{(f.size / 1024).toFixed(0)} KB</span>
+                                                    <span className="text-2xs text-surface-400 shrink-0">{(f.size / 1024).toFixed(0)} KB</span>
                                                 </div>
                                                 <button
                                                     type="button"
@@ -422,14 +422,14 @@ function StatTile({ label, value, icon, color, tag }: any) {
                     <i className={`fi ${icon} text-base leading-none`} />
                 </div>
                 {tag && (
-                    <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${c.tag}`}>{tag}</span>
+                    <span className={`text-2xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${c.tag}`}>{tag}</span>
                 )}
             </div>
             <div className="mt-3">
                 <div className="text-2xl font-extrabold text-surface-900 leading-none">
                     {value} <span className="text-xs font-semibold text-surface-400">{value === 1 ? 'job' : 'jobs'}</span>
                 </div>
-                <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider mt-1">{label}</div>
+                <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider mt-1">{label}</div>
             </div>
         </div>
     );
@@ -441,8 +441,8 @@ function MiniStep({ done, icon, label, sub, muted }: { done?: boolean; icon: str
             <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${done ? 'bg-emerald-100 text-emerald-600' : muted ? 'bg-surface-100 text-surface-400' : 'bg-surface-100 text-surface-500'}`}>
                 <i className={`fi ${done ? 'fi-rr-check' : icon} text-sm leading-none`} />
             </div>
-            <div className="text-[10px] font-semibold text-surface-700 mt-1 leading-tight">{label}</div>
-            <div className="text-[9px] text-surface-400 leading-tight">{sub}</div>
+            <div className="text-2xs font-semibold text-surface-700 mt-1 leading-tight">{label}</div>
+            <div className="text-2xs text-surface-400 leading-tight">{sub}</div>
         </div>
     );
 }
@@ -458,7 +458,7 @@ function ChecklistDot({ done, label, icon, sub }: { done: boolean; label: string
                     </div>
                 )}
             </div>
-            <span className={`text-[9px] font-semibold ${done ? 'text-emerald-700' : 'text-surface-500'}`}>
+            <span className={`text-2xs font-semibold ${done ? 'text-emerald-700' : 'text-surface-500'}`}>
                 {label}{sub != null && ` ${sub}`}
             </span>
         </div>

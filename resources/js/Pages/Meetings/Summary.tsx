@@ -99,11 +99,11 @@ export default function MeetingSummary({ meeting, actionItems, decisions, messag
                                 <div className="flex flex-wrap gap-2">
                                     {meeting.participants.map((p: any) => (
                                         <div key={p.id} className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-50 border border-surface-100">
-                                            <div className="w-5 h-5 rounded-full bg-brand-100 flex items-center justify-center text-[9px] font-bold text-brand-600">
+                                            <div className="w-5 h-5 rounded-full bg-brand-100 flex items-center justify-center text-2xs font-bold text-brand-600">
                                                 {p.user?.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
                                             </div>
                                             <span className="text-xs font-medium text-surface-700">
-                                                {p.user?.name} {p.role === 'host' && <span className="text-[9px] text-amber-500 ml-1">HOST</span>}
+                                                {p.user?.name} {p.role === 'host' && <span className="text-2xs text-amber-500 ml-1">HOST</span>}
                                             </span>
                                         </div>
                                     ))}
@@ -207,7 +207,7 @@ export default function MeetingSummary({ meeting, actionItems, decisions, messag
                                         <div className="font-semibold text-surface-900 text-sm">{d.description}</div>
                                         {d.context && <div className="text-xs text-surface-600 mt-1 italic">{d.context}</div>}
                                         {(d.decided_by_name || d.decidedBy?.name) && (
-                                            <div className="text-[11px] text-emerald-600 mt-2 font-medium">
+                                            <div className="text-caption text-emerald-600 mt-2 font-medium">
                                                 by {d.decidedBy?.name || d.decided_by_name}
                                             </div>
                                         )}
@@ -262,9 +262,9 @@ export default function MeetingSummary({ meeting, actionItems, decisions, messag
                                                     </span>
                                                 )}
                                                 {item.priority === 'high' && (
-                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">HIGH</span>
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-2xs">HIGH</span>
                                                 )}
-                                                <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                                <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-bold ${
                                                     isDone ? 'bg-emerald-100 text-emerald-700' :
                                                     item.status === 'in_progress' ? 'bg-blue-100 text-blue-700' :
                                                     'bg-amber-100 text-amber-700'

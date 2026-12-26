@@ -76,7 +76,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                         people actually narrow by — which section, which role. */}
                     <div className={`card-body border-b border-surface-100 grid grid-cols-1 sm:grid-cols-2 ${manyCentres ? 'lg:grid-cols-6' : 'lg:grid-cols-5'} gap-3`}>
                         <div className="lg:col-span-2 relative">
-                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                             <input
                                 className="form-input !pl-9"
                                 placeholder="Name, email, designation, section or role…"
@@ -151,7 +151,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                     </div>
 
                     {/* Desktop Table */}
-                    <div className="hidden md:block">
+                    <div className="hidden md:block overflow-x-auto">
                         {rows.length === 0 ? (
                             <div className="empty-state">
                                 <div className="empty-state-icon">
@@ -169,8 +169,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                 <thead>
                                     <tr>
                                         <th className="w-12 text-right">Sl</th>
-                                        <th>Name</th>
-                                        <th>Email</th>
+                                        <th className="min-w-[14rem]">Name</th>
                                         <th>Section</th>
                                         <th>Role</th>
                                         <th>Status</th>
@@ -191,18 +190,18 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                                     <UserAvatar name={user.name} src={user.avatar_url} size="sm" />
                                                     <div className="min-w-0">
                                                         <span className="block font-semibold text-surface-900">{user.name}</span>
+                                                        <span className="block text-xs text-surface-600">{user.email}</span>
                                                         {user.designation && (
-                                                            <span className="text-[11px] text-surface-400">{user.designation}</span>
+                                                            <span className="text-caption text-surface-400">{user.designation}</span>
                                                         )}
                                                         {manyCentres && (
-                                                            <span className="block text-[10px] font-bold text-surface-500">
+                                                            <span className="block text-2xs font-bold text-surface-500">
                                                                 {user.center ? user.center.name : 'All centres'}
                                                             </span>
                                                         )}
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="text-surface-600">{user.email}</td>
                                             <td>
                                                 {user.section ? (
                                                     <>
@@ -210,7 +209,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                                         {/* A bench and the shop it sits in are
                                                             different postings — say which. */}
                                                         {user.section.parent_name && (
-                                                            <span className="block text-[10px] text-surface-400">
+                                                            <span className="block text-2xs text-surface-400">
                                                                 ↳ under {user.section.parent_name}
                                                             </span>
                                                         )}
@@ -230,10 +229,10 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                             </td>
                                             <td>
                                                 <span className={user.is_active ? 'badge badge-green' : 'badge badge-red'}>
-                                                    <i className={`fi fi-sr-${user.is_active ? 'check-circle' : 'cross-circle'} mr-1 text-[10px]`} />
+                                                    <i className={`fi fi-sr-${user.is_active ? 'check-circle' : 'cross-circle'} mr-1 text-2xs`} />
                                                     {user.is_active ? 'Active' : user.retired_to ? 'Handed over' : 'Inactive'}
                                                 </span>
-                                                {user.retired_to && <div className="text-[11px] text-surface-500 mt-1">to {user.retired_to}</div>}
+                                                {user.retired_to && <div className="text-caption text-surface-500 mt-1">to {user.retired_to}</div>}
                                             </td>
                                             <td>
                                                 <div className="flex items-center justify-end gap-2">
@@ -248,7 +247,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                                                     post(`/admin/users/${user.id}/deactivate`);
                                                                 }
                                                             }}
-                                                            className="btn-danger btn-xs"
+                                                            className="btn-outline btn-xs !text-red-700 hover:!bg-red-50 hover:!border-red-300"
                                                         >
                                                             <i className="fi fi-rr-ban mr-1" />
                                                             Deactivate
@@ -303,7 +302,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                             <div className="font-semibold text-surface-900 truncate">{user.name}</div>
                                             <div className="text-sm text-surface-500 truncate">{user.email}</div>
                                             {user.section && (
-                                                <div className="text-[11px] text-surface-400 truncate">
+                                                <div className="text-caption text-surface-400 truncate">
                                                     {user.section.name}
                                                     {user.section.parent_name && ` — under ${user.section.parent_name}`}
                                                 </div>
@@ -330,7 +329,7 @@ export default function UsersIndex({ users, roles = [], sections = [], centers =
                                                 onClick={() => {
                                                     if (confirm(`Deactivate ${user.name}?`)) post(`/admin/users/${user.id}/deactivate`);
                                                 }}
-                                                className="btn-danger btn-xs"
+                                                className="btn-outline btn-xs !text-red-700 hover:!bg-red-50 hover:!border-red-300"
                                             >
                                                 <i className="fi fi-rr-ban mr-1" />
                                                 Deactivate

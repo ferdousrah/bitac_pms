@@ -491,7 +491,7 @@ export default function EstimateEditor({
                                                     <p className="text-xs text-purple-600 mt-1">
                                                         {similarMatch?.lines?.length} line items · Previous total: {Number(similarMatch?.grand_total ?? 0).toLocaleString('en-IN')} BDT
                                                     </p>
-                                                    <p className="text-[10px] text-purple-500 mt-1">
+                                                    <p className="text-2xs text-purple-500 mt-1">
                                                         ✅ Will copy: line items (current rates), overhead%, VAT%, sizes · 🔒 Keeps: your customer, job name, quantity, group
                                                     </p>
                                                 </div>
@@ -650,7 +650,7 @@ export default function EstimateEditor({
                                                     className="form-input text-xs py-1.5 font-mono pr-7" />
                                                 <button type="button" onClick={() => fetchRateSuggestion(idx, line)}
                                                     title="AI rate suggestion"
-                                                    className={`absolute right-1 top-1/2 -translate-y-1/2 w-5 h-5 rounded flex items-center justify-center text-[9px] transition-colors ${
+                                                    className={`absolute right-1 top-1/2 -translate-y-1/2 w-5 h-5 rounded flex items-center justify-center text-2xs transition-colors ${
                                                         rateSuggestions[idx] ? 'text-purple-600 bg-purple-50' : 'text-surface-400 hover:text-purple-600 hover:bg-purple-50'
                                                     }`}>
                                                     {rateSugLoading === idx ? <i className="fi fi-rr-spinner animate-spin leading-none" /> : <i className="fi fi-rr-sparkles leading-none" />}
@@ -658,22 +658,22 @@ export default function EstimateEditor({
                                                 {rateSuggestions[idx] && (
                                                     <div className="absolute left-0 top-full mt-1 z-20 w-56 bg-white rounded-xl border border-purple-200 shadow-lg p-3 animate-fade-in">
                                                         <div className="flex items-center justify-between mb-2">
-                                                            <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wider">✨ Rate History</span>
+                                                            <span className="text-2xs font-bold text-purple-700 uppercase tracking-wider">✨ Rate History</span>
                                                             <button type="button" onClick={() => setRateSuggestions(p => { const n = {...p}; delete n[idx]; return n; })} className="text-surface-400 hover:text-surface-600"><i className="fi fi-rr-cross-small text-xs leading-none" /></button>
                                                         </div>
                                                         <div className="space-y-1 text-xs">
                                                             <div className="flex justify-between"><span className="text-surface-500">Last used:</span><span className="font-mono font-bold">{rateSuggestions[idx].last_rate}</span></div>
                                                             <div className="flex justify-between"><span className="text-surface-500">Average:</span><span className="font-mono font-bold">{rateSuggestions[idx].avg_rate}</span></div>
                                                             <div className="flex justify-between"><span className="text-surface-500">Range:</span><span className="font-mono">{rateSuggestions[idx].min_rate} – {rateSuggestions[idx].max_rate}</span></div>
-                                                            <div className="text-[9px] text-surface-400">{rateSuggestions[idx].sample_count} past estimates</div>
+                                                            <div className="text-2xs text-surface-400">{rateSuggestions[idx].sample_count} past estimates</div>
                                                         </div>
                                                         <div className="flex gap-1.5 mt-2 pt-2 border-t border-surface-100">
                                                             <button type="button" onClick={() => { updateLine(idx, { rate: String(rateSuggestions[idx].last_rate) }); setRateSuggestions(p => { const n = {...p}; delete n[idx]; return n; }); }}
-                                                                className="flex-1 py-1 rounded-md text-[10px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
+                                                                className="flex-1 py-1 rounded-md text-2xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
                                                                 Use Last
                                                             </button>
                                                             <button type="button" onClick={() => { updateLine(idx, { rate: String(rateSuggestions[idx].avg_rate) }); setRateSuggestions(p => { const n = {...p}; delete n[idx]; return n; }); }}
-                                                                className="flex-1 py-1 rounded-md text-[10px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
+                                                                className="flex-1 py-1 rounded-md text-2xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
                                                                 Use Avg
                                                             </button>
                                                         </div>
@@ -795,7 +795,7 @@ export default function EstimateEditor({
                                                     className="form-input text-xs py-1.5 font-mono pr-7" />
                                                 <button type="button" onClick={() => fetchRateSuggestion(idx, line)}
                                                     title="AI rate suggestion"
-                                                    className={`absolute right-1 top-1/2 -translate-y-1/2 w-5 h-5 rounded flex items-center justify-center text-[9px] transition-colors ${
+                                                    className={`absolute right-1 top-1/2 -translate-y-1/2 w-5 h-5 rounded flex items-center justify-center text-2xs transition-colors ${
                                                         rateSuggestions[idx] ? 'text-purple-600 bg-purple-50' : 'text-surface-400 hover:text-purple-600 hover:bg-purple-50'
                                                     }`}>
                                                     {rateSugLoading === idx ? <i className="fi fi-rr-spinner animate-spin leading-none" /> : <i className="fi fi-rr-sparkles leading-none" />}
@@ -803,22 +803,22 @@ export default function EstimateEditor({
                                                 {rateSuggestions[idx] && (
                                                     <div className="absolute left-0 top-full mt-1 z-20 w-56 bg-white rounded-xl border border-purple-200 shadow-lg p-3 animate-fade-in">
                                                         <div className="flex items-center justify-between mb-2">
-                                                            <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wider">✨ Rate History</span>
+                                                            <span className="text-2xs font-bold text-purple-700 uppercase tracking-wider">✨ Rate History</span>
                                                             <button type="button" onClick={() => setRateSuggestions(p => { const n = {...p}; delete n[idx]; return n; })} className="text-surface-400 hover:text-surface-600"><i className="fi fi-rr-cross-small text-xs leading-none" /></button>
                                                         </div>
                                                         <div className="space-y-1 text-xs">
                                                             <div className="flex justify-between"><span className="text-surface-500">Last used:</span><span className="font-mono font-bold">{rateSuggestions[idx].last_rate}</span></div>
                                                             <div className="flex justify-between"><span className="text-surface-500">Average:</span><span className="font-mono font-bold">{rateSuggestions[idx].avg_rate}</span></div>
                                                             <div className="flex justify-between"><span className="text-surface-500">Range:</span><span className="font-mono">{rateSuggestions[idx].min_rate} – {rateSuggestions[idx].max_rate}</span></div>
-                                                            <div className="text-[9px] text-surface-400">{rateSuggestions[idx].sample_count} past estimates</div>
+                                                            <div className="text-2xs text-surface-400">{rateSuggestions[idx].sample_count} past estimates</div>
                                                         </div>
                                                         <div className="flex gap-1.5 mt-2 pt-2 border-t border-surface-100">
                                                             <button type="button" onClick={() => { updateLine(idx, { rate: String(rateSuggestions[idx].last_rate) }); setRateSuggestions(p => { const n = {...p}; delete n[idx]; return n; }); }}
-                                                                className="flex-1 py-1 rounded-md text-[10px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
+                                                                className="flex-1 py-1 rounded-md text-2xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
                                                                 Use Last
                                                             </button>
                                                             <button type="button" onClick={() => { updateLine(idx, { rate: String(rateSuggestions[idx].avg_rate) }); setRateSuggestions(p => { const n = {...p}; delete n[idx]; return n; }); }}
-                                                                className="flex-1 py-1 rounded-md text-[10px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
+                                                                className="flex-1 py-1 rounded-md text-2xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100">
                                                                 Use Avg
                                                             </button>
                                                         </div>
@@ -941,13 +941,13 @@ export default function EstimateEditor({
                                         <div className="mt-3 pt-3 border-t border-white/10 space-y-2">
                                             <div className="flex items-center justify-between gap-2">
                                                 <label className="text-xs text-white/70 font-medium">
-                                                    Override Grand Total <span className="text-white/40 font-normal">(optional)</span>
+                                                    Override Grand Total <span className="text-white/60 font-normal">(optional)</span>
                                                 </label>
                                                 {Number(data.grand_total_override) > 0 && (
                                                     <button
                                                         type="button"
                                                         onClick={() => setData('grand_total_override', '')}
-                                                        className="text-[10px] text-amber-400 hover:text-amber-300 font-medium"
+                                                        className="text-2xs text-amber-400 hover:text-amber-300 font-medium"
                                                     >
                                                         Clear override
                                                     </button>
@@ -974,7 +974,7 @@ export default function EstimateEditor({
                                                 </div>
                                             )}
                                             {Number(data.grand_total_override) > 0 && (
-                                                <div className="text-[10px] text-white/40 text-right">
+                                                <div className="text-2xs text-white/60 text-right">
                                                     Rounded from <span className="font-mono">{fmt(totals.grand)}</span>
                                                     {' '}({(((Number(data.grand_total_override) - totals.grand) / totals.grand) * 100).toFixed(2)}%)
                                                 </div>
@@ -1064,18 +1064,18 @@ export default function EstimateEditor({
                                                                disabled:opacity-50 flex items-center gap-3">
                                                     <div className="min-w-0 flex-1">
                                                         <div className="flex items-center gap-2">
-                                                            <span className="font-mono text-[11px] font-bold text-brand-600">{r.estimate_no}</span>
+                                                            <span className="font-mono text-caption font-bold text-brand-600">{r.estimate_no}</span>
                                                             {r.part_no && (
-                                                                <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                                                <span className="font-mono text-2xs font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
                                                                     {r.part_no}
                                                                 </span>
                                                             )}
-                                                            <span className="text-[10px] text-surface-400">{r.line_count} lines · group {r.pricing_group}</span>
+                                                            <span className="text-2xs text-surface-400">{r.line_count} lines · group {r.pricing_group}</span>
                                                         </div>
                                                         <div className="text-sm font-semibold text-surface-900 truncate mt-0.5" title={r.job_name}>
                                                             {r.job_name}
                                                         </div>
-                                                        <div className="text-[11px] text-surface-500 truncate">
+                                                        <div className="text-caption text-surface-500 truncate">
                                                             {r.customer || '—'} · {r.created_at}
                                                         </div>
                                                     </div>
@@ -1083,7 +1083,7 @@ export default function EstimateEditor({
                                                         <div className="text-sm font-bold text-surface-800">
                                                             ৳{Number(r.grand_total || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                                                         </div>
-                                                        <div className="text-[10px] text-indigo-600 font-semibold">
+                                                        <div className="text-2xs text-indigo-600 font-semibold">
                                                             {copyApplying === r.id ? 'Copying…' : 'Copy'}
                                                         </div>
                                                     </div>
@@ -1193,12 +1193,12 @@ function OperationLines({ lines, section, opsByCategory, onUpdate, onOperationCh
                     <th>Operation</th>
                     <th>
                         Quantity (Time)
-                        <div className="text-[10px] font-normal text-surface-400 mt-0.5">{qtyUnit}</div>
+                        <div className="text-2xs font-normal text-surface-400 mt-0.5">{qtyUnit}</div>
                     </th>
                     <th>Unit</th>
                     <th>
                         Rate (৳)
-                        <div className="text-[10px] font-normal text-surface-400 mt-0.5">৳ / {qtyUnit}</div>
+                        <div className="text-2xs font-normal text-surface-400 mt-0.5">৳ / {qtyUnit}</div>
                     </th>
                     <th className="text-right">Sub-Total (৳)</th>
                     <th></th>

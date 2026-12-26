@@ -77,8 +77,8 @@ export default function QCCreate({ sheets, preselected, checkpoints }: any) {
                                     </select>
                                     {errors.operation_sheet_id && <p className="form-error">{errors.operation_sheet_id}</p>}
                                     {picked?.item && (
-                                        <p className="text-[11px] text-surface-500 mt-1">
-                                            <i className="fi fi-rr-cube text-[10px] mr-1" />
+                                        <p className="text-caption text-surface-500 mt-1">
+                                            <i className="fi fi-rr-cube text-2xs mr-1" />
                                             Inspecting <b>Item {picked.item.sequence}</b> · qty {picked.item.quantity} {picked.item.unit} · customer {picked.customer}
                                         </p>
                                     )}
@@ -119,7 +119,7 @@ export default function QCCreate({ sheets, preselected, checkpoints }: any) {
                                         className="form-input"
                                         placeholder={picked?.item ? `max ${picked.item.quantity}` : ''}
                                     />
-                                    <p className="text-[11px] text-surface-400 mt-1">How many pieces passed this inspection. Only this qty is released to delivery (supports partial QC).</p>
+                                    <p className="text-caption text-surface-400 mt-1">How many pieces passed this inspection. Only this qty is released to delivery (supports partial QC).</p>
                                     {errors.qty_passed && <p className="form-error">{errors.qty_passed}</p>}
                                 </div>
                             </div>

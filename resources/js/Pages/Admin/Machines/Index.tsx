@@ -162,7 +162,7 @@ export default function MachinesIndex({ machines, fleet, sections = [], filters 
                                             </td>
                                             <td className="text-surface-600 text-sm">
                                                 {m.section?.name ?? '—'}
-                                                {m.section?.parent_name && <span className="block text-[10px] text-surface-400">↳ under {m.section.parent_name}</span>}
+                                                {m.section?.parent_name && <span className="block text-2xs text-surface-400">↳ under {m.section.parent_name}</span>}
                                             </td>
                                             <td>
                                                 <span className={`badge ${STATE_BADGE[m.current_state] ?? 'badge-slate'} capitalize`}>
@@ -175,7 +175,7 @@ export default function MachinesIndex({ machines, fleet, sections = [], filters 
                                                     {m.current_state}
                                                 </span>
                                                 {m.running_jobs && m.running_jobs.length > 0 && (
-                                                    <div className="text-[10px] text-emerald-600 mt-0.5 font-medium">
+                                                    <div className="text-2xs text-emerald-600 mt-0.5 font-medium">
                                                         Job# {m.running_jobs.join(', ')}
                                                     </div>
                                                 )}
@@ -186,26 +186,26 @@ export default function MachinesIndex({ machines, fleet, sections = [], filters 
                                                         <div className={`h-full bg-${m.health_color}-500`}
                                                             style={{ width: `${m.health_score}%` }} />
                                                     </div>
-                                                    <span className={`badge ${HEALTH_BADGE[m.health_color] ?? 'badge-slate'} text-[10px]`}>
+                                                    <span className={`badge ${HEALTH_BADGE[m.health_color] ?? 'badge-slate'} text-2xs`}>
                                                         {m.health_score}
                                                     </span>
                                                 </div>
-                                                <div className="text-[10px] text-surface-400 mt-0.5">{m.health_label}</div>
+                                                <div className="text-2xs text-surface-400 mt-0.5">{m.health_label}</div>
                                             </td>
                                             <td>
                                                 {m.maintenance_status === 'overdue' && (
-                                                    <span className="badge badge-red text-[10px]">
-                                                        <i className="fi fi-rr-triangle-warning text-[8px]" />
+                                                    <span className="badge badge-red text-2xs">
+                                                        <i className="fi fi-rr-triangle-warning text-2xs" />
                                                         {Math.abs(m.days_until_maint)}d overdue
                                                     </span>
                                                 )}
                                                 {m.maintenance_status === 'due_soon' && (
-                                                    <span className="badge badge-amber text-[10px]">
+                                                    <span className="badge badge-amber text-2xs">
                                                         Due in {m.days_until_maint}d
                                                     </span>
                                                 )}
                                                 {m.maintenance_status === 'on_schedule' && (
-                                                    <span className="badge badge-green text-[10px]">
+                                                    <span className="badge badge-green text-2xs">
                                                         in {m.days_until_maint}d
                                                     </span>
                                                 )}
@@ -258,7 +258,7 @@ export default function MachinesIndex({ machines, fleet, sections = [], filters 
                                     <div className="flex-1 h-1.5 bg-surface-100 rounded-full overflow-hidden">
                                         <div className={`h-full bg-${m.health_color}-500`} style={{ width: `${m.health_score}%` }} />
                                     </div>
-                                    <span className={`badge ${HEALTH_BADGE[m.health_color] ?? 'badge-slate'} text-[10px]`}>
+                                    <span className={`badge ${HEALTH_BADGE[m.health_color] ?? 'badge-slate'} text-2xs`}>
                                         {m.health_score} · {m.health_label}
                                     </span>
                                 </div>
@@ -298,7 +298,7 @@ function FleetCard({ label, value, icon, color, pulse }: { label: string; value:
                 </div>
                 <div>
                     <div className="text-xl font-bold text-surface-900 leading-none">{value}</div>
-                    <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider mt-1">{label}</div>
+                    <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider mt-1">{label}</div>
                 </div>
             </div>
         </div>

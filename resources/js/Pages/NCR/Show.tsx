@@ -88,7 +88,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                             <div className="card-body">
                                 <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                                     <div className="md:col-span-2">
-                                        <dt className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                        <dt className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                             Defect Description
                                         </dt>
                                         <dd className="text-sm text-surface-800 mt-1 whitespace-pre-line">
@@ -96,7 +96,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                         </dd>
                                     </div>
                                     <div>
-                                        <dt className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                        <dt className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                             Disposition
                                         </dt>
                                         <dd className="text-sm text-surface-800 mt-1 capitalize">
@@ -104,14 +104,14 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                         </dd>
                                     </div>
                                     <div>
-                                        <dt className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                        <dt className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                             Raised By
                                         </dt>
                                         <dd className="text-sm text-surface-800 mt-1">{ncr.raised_by_name}</dd>
                                     </div>
                                     {ncr.root_cause && (
                                         <div className="md:col-span-2">
-                                            <dt className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                            <dt className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                                 Root Cause Analysis
                                             </dt>
                                             <dd className="text-sm text-surface-800 mt-1 whitespace-pre-line">
@@ -121,7 +121,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                     )}
                                     {ncr.corrective_action && (
                                         <div className="md:col-span-2">
-                                            <dt className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                            <dt className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                                 Corrective Action
                                             </dt>
                                             <dd className="text-sm text-surface-800 mt-1 whitespace-pre-line">
@@ -171,7 +171,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                             )}
                                         </div>
                                     ))}
-                                    <div className="text-[11px] text-surface-500 italic pt-1">
+                                    <div className="text-caption text-surface-500 italic pt-1">
                                         Each section will see this job in their production queue with a rework banner.
                                         After all reworks finish and the remaining routing completes, the job returns to QC for re-inspection.
                                     </div>
@@ -216,7 +216,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                             </div>
                             <div className="card-body space-y-3">
                                 <div>
-                                    <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                    <div className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                         Severity
                                     </div>
                                     <div className="mt-1">
@@ -226,7 +226,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                     </div>
                                 </div>
                                 <div>
-                                    <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                    <div className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                         Status
                                     </div>
                                     <div className="mt-1">
@@ -236,7 +236,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                     </div>
                                 </div>
                                 <div>
-                                    <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wide">
+                                    <div className="text-caption font-semibold text-surface-400 uppercase tracking-wide">
                                         Disposition
                                     </div>
                                     <div className="text-sm text-surface-800 mt-1 capitalize">
@@ -307,12 +307,12 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                                             <div className="text-sm font-semibold text-surface-900">
                                                                 {s.sequence}. {s.name}
                                                             </div>
-                                                            <div className="text-[11px] text-surface-500 font-mono">{s.code}</div>
+                                                            <div className="text-caption text-surface-500 font-mono">{s.code}</div>
                                                         </div>
                                                     </label>
                                                     {checked && (
                                                         <div className="px-3 pb-3 -mt-1">
-                                                            <label className="block text-[11px] font-semibold text-amber-900 mb-1">
+                                                            <label className="block text-caption font-semibold text-amber-900 mb-1">
                                                                 Note for {s.name}
                                                             </label>
                                                             <textarea
@@ -335,7 +335,7 @@ export default function NCRShow({ ncr, canCreateRework, candidateSections = [] }
                                 )}
                                 {reworkForm.data.target_section_ids.length > 0 && (
                                     <p className="form-hint text-amber-700 mt-1.5">
-                                        <i className="fi fi-rr-info text-[10px]" /> {reworkForm.data.target_section_ids.length} section(s) selected — one rework order will be created per section.
+                                        <i className="fi fi-rr-info text-2xs" /> {reworkForm.data.target_section_ids.length} section(s) selected — one rework order will be created per section.
                                     </p>
                                 )}
                             </div>

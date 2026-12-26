@@ -18,7 +18,7 @@ export default function StakeholderFormSuccess({ title }: any) {
                     )}
                     <div className="leading-tight">
                         <p className="font-bold text-surface-900 text-[15px]">{brandName}</p>
-                        <p className="text-[11px] text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
+                        <p className="text-caption text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
                     </div>
                 </div>
             </div>

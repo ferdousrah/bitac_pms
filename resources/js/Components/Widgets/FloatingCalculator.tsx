@@ -209,11 +209,11 @@ export default function FloatingCalculator({ open, onClose }: Props) {
                 >
                     <div className="flex items-center gap-2.5">
                         <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-[0_2px_8px_rgba(255,122,15,0.4)]">
-                            <i className="fi fi-sr-calculator text-white text-[11px] leading-none" />
+                            <i className="fi fi-sr-calculator text-white text-caption leading-none" />
                         </div>
                         <div>
                             <div className="text-[13px] font-bold text-white leading-tight">Calculator</div>
-                            <div className="text-[9px] text-white/40 font-mono uppercase tracking-wider leading-tight">
+                            <div className="text-2xs text-white/40 font-mono uppercase tracking-wider leading-tight">
                                 {mode === 'scientific' ? 'Scientific' : 'Standard'}
                                 {memory !== 0 && <span className="text-brand-400 ml-1.5">• M</span>}
                             </div>
@@ -223,7 +223,7 @@ export default function FloatingCalculator({ open, onClose }: Props) {
                         {mode === 'scientific' && (
                             <button
                                 onClick={() => setAngleDeg(!angleDeg)}
-                                className="text-white/70 hover:text-white text-[10px] px-2 py-1 rounded-md hover:bg-white/10 font-bold transition-colors"
+                                className="text-white/70 hover:text-white text-2xs px-2 py-1 rounded-md hover:bg-white/10 font-bold transition-colors"
                                 title="Toggle angle unit"
                             >
                                 {angleDeg ? 'DEG' : 'RAD'}
@@ -251,7 +251,7 @@ export default function FloatingCalculator({ open, onClose }: Props) {
                     {/* History line */}
                     <div className="min-h-[14px] mb-1.5">
                         {history.length > 0 && (
-                            <div className="text-[11px] text-surface-400 text-right truncate font-mono">
+                            <div className="text-caption text-surface-400 text-right truncate font-mono">
                                 {history[history.length - 1]}
                             </div>
                         )}
@@ -405,7 +405,7 @@ function BtnSmall({ onClick, children, variant = 'default' }: { onClick: () => v
     };
     return (
         <button onClick={onClick}
-            className={`h-9 rounded-lg text-[11px] font-bold transition-all duration-150 active:scale-[0.96] tracking-tight ${styles[variant]}`}>
+            className={`h-9 rounded-lg text-caption font-bold transition-all duration-150 active:scale-[0.96] tracking-tight ${styles[variant]}`}>
             {children}
         </button>
     );

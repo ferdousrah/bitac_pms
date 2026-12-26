@@ -151,11 +151,11 @@ export default function GatePassIndex({ passes, filters, customers = [], basePat
 
                         {/* Pass date range */}
                         <div className="flex items-center gap-2">
-                            <label className="text-[11px] text-surface-400 shrink-0">From</label>
+                            <label className="text-caption text-surface-400 shrink-0">From</label>
                             <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} className="form-input" />
                         </div>
                         <div className="flex items-center gap-2">
-                            <label className="text-[11px] text-surface-400 shrink-0">To</label>
+                            <label className="text-caption text-surface-400 shrink-0">To</label>
                             <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} className="form-input" />
                         </div>
 
@@ -204,7 +204,7 @@ export default function GatePassIndex({ passes, filters, customers = [], basePat
                                                     <Link href={`${basePath}/${p.id}`} className="block">
                                                         <span className="font-mono text-sm font-bold text-brand-600 group-hover:underline">{p.pass_no}</span>
                                                         <div className="mt-0.5">
-                                                            <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase tracking-wider ${db.cls}`}>
+                                                            <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-2xs font-bold uppercase tracking-wider ${db.cls}`}>
                                                                 {db.label}
                                                             </span>
                                                         </div>
@@ -213,7 +213,7 @@ export default function GatePassIndex({ passes, filters, customers = [], basePat
                                                 <td>
                                                     <div className="text-sm font-semibold text-surface-900">{p.customer ?? '—'}</div>
                                                     <div className="text-xs text-surface-500">{p.customer_rep ?? '—'}</div>
-                                                    {p.rfq_id && <div className="text-[10px] text-surface-400 font-mono mt-0.5">RFQ #{p.rfq_id}</div>}
+                                                    {p.rfq_id && <div className="text-2xs text-surface-400 font-mono mt-0.5">RFQ #{p.rfq_id}</div>}
                                                 </td>
                                                 <td className="text-center font-mono font-semibold">{p.item_count}</td>
                                                 <td className="text-xs text-surface-700">{p.pass_date}</td>
@@ -222,7 +222,7 @@ export default function GatePassIndex({ passes, filters, customers = [], basePat
                                                         {STATUS_LABEL[p.status] ?? p.status}
                                                     </span>
                                                     {p.status === 'issued' && p.approved_by && (
-                                                        <div className="text-[10px] text-surface-400 mt-0.5">by {p.approved_by}</div>
+                                                        <div className="text-2xs text-surface-400 mt-0.5">by {p.approved_by}</div>
                                                     )}
                                                 </td>
                                                 <td className="text-xs text-surface-500">{p.issued_by ?? '—'}</td>

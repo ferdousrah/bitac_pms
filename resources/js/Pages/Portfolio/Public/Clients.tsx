@@ -53,7 +53,7 @@ export default function Clients({ clients, partners, bitac, links }: Props) {
                         ))}
                     </div>
                     <div className="relative w-full sm:w-64">
-                        <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                        <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                         <input
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
@@ -71,7 +71,7 @@ export default function Clients({ clients, partners, bitac, links }: Props) {
                                 <ClientMark name={c.name} logo={c.logo} className="w-20 h-14 rounded-xl text-lg" />
                                 <div className="min-w-0">
                                     <div className="text-sm font-semibold text-surface-900 truncate">{c.name}</div>
-                                    {c.type && <div className="text-[11px] text-surface-500">{c.type}</div>}
+                                    {c.type && <div className="text-caption text-surface-500">{c.type}</div>}
                                 </div>
                             </div>
                         ))}

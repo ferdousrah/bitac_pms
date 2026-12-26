@@ -42,9 +42,9 @@
             <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
         @endif
 
-        <!-- Fonts — Inter (premium) + JetBrains Mono (code) -->
+        <!-- Fonts — Inter; figures are Inter with fixed-width digits -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|jetbrains-mono:400,500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet" />
 
         {{-- The brand palette, written here rather than applied by JS after
              paint. The old comment above claimed this already happened; it did

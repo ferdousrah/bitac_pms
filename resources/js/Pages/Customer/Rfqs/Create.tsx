@@ -95,7 +95,7 @@ export default function CustomerRfqCreate({ products = [] }: any) {
                                 <ul className="text-xs text-rose-700 space-y-0.5 list-disc list-inside">
                                     {errorKeys.map(k => (
                                         <li key={k}>
-                                            <span className="font-mono text-[10px] opacity-60">{k}</span>: {(errors as any)[k]}
+                                            <span className="font-mono text-2xs opacity-60">{k}</span>: {(errors as any)[k]}
                                         </li>
                                     ))}
                                 </ul>
@@ -148,11 +148,11 @@ export default function CustomerRfqCreate({ products = [] }: any) {
                                     file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0
                                     file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700
                                     hover:file:bg-brand-100 file:cursor-pointer" />
-                            <p className="text-[10px] text-surface-400 mt-1">PDF / JPG / PNG / DOC / DOCX. Max 10 MB.</p>
+                            <p className="text-2xs text-surface-400 mt-1">PDF / JPG / PNG / DOC / DOCX. Max 10 MB.</p>
                             {data.rfq_letter && (
                                 <div className="mt-2 inline-flex items-center justify-between gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800">
                                     <span className="inline-flex items-center gap-1.5">
-                                        <i className="fi fi-rr-check text-[10px] leading-none" /> {data.rfq_letter.name}
+                                        <i className="fi fi-rr-check text-2xs leading-none" /> {data.rfq_letter.name}
                                     </span>
                                     <button type="button" onClick={() => setData('rfq_letter', null)}
                                         className="text-emerald-600 hover:text-rose-600">
@@ -184,7 +184,7 @@ export default function CustomerRfqCreate({ products = [] }: any) {
                                     {data.items.length > 1 && (
                                         <button type="button" onClick={() => removeItem(idx)}
                                             className="text-rose-600 hover:text-rose-700 text-xs font-semibold inline-flex items-center gap-1">
-                                            <i className="fi fi-rr-trash text-[10px] leading-none" /> Remove
+                                            <i className="fi fi-rr-trash text-2xs leading-none" /> Remove
                                         </button>
                                     )}
                                 </div>
@@ -256,7 +256,7 @@ export default function CustomerRfqCreate({ products = [] }: any) {
                                                        file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0
                                                        file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700
                                                        hover:file:bg-brand-100 file:cursor-pointer" />
-                                        <p className="text-[10px] text-surface-400 mt-1">PDF / JPG / PNG / DWG / DXF. Max 10 MB each.</p>
+                                        <p className="text-2xs text-surface-400 mt-1">PDF / JPG / PNG / DWG / DXF. Max 10 MB each.</p>
                                         {item.drawings.length > 0 && (
                                             <ul className="mt-2 space-y-1">
                                                 {item.drawings.map((f, i) => (
@@ -294,7 +294,7 @@ export default function CustomerRfqCreate({ products = [] }: any) {
                                                            file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0
                                                            file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700
                                                            hover:file:bg-brand-100 file:cursor-pointer" />
-                                            <p className="text-[10px] text-surface-400 mt-1">JPG / PNG / WebP. Max 5 MB each.</p>
+                                            <p className="text-2xs text-surface-400 mt-1">JPG / PNG / WebP. Max 5 MB each.</p>
                                             {item.sample_photos.length > 0 && (
                                                 <div className="mt-2 grid grid-cols-3 gap-2">
                                                     {item.sample_photos.map((f, i) => (
@@ -302,7 +302,7 @@ export default function CustomerRfqCreate({ products = [] }: any) {
                                                             <img src={URL.createObjectURL(f)} alt={f.name}
                                                                 className="w-full h-16 object-cover rounded-md border border-surface-200" />
                                                             <button type="button" onClick={() => removeFile(idx, 'sample_photos', i)}
-                                                                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[9px] flex items-center justify-center shadow">
+                                                                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-2xs flex items-center justify-center shadow">
                                                                 <i className="fi fi-rr-cross-small leading-none" />
                                                             </button>
                                                         </div>

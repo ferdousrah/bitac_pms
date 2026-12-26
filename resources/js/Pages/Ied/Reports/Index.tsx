@@ -157,7 +157,7 @@ export default function IedReports({
                         <div className="card-body p-0 overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2">Stakeholder</th>
                                         <th className="text-left px-3 py-2 w-28">Type</th>
                                         <th className="text-left px-3 py-2 w-32">Sector</th>
@@ -176,7 +176,7 @@ export default function IedReports({
                                                 {c.contact && <p className="text-xs text-surface-400">{c.contact}{c.phone ? ` · ${c.phone}` : ''}</p>}
                                             </td>
                                             <td className="px-3 py-2.5">
-                                                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${typeBadge(c.customer_type)}`}>
+                                                <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold ${typeBadge(c.customer_type)}`}>
                                                     {c.type_label}
                                                 </span>
                                             </td>
@@ -202,7 +202,7 @@ export default function IedReports({
                         <div key={t.type} className="card">
                             <div className="card-header flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                    <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${typeBadge(t.type)}`}>
+                                    <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold ${typeBadge(t.type)}`}>
                                         {t.type_label}
                                     </span>
                                     <span className="text-xs text-surface-400">{t.jobs} job(s)</span>
@@ -248,7 +248,7 @@ export default function IedReports({
                                 },
                             ].map((t) => (
                                 <div key={t.label} className="card"><div className="card-body">
-                                    <p className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">{t.label}</p>
+                                    <p className="text-2xs uppercase tracking-wider text-surface-400 font-bold">{t.label}</p>
                                     <p className="text-xl font-bold text-surface-900 mt-1">{t.value}</p>
                                     <p className="text-xs text-surface-400 mt-0.5">{t.sub}</p>
                                 </div></div>
@@ -298,21 +298,21 @@ export default function IedReports({
                     <>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div className="card"><div className="card-body">
-                                <p className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Quoted, no order yet</p>
+                                <p className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Quoted, no order yet</p>
                                 <p className="text-xl font-bold text-surface-900 mt-1">{pipeline.total.jobs}</p>
-                                <p className="text-[11px] text-surface-400 mt-1">job{pipeline.total.jobs !== 1 ? 's' : ''} waiting for a work order</p>
+                                <p className="text-caption text-surface-400 mt-1">job{pipeline.total.jobs !== 1 ? 's' : ''} waiting for a work order</p>
                             </div></div>
                             <div className="card"><div className="card-body">
-                                <p className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Quoted value</p>
+                                <p className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Quoted value</p>
                                 <p className="text-xl font-bold text-surface-900 mt-1">{taka(pipeline.total.value)}</p>
-                                <p className="text-[11px] text-surface-400 mt-1">at the price each client is holding</p>
+                                <p className="text-caption text-surface-400 mt-1">at the price each client is holding</p>
                             </div></div>
                             <div className="card"><div className="card-body">
-                                <p className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Longest waiting</p>
+                                <p className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Longest waiting</p>
                                 <p className="text-xl font-bold text-surface-900 mt-1">
                                     {pipeline.total.oldest_days !== null && pipeline.total.oldest_days !== undefined ? `${pipeline.total.oldest_days} days` : '—'}
                                 </p>
-                                <p className="text-[11px] text-surface-400 mt-1">since the quotation was given</p>
+                                <p className="text-caption text-surface-400 mt-1">since the quotation was given</p>
                             </div></div>
                         </div>
 
@@ -333,7 +333,7 @@ export default function IedReports({
                             <div className="card-body p-0 overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                        <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                             <th className="text-left px-4 py-2 w-36">Quotation</th>
                                             <th className="text-left px-3 py-2">Stakeholder</th>
                                             <th className="text-left px-3 py-2">Job</th>
@@ -354,21 +354,21 @@ export default function IedReports({
                                                         {j.quotation.ref}{j.quotation.version > 1 ? ` v${j.quotation.version}` : ''}
                                                     </Link>
                                                     {j.quotation.memo_no && (
-                                                        <p className="text-[10px] text-surface-400 truncate max-w-[9rem]" title={j.quotation.memo_no}>{j.quotation.memo_no}</p>
+                                                        <p className="text-2xs text-surface-400 truncate max-w-[9rem]" title={j.quotation.memo_no}>{j.quotation.memo_no}</p>
                                                     )}
                                                 </td>
                                                 <td className="px-3 py-2.5 text-surface-800">{j.customer ?? '—'}</td>
                                                 <td className="px-3 py-2.5 text-surface-700">
                                                     <span className="line-clamp-2">{j.job ?? '—'}</span>
-                                                    {j.more_items > 0 && <span className="text-[10px] text-surface-400">+{j.more_items} more item{j.more_items > 1 ? 's' : ''}</span>}
-                                                    {j.rfq_id && <Link href={`/rfqs/${j.rfq_id}`} className="block text-[10px] text-surface-400 hover:text-brand-600">RFQ #{j.rfq_id}</Link>}
+                                                    {j.more_items > 0 && <span className="text-2xs text-surface-400">+{j.more_items} more item{j.more_items > 1 ? 's' : ''}</span>}
+                                                    {j.rfq_id && <Link href={`/rfqs/${j.rfq_id}`} className="block text-2xs text-surface-400 hover:text-brand-600">RFQ #{j.rfq_id}</Link>}
                                                 </td>
                                                 <td className="px-3 py-2.5 text-xs text-surface-600 whitespace-nowrap">
                                                     {j.quoted_on ? new Date(j.quoted_on).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}
                                                 </td>
                                                 <td className={`px-3 py-2.5 text-right font-mono ${AGE_TONE[j.ageing] ?? ''}`}>{j.days ?? '—'}</td>
                                                 <td className="px-3 py-2.5">
-                                                    <span className={`inline-block text-[10px] px-1.5 py-0.5 rounded border font-semibold ${STATE_TONE[j.state] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
+                                                    <span className={`inline-block text-2xs px-1.5 py-0.5 rounded border font-semibold ${STATE_TONE[j.state] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
                                                         {j.state_label}
                                                     </span>
                                                 </td>
@@ -409,7 +409,7 @@ function SummaryCard({ title, rows, dot, text }: {
                             <tr key={r.key} className={`border-b border-surface-50 last:border-0 ${r.jobs === 0 ? 'opacity-40' : ''}`}>
                                 <td className="px-4 py-2">
                                     {dot
-                                        ? <span className={`inline-block text-[10px] px-1.5 py-0.5 rounded border font-semibold ${dot(r.key)}`}>{r.label}</span>
+                                        ? <span className={`inline-block text-2xs px-1.5 py-0.5 rounded border font-semibold ${dot(r.key)}`}>{r.label}</span>
                                         : <span className={text ? text(r.key) : 'text-surface-700'}>{r.label}</span>}
                                 </td>
                                 <td className="px-3 py-2 text-right font-mono text-surface-500 w-14">{r.jobs}</td>

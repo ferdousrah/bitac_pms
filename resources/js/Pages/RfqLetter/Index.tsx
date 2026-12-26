@@ -116,7 +116,7 @@ export default function RfqLetterIndex({ letters, filters = {} }: any) {
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-[10px] uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100 bg-surface-50/50">
+                                    <tr className="text-2xs uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100 bg-surface-50/50">
                                         <th className="text-left px-4 py-2.5">Subject</th>
                                         <th className="text-left px-3 py-2.5">Customer</th>
                                         <th className="text-left px-3 py-2.5">RFQ</th>
@@ -135,17 +135,17 @@ export default function RfqLetterIndex({ letters, filters = {} }: any) {
                                             <td className="px-3 py-3 text-surface-600">{l.signatory ?? '—'}</td>
                                             <td className="px-3 py-3 text-surface-600 whitespace-nowrap">{l.letter_date ?? '—'}</td>
                                             <td className="px-3 py-3 text-center">
-                                                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border ${l.status === 'issued' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
+                                                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-semibold border ${l.status === 'issued' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
                                                     {l.status === 'issued' ? 'Issued' : 'Draft'}
                                                 </span>
-                                                {l.emailed_at && <div className="text-[9px] text-surface-400 mt-0.5">✉ {l.emailed_at}</div>}
+                                                {l.emailed_at && <div className="text-2xs text-surface-400 mt-0.5">✉ {l.emailed_at}</div>}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center justify-end gap-1.5">
                                                     <button onClick={() => openPdf(l.id, 'bn', l.subject)} title="Bangla PDF"
-                                                        className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">বাংলা</button>
+                                                        className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">বাংলা</button>
                                                     <button onClick={() => openPdf(l.id, 'en', l.subject)} title="English PDF"
-                                                        className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">EN</button>
+                                                        className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">EN</button>
                                                     <button onClick={() => openMail(l)} title="Email to customer"
                                                         className="w-7 h-7 inline-flex items-center justify-center rounded-lg text-sky-600 hover:bg-sky-50 border border-transparent hover:border-sky-200"><i className="fi fi-rr-envelope text-xs leading-none" /></button>
                                                     <Link href={`/envelopes?rfq_letter=${l.id}`} title="Print the envelope"
@@ -198,7 +198,7 @@ export default function RfqLetterIndex({ letters, filters = {} }: any) {
                                     <span style={{ animation: 'dotPulse 1.4s infinite .2s' }}>.</span>
                                     <span style={{ animation: 'dotPulse 1.4s infinite .4s' }}>.</span>
                                 </div>
-                                <div className="text-[11px] text-surface-400">Attaching the PDF and delivering it now</div>
+                                <div className="text-caption text-surface-400">Attaching the PDF and delivering it now</div>
                             </div>
                         )}
                         <div className="flex items-center gap-2 px-5 py-4 border-b border-surface-100">

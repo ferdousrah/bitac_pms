@@ -54,11 +54,11 @@ export default function ConsultancyRequest() {
                         )}
                         <div className="leading-tight">
                             <p className="font-bold text-surface-900 text-[15px]">{brandName}</p>
-                            <p className="text-[11px] text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
+                            <p className="text-caption text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
                         </div>
                     </Link>
                     <Link href="/" target="_blank" className="text-xs font-semibold text-surface-500 hover:text-brand-600 hidden sm:inline-flex items-center gap-1">
-                        Our Work <i className="fi fi-rr-arrow-up-right-from-square text-[9px] leading-none" />
+                        Our Work <i className="fi fi-rr-arrow-up-right-from-square text-2xs leading-none" />
                     </Link>
                 </div>
             </div>
@@ -110,7 +110,7 @@ export default function ConsultancyRequest() {
                                             ? 'border-brand-500 bg-brand-50/50'
                                             : 'border-surface-200 hover:border-surface-300 bg-white'}`}>
                                     <div className="font-bold text-sm text-surface-900">{t.label}</div>
-                                    <div className="text-[11px] text-surface-500 mt-1 leading-snug">{t.description}</div>
+                                    <div className="text-caption text-surface-500 mt-1 leading-snug">{t.description}</div>
                                 </button>
                             ))}
                         </div>
@@ -177,7 +177,7 @@ export default function ConsultancyRequest() {
                                     rows={6} maxLength={5000}
                                     placeholder="Please describe your problem or request in detail — what kind of assistance are you looking for, what have you tried, what's the context?"
                                     className="form-textarea" required />
-                                <p className="text-[10px] text-surface-400 mt-1">{(data.description ?? '').length} / 5000</p>
+                                <p className="text-2xs text-surface-400 mt-1">{(data.description ?? '').length} / 5000</p>
                             </div>
                             <div className="form-group">
                                 <label className="form-label">Preferred Mode of Help <span className="text-red-500">*</span></label>
@@ -204,10 +204,10 @@ export default function ConsultancyRequest() {
                                         file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0
                                         file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700
                                         hover:file:bg-indigo-100 file:cursor-pointer" />
-                                <p className="text-[10px] text-surface-400 mt-1">PDF / JPG / PNG. Max 5 MB.</p>
+                                <p className="text-2xs text-surface-400 mt-1">PDF / JPG / PNG. Max 5 MB.</p>
                                 {data.attachment && (
-                                    <p className="text-[11px] text-emerald-700 mt-1">
-                                        <i className="fi fi-rr-check text-[10px] leading-none mr-1" />{data.attachment.name}
+                                    <p className="text-caption text-emerald-700 mt-1">
+                                        <i className="fi fi-rr-check text-2xs leading-none mr-1" />{data.attachment.name}
                                     </p>
                                 )}
                             </div>
@@ -222,7 +222,7 @@ export default function ConsultancyRequest() {
                                 ? <><i className="fi fi-rr-spinner animate-spin text-sm" /> Submitting…</>
                                 : <><i className="fi fi-rr-paper-plane text-sm" /> Submit Request</>}
                         </button>
-                        <p className="text-[11px] text-surface-400 mt-3">
+                        <p className="text-caption text-surface-400 mt-3">
                             By submitting, you consent to BITAC contacting you via the details provided. We respond to all eligible requests within 5-7 working days.
                         </p>
                     </div>

@@ -77,7 +77,7 @@ export default function OfficeNoteCreate({ existing = null, departments = [], de
                             </div>
                             {dept && (
                                 <div className="rounded-xl bg-surface-50 border border-surface-200 px-4 py-3">
-                                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-500 mb-2">Signed in this order</div>
+                                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-500 mb-2">Signed in this order</div>
                                     <div className="flex flex-wrap items-center gap-1.5" style={{ fontFamily: 'Nikosh, sans-serif' }}>
                                         {CHAIN[dept.chain].map((s, i) => (
                                             <span key={s} className="inline-flex items-center gap-1.5">

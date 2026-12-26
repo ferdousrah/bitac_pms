@@ -93,18 +93,18 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                             <div className="min-w-0 flex-1">
                                 {/* Estimate number + badges */}
                                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                                    <span className="text-[10px] uppercase tracking-[0.18em] text-surface-400 font-bold">
+                                    <span className="text-2xs uppercase tracking-[0.18em] text-surface-400 font-bold">
                                         Cost Estimate
                                     </span>
                                     <span className={`badge ${STATUS_BADGE[estimate.status] ?? 'badge-slate'} capitalize`}>
                                         {estimate.status}
                                     </span>
                                     <JobTypeBadge type={estimate.job_type} />
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-100 text-surface-700 text-[10px] font-bold">
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-100 text-surface-700 text-2xs font-bold">
                                         Pricing {estimate.pricing_group}
                                     </span>
                                     {currentVersion !== null && (
-                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold font-mono" title={`Revision ${currentVersion}`}>
+                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-2xs font-bold font-mono" title={`Revision ${currentVersion}`}>
                                             v{currentVersion}
                                         </span>
                                     )}
@@ -125,13 +125,13 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
 
                                 {/* RFQ Item link */}
                                 {estimate.rfq_item && (
-                                    <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-xs">
-                                        <i className="fi fi-rr-link text-indigo-500 text-[11px] leading-none" />
+                                    <div className="mt-3 inline-flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-xs">
+                                        <i className="fi fi-rr-link text-indigo-500 text-caption leading-none" />
                                         <span className="text-indigo-900 font-semibold">{estimate.rfq_item.job_description}</span>
                                         <span className="text-indigo-400">·</span>
-                                        <span className="text-indigo-700">{estimate.rfq_item.quantity} {estimate.rfq_item.unit}</span>
+                                        <span className="text-indigo-700 whitespace-nowrap shrink-0">{estimate.rfq_item.quantity} {estimate.rfq_item.unit}</span>
                                         {estimate.rfq_id && (
-                                            <Link href={`/rfqs/${estimate.rfq_id}`} className="ml-1 text-indigo-600 hover:text-indigo-800 font-bold">
+                                            <Link href={`/rfqs/${estimate.rfq_id}`} className="ml-1 text-indigo-600 hover:text-indigo-800 font-bold whitespace-nowrap shrink-0">
                                                 RFQ #{estimate.rfq_id} →
                                             </Link>
                                         )}
@@ -244,7 +244,7 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                 <div className="flex items-center justify-between text-xs">
                                     <span className="text-surface-600">Overhead</span>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-semibold text-surface-400">{estimate.overhead_pct}%</span>
+                                        <span className="text-2xs font-semibold text-surface-400">{estimate.overhead_pct}%</span>
                                         <span className="font-mono text-surface-800 tabular-nums">+ {fmt(estimate.overhead_amount)}</span>
                                     </div>
                                 </div>
@@ -257,14 +257,14 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                 <div className="flex items-center justify-between text-xs">
                                     <span className="text-surface-600">VAT</span>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-semibold text-surface-400">{estimate.vat_pct}%</span>
+                                        <span className="text-2xs font-semibold text-surface-400">{estimate.vat_pct}%</span>
                                         <span className="font-mono text-surface-800 tabular-nums">+ {fmt(estimate.vat_amount)}</span>
                                     </div>
                                 </div>
                                 <div className="flex items-center justify-between text-xs">
                                     <span className="text-surface-600">Tax</span>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-semibold text-surface-400">{estimate.tax_pct ?? 0}%</span>
+                                        <span className="text-2xs font-semibold text-surface-400">{estimate.tax_pct ?? 0}%</span>
                                         <span className="font-mono text-surface-800 tabular-nums">+ {fmt(estimate.tax_amount ?? 0)}</span>
                                     </div>
                                 </div>
@@ -272,11 +272,11 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
 
                             {/* Multipliers */}
                             <div className="px-5 py-2 border-t border-dashed border-surface-200 space-y-1">
-                                <div className="flex items-center justify-between text-[11px] text-surface-400 italic">
+                                <div className="flex items-center justify-between text-caption text-surface-400 italic">
                                     <span>Times factor</span>
                                     <span className="font-mono">× {estimate.times_multiplier}</span>
                                 </div>
-                                <div className="flex items-center justify-between text-[11px] text-surface-400 italic">
+                                <div className="flex items-center justify-between text-caption text-surface-400 italic">
                                     <span>Quantity</span>
                                     <span className="font-mono">× {fmtInt(estimate.job_quantity)}</span>
                                 </div>
@@ -288,15 +288,15 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                 <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-800" />
                                 <div className="relative px-5 py-5">
                                     <div className="flex items-baseline justify-between mb-1">
-                                        <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold">
+                                        <span className="text-2xs uppercase tracking-[0.2em] text-white/60 font-bold">
                                             Grand Total
                                             {Number(estimate.grand_total_override) > 0 && (
-                                                <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[9px] bg-amber-400/20 text-amber-300 normal-case tracking-normal">
-                                                    <i className="fi fi-rr-edit text-[9px] mr-0.5" /> Rounded
+                                                <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-2xs bg-amber-400/20 text-amber-300 normal-case tracking-normal">
+                                                    <i className="fi fi-rr-edit text-2xs mr-0.5" /> Rounded
                                                 </span>
                                             )}
                                         </span>
-                                        <span className="text-[10px] text-white/40 font-mono">BDT</span>
+                                        <span className="text-2xs text-white/60 font-mono">BDT</span>
                                     </div>
                                     <div className="font-mono font-bold text-3xl text-white tabular-nums">
                                         {fmt(estimate.grand_total)}
@@ -306,7 +306,7 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                         const delta = Number(estimate.grand_total) - auto;
                                         const pct = auto > 0 ? (delta / auto) * 100 : 0;
                                         return (
-                                            <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-white/50">
+                                            <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-2xs text-white/50">
                                                 <span>Auto (calculated): <span className="font-mono">৳ {fmt(auto)}</span></span>
                                                 <span className={delta >= 0 ? 'text-emerald-300' : 'text-rose-300'}>
                                                     {delta >= 0 ? '+' : ''}৳ {fmt(delta)} ({pct >= 0 ? '+' : ''}{pct.toFixed(2)}%)
@@ -331,7 +331,7 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                 {(() => {
                                     const as_ = APPROVAL_STATUS[estimate.approval_status] ?? APPROVAL_STATUS.not_submitted;
                                     return (
-                                        <span className="flex items-center gap-1.5 text-[11px]">
+                                        <span className="flex items-center gap-1.5 text-caption">
                                             <span className={`w-1.5 h-1.5 rounded-full ${as_.dot}`} />
                                             <span className={`${as_.text} font-semibold`}>{as_.label}</span>
                                         </span>
@@ -347,7 +347,7 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                     <button onClick={(e) => { e.stopPropagation(); router.post(`/cost-estimates/${estimate.id}/submit-approval`); }}
                                         title="Send only this estimate for approval"
                                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-amber-600 hover:bg-amber-500 transition-colors">
-                                        <i className="fi fi-rr-paper-plane text-[11px] leading-none" /> Submit
+                                        <i className="fi fi-rr-paper-plane text-caption leading-none" /> Submit
                                     </button>
                                     {/* A part estimate can instead go together with the rest of
                                         its job, so one approval decision covers the job. */}
@@ -363,7 +363,7 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                             }}
                                             title="Send every part estimate of this job together — one decision approves the job"
                                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
-                                            <i className="fi fi-rr-layers text-[11px] leading-none" /> Submit Whole Job ({jobSubmission.submittable})
+                                            <i className="fi fi-rr-layers text-caption leading-none" /> Submit Whole Job ({jobSubmission.submittable})
                                         </button>
                                     )}
                                 </div>
@@ -373,11 +373,11 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                 {jobSubmission && (
                                     <Link href={`/cost-estimates/job/${jobSubmission.rfq_item_id}`}
                                         className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-50 border border-surface-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors">
-                                        <span className="text-[11px] text-surface-700">
+                                        <span className="text-caption text-surface-700">
                                             Part of <span className="font-semibold">{jobSubmission.job_name}</span> —
                                             job total <span className="font-semibold">৳{Number(jobSubmission.job_total || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
                                         </span>
-                                        <span className="text-[11px] font-semibold text-indigo-600 shrink-0">Job costing →</span>
+                                        <span className="text-caption font-semibold text-indigo-600 shrink-0">Job costing →</span>
                                     </Link>
                                 )}
                                 {/* Submitted job-wise: one decision here covers every part
@@ -385,7 +385,7 @@ export default function CostEstimateShow({ estimate, revisions = [], rfqAttachme
                                 {batchSize > 1 && (
                                     <div className="flex items-start gap-2 p-2.5 rounded-lg bg-indigo-50 border border-indigo-200">
                                         <i className="fi fi-rr-layers text-indigo-600 text-xs leading-none mt-0.5" />
-                                        <div className="text-[11px] text-indigo-900 leading-relaxed">
+                                        <div className="text-caption text-indigo-900 leading-relaxed">
                                             Sent for approval <span className="font-bold">together</span> — approving or
                                             rejecting here applies to all <span className="font-bold">{batchSize}</span> estimates at once.
                                             {batchUrl && batchUrl.includes('/batch/') && (
@@ -611,7 +611,7 @@ function UseAsQuotationModal({
                                 className="form-textarea w-full text-sm"
                                 disabled={submitting}
                             />
-                            <div className="flex items-center justify-between text-[10px] text-surface-400 mt-1">
+                            <div className="flex items-center justify-between text-2xs text-surface-400 mt-1">
                                 <span>{note.length > 0 && `${note.length} character${note.length === 1 ? '' : 's'}`}</span>
                                 <span>Ctrl+Enter to confirm · Esc to cancel</span>
                             </div>
@@ -624,7 +624,7 @@ function UseAsQuotationModal({
                                     <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
                                         ✨ Oli AI Assist
                                     </span>
-                                    <span className="text-[10px] text-indigo-500">— help write a handoff note for the sales team</span>
+                                    <span className="text-2xs text-indigo-500">— help write a handoff note for the sales team</span>
                                 </div>
                                 <ApprovalNoteAI
                                     action="handoff_quotation"
@@ -693,12 +693,12 @@ function PdfLanguagePicker({ onPick }: { onPick: (lang: 'bn' | 'en') => void }) 
             >
                 <i className="fi fi-rr-file-pdf text-xs leading-none" />
                 PDF
-                <i className={`fi fi-rr-angle-down text-[9px] leading-none ml-1 transition-transform ${open ? 'rotate-180' : ''}`} />
+                <i className={`fi fi-rr-angle-down text-2xs leading-none ml-1 transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>
             {open && (
                 <div className="absolute right-0 mt-1 w-56 rounded-xl border border-surface-200 bg-white shadow-premium-lg z-30 overflow-hidden animate-fade-in" role="menu">
                     <div className="px-3 py-2 border-b border-surface-100 bg-surface-50/60">
-                        <div className="text-[10px] font-bold text-surface-500 uppercase tracking-wider">Letterhead Language</div>
+                        <div className="text-2xs font-bold text-surface-500 uppercase tracking-wider">Letterhead Language</div>
                     </div>
                     <button
                         type="button"
@@ -709,7 +709,7 @@ function PdfLanguagePicker({ onPick }: { onPick: (lang: 'bn' | 'en') => void }) 
                         <span className="text-base leading-none mt-0.5">🇧🇩</span>
                         <div className="flex-1 min-w-0">
                             <div className="text-xs font-semibold text-surface-900">Bangla / Bilingual</div>
-                            <div className="text-[10px] text-surface-500 mt-0.5">Default — for local clients</div>
+                            <div className="text-2xs text-surface-500 mt-0.5">Default — for local clients</div>
                         </div>
                     </button>
                     <button
@@ -721,7 +721,7 @@ function PdfLanguagePicker({ onPick }: { onPick: (lang: 'bn' | 'en') => void }) 
                         <span className="text-base leading-none mt-0.5">🇬🇧</span>
                         <div className="flex-1 min-w-0">
                             <div className="text-xs font-semibold text-surface-900">English</div>
-                            <div className="text-[10px] text-surface-500 mt-0.5">For foreign clients</div>
+                            <div className="text-2xs text-surface-500 mt-0.5">For foreign clients</div>
                         </div>
                     </button>
                 </div>
@@ -734,7 +734,7 @@ function PdfLanguagePicker({ onPick }: { onPick: (lang: 'bn' | 'en') => void }) 
 function MetaItem({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
     return (
         <div>
-            <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">{label}</dt>
+            <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">{label}</dt>
             <dd className={`text-sm text-surface-800 font-semibold truncate ${mono ? 'font-mono' : ''}`} title={value}>{value}</dd>
         </div>
     );
@@ -756,11 +756,11 @@ function SectionCard({ letter, title, total, lines }: any) {
     return (
         <CollapsibleCard
             title={<h3 className="text-sm font-bold text-surface-900 flex items-center gap-2">
-                <span className="inline-flex w-6 h-6 rounded-md bg-surface-200 text-surface-700 items-center justify-center font-bold text-[11px]">
+                <span className="inline-flex w-6 h-6 rounded-md bg-surface-200 text-surface-700 items-center justify-center font-bold text-caption">
                     {letter}
                 </span>
                 {title}
-                <span className="text-[11px] text-surface-400 font-medium">· {lines.length} {lines.length === 1 ? 'item' : 'items'}</span>
+                <span className="text-caption text-surface-400 font-medium">· {lines.length} {lines.length === 1 ? 'item' : 'items'}</span>
             </h3>}
             summary={<span className="font-mono font-bold tabular-nums text-surface-800">৳ {fmt(total)}</span>}
             defaultOpen
@@ -770,12 +770,12 @@ function SectionCard({ letter, title, total, lines }: any) {
                 <table className="w-full">
                     <thead>
                         <tr>
-                            <th className="w-10 px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">#</th>
-                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Description</th>
-                            <th className="px-4 py-2 text-right text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Qty</th>
-                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Unit</th>
-                            <th className="px-4 py-2 text-right text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Rate</th>
-                            <th className="px-4 py-2 text-right text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Amount</th>
+                            <th className="w-10 px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">#</th>
+                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Description</th>
+                            <th className="px-4 py-2 text-right text-2xs font-semibold text-surface-400 uppercase tracking-wider">Qty</th>
+                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Unit</th>
+                            <th className="px-4 py-2 text-right text-2xs font-semibold text-surface-400 uppercase tracking-wider">Rate</th>
+                            <th className="px-4 py-2 text-right text-2xs font-semibold text-surface-400 uppercase tracking-wider">Amount</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-surface-50">
@@ -828,16 +828,16 @@ function ApprovalRow({ label, name, status, date, remarks }: { label: string; na
         <div className={`flex items-start gap-2.5 p-2.5 rounded-lg border ${config.bg} ${config.border}`}>
             <i className={`fi ${config.icon} ${config.iconColor} text-xs leading-none mt-0.5 shrink-0`} />
             <div className="flex-1 min-w-0">
-                <div className="text-[10px] uppercase tracking-wider text-surface-500 font-bold">{label}</div>
+                <div className="text-2xs uppercase tracking-wider text-surface-500 font-bold">{label}</div>
                 <div className="text-xs font-semibold text-surface-900 truncate">{name}</div>
-                {remarks && <div className="text-[10px] text-surface-500 italic mt-0.5">"{remarks}"</div>}
+                {remarks && <div className="text-2xs text-surface-500 italic mt-0.5">"{remarks}"</div>}
             </div>
             <div className="text-right shrink-0">
-                <div className="flex items-center gap-1 text-[10px] font-bold">
+                <div className="flex items-center gap-1 text-2xs font-bold">
                     <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`} />
                     <span className={`${config.iconColor}`}>{config.label}</span>
                 </div>
-                {date && <div className="text-[9px] text-surface-400 mt-0.5">{date}</div>}
+                {date && <div className="text-2xs text-surface-400 mt-0.5">{date}</div>}
             </div>
         </div>
     );

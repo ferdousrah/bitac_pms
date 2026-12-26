@@ -218,7 +218,7 @@ export default function CenterEdit({ center, canEditCode }: { center: Center; ca
                                 <input className="form-input" value={data.fax_en} onChange={e => setData('fax_en', e.target.value)} placeholder="02-55030049" />
                             </Field>
                         </div>
-                        <p className="text-[11px] text-surface-400">The website is shared with the Bangla letterhead.</p>
+                        <p className="text-caption text-surface-400">The website is shared with the Bangla letterhead.</p>
                     </div>
                 </div>
 
@@ -262,7 +262,7 @@ function Field({ label, error, hint, children }: { label: string; error?: string
         <div className="form-group">
             <label className="form-label">{label}</label>
             {children}
-            {hint  && <p className="text-[11px] text-surface-400 mt-1">{hint}</p>}
+            {hint  && <p className="text-caption text-surface-400 mt-1">{hint}</p>}
             {error && <p className="form-error">{error}</p>}
         </div>
     );
@@ -282,7 +282,7 @@ function LogoSlot({ label, previewUrl, onPick, onRemove }: {
                     {previewUrl ? (
                         <img src={previewUrl} alt="" className="max-w-full max-h-full object-contain p-2" />
                     ) : (
-                        <span className="text-[10px] text-surface-400">No logo</span>
+                        <span className="text-2xs text-surface-400">No logo</span>
                     )}
                 </div>
                 <div className="flex-1 space-y-2">
@@ -290,11 +290,11 @@ function LogoSlot({ label, previewUrl, onPick, onRemove }: {
                         type="file"
                         accept="image/png,image/jpeg,image/webp,image/svg+xml"
                         onChange={e => onPick(e.target.files?.[0] ?? null)}
-                        className="text-xs file:mr-2 file:px-3 file:py-1.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 w-full"
+                        className="text-xs file:mr-2 file:px-3 file:py-1.5 file:rounded-md file:border-0 file:text-caption file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 w-full"
                     />
                     {previewUrl && (
                         <button type="button" onClick={onRemove}
-                            className="text-[11px] text-red-600 hover:text-red-700 font-semibold">
+                            className="text-caption text-red-600 hover:text-red-700 font-semibold">
                             Remove current logo
                         </button>
                     )}

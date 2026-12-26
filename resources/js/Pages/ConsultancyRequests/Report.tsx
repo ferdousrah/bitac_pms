@@ -21,7 +21,7 @@ export default function ConsultancyRequestsReport({ year, availableYears, summar
             <div className="max-w-6xl space-y-6 animate-fade-in">
 
                 <Link href="/ied/consultancy-requests" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back to inbox
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back to inbox
                 </Link>
 
                 {/* Year picker + export */}
@@ -33,7 +33,7 @@ export default function ConsultancyRequestsReport({ year, availableYears, summar
                             </div>
                             <div>
                                 <h2 className="text-sm font-bold text-surface-900">Annual Consultancy &amp; Student-Assistance Report</h2>
-                                <p className="text-[11px] text-surface-400 mt-0.5">Aggregate statistics for ministry / management reporting.</p>
+                                <p className="text-caption text-surface-400 mt-0.5">Aggregate statistics for ministry / management reporting.</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export default function ConsultancyRequestsReport({ year, availableYears, summar
                 <div className="card">
                     <div className="card-header">
                         <h3 className="text-sm font-bold text-surface-900">Monthly Trend</h3>
-                        <p className="text-[11px] text-surface-400 mt-0.5">
+                        <p className="text-caption text-surface-400 mt-0.5">
                             <span className="inline-block w-2 h-2 rounded-full bg-indigo-500 align-middle mr-1" /> Submitted
                             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 align-middle mr-1 ml-3" /> Completed
                         </p>
@@ -105,7 +105,7 @@ export default function ConsultancyRequestsReport({ year, availableYears, summar
                                             style={{ height: `${(m.completed / maxMonthly) * 100}%`, minHeight: m.completed ? '2px' : '0' }}
                                             title={`${m.completed} completed in ${m.label}`} />
                                     </div>
-                                    <div className="text-[10px] text-surface-400 font-semibold">{m.label}</div>
+                                    <div className="text-2xs text-surface-400 font-semibold">{m.label}</div>
                                 </div>
                             ))}
                         </div>
@@ -116,7 +116,7 @@ export default function ConsultancyRequestsReport({ year, availableYears, summar
                 <div className="card">
                     <div className="card-header">
                         <h3 className="text-sm font-bold text-surface-900">Top 10 Subjects</h3>
-                        <p className="text-[11px] text-surface-400 mt-0.5">Most common consultancy themes in {year}.</p>
+                        <p className="text-caption text-surface-400 mt-0.5">Most common consultancy themes in {year}.</p>
                     </div>
                     <div className="card-body p-0">
                         {topSubjects.length === 0 ? (
@@ -149,7 +149,7 @@ function SummaryTile({ label, value, color }: any) {
     };
     return (
         <div className={`rounded-2xl border p-4 ${bg[color]}`}>
-            <div className="text-[10px] uppercase tracking-wider font-bold opacity-80">{label}</div>
+            <div className="text-2xs uppercase tracking-wider font-bold opacity-80">{label}</div>
             <div className="text-3xl font-bold font-mono mt-1 leading-none">{value}</div>
         </div>
     );

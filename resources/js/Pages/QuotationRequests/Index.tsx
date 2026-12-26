@@ -98,32 +98,32 @@ export default function QuotationRequestsIndex({ requests, filters, stats, statu
                                                 {r.reference_no}
                                             </Link>
                                             {r.rfq_id && (
-                                                <Link href={`/rfqs/${r.rfq_id}`} className="block text-[10px] text-emerald-700 hover:underline mt-0.5">RFQ #{r.rfq_id}</Link>
+                                                <Link href={`/rfqs/${r.rfq_id}`} className="block text-2xs text-emerald-700 hover:underline mt-0.5">RFQ #{r.rfq_id}</Link>
                                             )}
                                         </td>
                                         <td>
                                             <div className={`text-sm text-surface-900 ${r.status === 'new' ? 'font-bold' : 'font-medium'}`}>{r.name}</div>
-                                            <div className="text-[11px] text-surface-500 mt-0.5">{r.organisation || r.phone}</div>
+                                            <div className="text-caption text-surface-500 mt-0.5">{r.organisation || r.phone}</div>
                                         </td>
                                         <td className="max-w-[300px]">
                                             <div className="text-sm text-surface-800 truncate">{r.subject}</div>
-                                            <div className="text-[11px] text-surface-500 mt-0.5 flex items-center gap-3">
+                                            <div className="text-caption text-surface-500 mt-0.5 flex items-center gap-3">
                                                 {r.quantity != null && <span>{r.quantity} {r.unit}</span>}
                                                 {r.files_count > 0 && (
-                                                    <span className="inline-flex items-center gap-1"><i className="fi fi-rr-file text-[10px] leading-none" />{r.files_count} file{r.files_count > 1 ? 's' : ''}</span>
+                                                    <span className="inline-flex items-center gap-1"><i className="fi fi-rr-file text-2xs leading-none" />{r.files_count} file{r.files_count > 1 ? 's' : ''}</span>
                                                 )}
                                             </div>
                                         </td>
                                         <td className="text-xs text-surface-600">{r.office ?? '—'}</td>
                                         <td>
-                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border whitespace-nowrap ${QR_STATUS_BADGE[r.status] ?? QR_STATUS_BADGE.closed}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border whitespace-nowrap ${QR_STATUS_BADGE[r.status] ?? QR_STATUS_BADGE.closed}`}>
                                                 {r.status_label}
                                             </span>
                                         </td>
                                         <td className="text-xs text-surface-500 whitespace-nowrap" title={r.created_at}>{r.age}</td>
                                         <td className="text-right">
                                             <Link href={`/ied/quotation-requests/${r.id}`} className="btn-ghost btn-xs">
-                                                Open <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                                Open <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                             </Link>
                                         </td>
                                     </tr>
@@ -180,7 +180,7 @@ function Stat({ label, value, tone, icon, onClick }: { label: string; value: num
         <Tag onClick={onClick} className={`text-left bg-white rounded-2xl border border-surface-100 p-4 ${onClick ? 'hover:border-surface-300 transition-colors' : ''}`}>
             <div className="flex items-center justify-between gap-3">
                 <div>
-                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</div>
+                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</div>
                     <div className="font-bold text-2xl text-surface-900 mt-1 font-mono leading-none">{value}</div>
                 </div>
                 <div className={`w-10 h-10 rounded-xl ${tones[tone]} flex items-center justify-center shrink-0`}>

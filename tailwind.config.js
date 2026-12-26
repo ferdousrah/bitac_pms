@@ -18,8 +18,30 @@ export default {
             fontFamily: {
                 sans: ['Inter', 'Figtree', 'SiyamRupali', 'SutonnyMJ', ...defaultTheme.fontFamily.sans],
                 display: ['Inter', 'SiyamRupali', ...defaultTheme.fontFamily.sans],
-                mono: ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
+                // Figures, document numbers and codes — Inter, not a
+                // programmer's face, so a taka amount has no dotted zeros.
+                // Columns of figures get fixed-width digits in app.css.
+                mono: ['Inter', 'SiyamRupali', ...defaultTheme.fontFamily.sans],
                 bangla: ['SiyamRupali', 'SutonnyMJ', 'Noto Sans Bengali', 'Kalpurush', 'sans-serif'],
+            },
+            // The smallest type in the application. Nothing goes below 2xs —
+            // text-[9px] / text-[10px] were all over the pages and could not
+            // be read. No line-height on the two small ones, so they inherit.
+            fontSize: {
+                '2xs':   '0.6875rem',               // 11px — chips, counters
+                caption: '0.75rem',                 // 12px — labels, meta
+                xs:      ['0.8125rem', '1.125rem'], // 13px — secondary text
+            },
+            // TEXT only — borders and backgrounds keep the surface scale below.
+            // surface-400 as text is 2.6:1 on white; these read at 4.5:1 or
+            // better, and go back to the light tones on dark surfaces (the
+            // --tx-* block in app.css decides which).
+            textColor: {
+                surface: {
+                    300: 'rgb(var(--tx-300, 148 163 184) / <alpha-value>)',
+                    400: 'rgb(var(--tx-400, 98 112 134) / <alpha-value>)',
+                    500: 'rgb(var(--tx-500, 75 88 108) / <alpha-value>)',
+                },
             },
             colors: {
                 brand: {

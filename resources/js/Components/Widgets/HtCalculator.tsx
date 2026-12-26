@@ -227,12 +227,12 @@ export default function HtCalculator({ open, onClose, onApply, materials = [] }:
                     <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3">
                         <div className="flex items-end justify-between flex-wrap gap-2">
                             <div>
-                                <div className="text-[10px] uppercase tracking-wider font-semibold text-amber-700">Calculated Volume</div>
+                                <div className="text-2xs uppercase tracking-wider font-semibold text-amber-700">Calculated Volume</div>
                                 <div className="text-2xl font-bold text-surface-900 mt-0.5 font-mono">
                                     {volumeIn3.toFixed(2)} <span className="text-base text-surface-500">In³</span>
                                 </div>
                             </div>
-                            <div className="text-right text-[11px] text-surface-500">
+                            <div className="text-right text-caption text-surface-500">
                                 Per piece: {(volumeIn3 / pieceCount).toFixed(2)} In³ × {pieceCount} pc{pieceCount > 1 ? 's' : ''}
                                 <div className="mt-0.5">(equivalent {volumeM3.toFixed(6)} m³)</div>
                             </div>
@@ -240,12 +240,12 @@ export default function HtCalculator({ open, onClose, onApply, materials = [] }:
                         {mat && weightKg > 0 && (
                             <div className="mt-3 pt-3 border-t border-amber-200/70 flex items-end justify-between flex-wrap gap-2">
                                 <div>
-                                    <div className="text-[10px] uppercase tracking-wider font-semibold text-amber-700">Derived Weight <span className="font-normal normal-case text-surface-500">({mat.name})</span></div>
+                                    <div className="text-2xs uppercase tracking-wider font-semibold text-amber-700">Derived Weight <span className="font-normal normal-case text-surface-500">({mat.name})</span></div>
                                     <div className="text-xl font-bold text-surface-900 mt-0.5 font-mono">
                                         {weightKg.toFixed(3)} <span className="text-sm text-surface-500">kg</span>
                                     </div>
                                 </div>
-                                <div className="text-right text-[10px] text-surface-500">
+                                <div className="text-right text-2xs text-surface-500">
                                     Volume × {matDensityIn3.toFixed(5)} kg/In³
                                 </div>
                             </div>
@@ -269,7 +269,7 @@ export default function HtCalculator({ open, onClose, onApply, materials = [] }:
 function NumberInput({ label, value, setValue, unit }: { label: string; value: string; setValue: (v: string) => void; unit: Unit }) {
     return (
         <div className="form-group mb-0">
-            <label className="form-label">{label} <span className="text-[10px] font-normal text-surface-400">({unit})</span></label>
+            <label className="form-label">{label} <span className="text-2xs font-normal text-surface-400">({unit})</span></label>
             <input
                 type="number"
                 min={0}

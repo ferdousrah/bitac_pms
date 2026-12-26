@@ -45,7 +45,7 @@ export default function ReceiveDelivery({ state, delivery, signedBy, bitac, toke
                     {bitac?.logo_left && <img src={bitac.logo_left} alt="" className="w-10 h-10 object-contain bg-white rounded-full p-0.5" />}
                     <div className="min-w-0">
                         <div className="text-sm font-bold leading-tight truncate">{bitac?.name_bn ?? 'BITAC'}</div>
-                        <div className="text-[11px] text-white/60 leading-tight">Delivery receipt</div>
+                        <div className="text-caption text-white/60 leading-tight">Delivery receipt</div>
                     </div>
                 </div>
             </header>
@@ -70,7 +70,7 @@ export default function ReceiveDelivery({ state, delivery, signedBy, bitac, toke
                 {delivery && (
                     <section className="rounded-2xl bg-white border border-surface-200 overflow-hidden">
                         <div className="px-4 py-3 border-b border-surface-100">
-                            <div className="text-[11px] uppercase tracking-wider font-bold text-surface-500">
+                            <div className="text-caption uppercase tracking-wider font-bold text-surface-500">
                                 {delivery.type === 'partial' ? 'Partial delivery challan' : 'Delivery challan'}
                             </div>
                             <div className="font-mono text-base font-bold text-surface-900">{delivery.challan_number}</div>
@@ -129,7 +129,7 @@ export default function ReceiveDelivery({ state, delivery, signedBy, bitac, toke
                             <div className="mt-1.5 rounded-xl border-2 border-dashed border-surface-300 bg-surface-50" style={{ touchAction: 'none' }}>
                                 <SignaturePad ref={pad} height={190} />
                             </div>
-                            <p className="text-[11px] text-surface-400 mt-1">Sign with your finger inside the box.</p>
+                            <p className="text-caption text-surface-400 mt-1">Sign with your finger inside the box.</p>
                             {(padError || errors.signature) && <p className="form-error">{padError || errors.signature}</p>}
                         </div>
 

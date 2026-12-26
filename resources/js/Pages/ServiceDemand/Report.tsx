@@ -19,7 +19,7 @@ export default function ServiceDemandReport({
             <div className="max-w-6xl space-y-6 animate-fade-in">
 
                 <Link href="/ied/service-demand" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back to log
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back to log
                 </Link>
 
                 {/* Year + Export */}
@@ -31,7 +31,7 @@ export default function ServiceDemandReport({
                             </div>
                             <div>
                                 <h2 className="text-sm font-bold text-surface-900">Service Demand — Annual Strategic Report</h2>
-                                <p className="text-[11px] text-surface-400 mt-0.5">What BITAC's market is asking for that we don't yet offer.</p>
+                                <p className="text-caption text-surface-400 mt-0.5">What BITAC's market is asking for that we don't yet offer.</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -65,7 +65,7 @@ export default function ServiceDemandReport({
                             <h3 className="text-sm font-bold text-emerald-900 flex items-center gap-2">
                                 <i className="fi fi-rr-bullseye text-base leading-none" /> Strategic Investment Hints
                             </h3>
-                            <p className="text-[11px] text-emerald-700/80 mt-0.5">
+                            <p className="text-caption text-emerald-700/80 mt-0.5">
                                 Services with both HIGH potential value AND frequent/regular volume — the strongest candidates for capability investment.
                             </p>
                         </div>
@@ -77,7 +77,7 @@ export default function ServiceDemandReport({
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-sm font-bold text-emerald-900">{h.requested_service}</div>
-                                        <div className="text-[10px] text-emerald-700/80">
+                                        <div className="text-2xs text-emerald-700/80">
                                             <span className="font-mono font-bold">{h.cnt}</span> requests · high-value · frequent volume
                                         </div>
                                     </div>
@@ -91,7 +91,7 @@ export default function ServiceDemandReport({
                 <div className="card">
                     <div className="card-header">
                         <h3 className="text-sm font-bold text-surface-900">Top 15 Most-Requested Services</h3>
-                        <p className="text-[11px] text-surface-400 mt-0.5">Ranked by request count for {year}.</p>
+                        <p className="text-caption text-surface-400 mt-0.5">Ranked by request count for {year}.</p>
                     </div>
                     <div className="card-body p-0 overflow-x-auto">
                         <table className="premium-table">
@@ -118,14 +118,14 @@ export default function ServiceDemandReport({
                                         <td className="text-center font-mono font-bold text-indigo-600">{s.cnt}</td>
                                         <td className="text-center text-xs">
                                             {Number(s.high_cnt) > 0 ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[10px]">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-2xs">
                                                     {s.high_cnt}/{s.cnt}
                                                 </span>
                                             ) : <span className="text-surface-300">—</span>}
                                         </td>
                                         <td className="text-center text-xs">
                                             {Number(s.freq_cnt) > 0 ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 font-bold text-[10px]">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 font-bold text-2xs">
                                                     {s.freq_cnt}/{s.cnt}
                                                 </span>
                                             ) : <span className="text-surface-300">—</span>}
@@ -161,16 +161,16 @@ export default function ServiceDemandReport({
                 <div className="card">
                     <div className="card-header">
                         <h3 className="text-sm font-bold text-surface-900">Monthly Trend</h3>
-                        <p className="text-[11px] text-surface-400 mt-0.5">When are people asking for services BITAC doesn't have?</p>
+                        <p className="text-caption text-surface-400 mt-0.5">When are people asking for services BITAC doesn't have?</p>
                     </div>
                     <div className="card-body">
                         <div className="flex items-end gap-1 h-44 mt-2">
                             {monthly.map((m: any) => (
                                 <div key={m.month} className="flex-1 flex flex-col items-center justify-end gap-1">
-                                    <div className="text-[10px] font-mono font-bold text-surface-500">{m.count > 0 ? m.count : ''}</div>
+                                    <div className="text-2xs font-mono font-bold text-surface-500">{m.count > 0 ? m.count : ''}</div>
                                     <div className="w-3/5 bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-t"
                                         style={{ height: `${(m.count / maxMonthly) * 100}%`, minHeight: m.count ? '2px' : '0' }} />
-                                    <div className="text-[10px] text-surface-400 font-semibold">{m.label}</div>
+                                    <div className="text-2xs text-surface-400 font-semibold">{m.label}</div>
                                 </div>
                             ))}
                         </div>
@@ -181,7 +181,7 @@ export default function ServiceDemandReport({
                 <div className="card">
                     <div className="card-header">
                         <h3 className="text-sm font-bold text-surface-900">Top 10 Organisations Asking</h3>
-                        <p className="text-[11px] text-surface-400 mt-0.5">Who keeps coming back asking for capabilities BITAC doesn't have?</p>
+                        <p className="text-caption text-surface-400 mt-0.5">Who keeps coming back asking for capabilities BITAC doesn't have?</p>
                     </div>
                     <div className="card-body p-0">
                         {topOrgs.length === 0 ? (
@@ -213,7 +213,7 @@ function SummaryTile({ label, value, color }: any) {
     };
     return (
         <div className={`rounded-2xl border p-4 ${bg[color]}`}>
-            <div className="text-[10px] uppercase tracking-wider font-bold opacity-80">{label}</div>
+            <div className="text-2xs uppercase tracking-wider font-bold opacity-80">{label}</div>
             <div className="text-3xl font-bold font-mono mt-1 leading-none">{value}</div>
         </div>
     );

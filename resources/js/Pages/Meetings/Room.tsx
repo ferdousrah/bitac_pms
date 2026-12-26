@@ -208,7 +208,7 @@ function SharedSlide({ slide }: { slide: SlideData }) {
                         {slide.title}
                     </motion.h2>
                     {slide.shared_by && (
-                        <span className="text-[10px] text-indigo-300 bg-indigo-500/10 px-2 py-1 rounded-full border border-indigo-500/30">
+                        <span className="text-2xs text-indigo-300 bg-indigo-500/10 px-2 py-1 rounded-full border border-indigo-500/30">
                             Shared by {slide.shared_by}
                         </span>
                     )}
@@ -246,9 +246,9 @@ function SharedSlide({ slide }: { slide: SlideData }) {
                         <motion.div key={i} className="bg-white/10 rounded-xl p-3 border border-white/10 min-w-0"
                             initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
                             transition={{ delay: i * 0.08 }}>
-                            <div className="text-white/60 text-[10px] uppercase tracking-wider truncate">{k.label}</div>
+                            <div className="text-white/60 text-2xs uppercase tracking-wider truncate">{k.label}</div>
                             <div className="text-lg md:text-xl font-bold mt-1 truncate" style={{ color: k.color || '#fff' }} title={k.value}>{k.value}</div>
-                            {k.trend && <div className={`text-[10px] mt-0.5 ${k.trend === 'up' ? 'text-emerald-400' : k.trend === 'down' ? 'text-red-400' : 'text-white/40'}`}>
+                            {k.trend && <div className={`text-2xs mt-0.5 ${k.trend === 'up' ? 'text-emerald-400' : k.trend === 'down' ? 'text-red-400' : 'text-white/40'}`}>
                                 {k.trend === 'up' ? '↑ up' : k.trend === 'down' ? '↓ down' : '→ steady'}
                             </div>}
                         </motion.div>
@@ -312,7 +312,7 @@ function ChatMarkdown({ text }: { text: string }) {
             {lines.map((line, i) => {
                 if (line.startsWith('### ')) return <h4 key={i} className="font-bold text-xs mt-1.5">{line.slice(4)}</h4>;
                 if (line.startsWith('## ')) return <h3 key={i} className="font-bold text-sm mt-1.5">{line.slice(3)}</h3>;
-                let html = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code class="px-1 py-0.5 bg-black/20 rounded text-[11px]">$1</code>');
+                let html = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code class="px-1 py-0.5 bg-black/20 rounded text-caption">$1</code>');
                 if (/^[-*]\s/.test(line)) return <div key={i} className="flex gap-1.5 pl-1"><span className="text-indigo-400 mt-0.5">•</span><span dangerouslySetInnerHTML={{ __html: html.replace(/^[-*]\s/, '') }} /></div>;
                 if (line.trim() === '') return <div key={i} className="h-1" />;
                 return <div key={i} dangerouslySetInnerHTML={{ __html: html }} />;
@@ -351,25 +351,25 @@ function IntelligencePanel({
                 <div className="flex items-center gap-1">
                     <button
                         onClick={() => setTab('actions')}
-                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 ${
+                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-caption font-bold transition-colors flex items-center justify-center gap-1.5 ${
                             tab === 'actions' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'text-white/60 hover:text-white hover:bg-white/5'
                         }`}
                     >
                         ☐ Actions
-                        {pendingCount > 0 && <span className="px-1.5 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-[9px] font-bold">{pendingCount}</span>}
+                        {pendingCount > 0 && <span className="px-1.5 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-2xs font-bold">{pendingCount}</span>}
                     </button>
                     <button
                         onClick={() => setTab('decisions')}
-                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 ${
+                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-caption font-bold transition-colors flex items-center justify-center gap-1.5 ${
                             tab === 'decisions' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'text-white/60 hover:text-white hover:bg-white/5'
                         }`}
                     >
                         ✓ Decisions
-                        {decisions.length > 0 && <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[9px] font-bold">{decisions.length}</span>}
+                        {decisions.length > 0 && <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-2xs font-bold">{decisions.length}</span>}
                     </button>
                     <button
                         onClick={() => setTab('notes')}
-                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 ${
+                        className={`flex-1 px-2.5 py-1.5 rounded-lg text-caption font-bold transition-colors flex items-center justify-center gap-1.5 ${
                             tab === 'notes' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' : 'text-white/60 hover:text-white hover:bg-white/5'
                         }`}
                     >
@@ -378,7 +378,7 @@ function IntelligencePanel({
                 </div>
                 <div className="flex items-center gap-1.5 mt-2 px-1">
                     <Sparkles className="w-2.5 h-2.5 text-indigo-400" />
-                    <span className="text-[9px] text-white/50 italic">Oli auto-extracts these every 5 messages</span>
+                    <span className="text-2xs text-white/50 italic">Oli auto-extracts these every 5 messages</span>
                 </div>
             </div>
 
@@ -418,7 +418,7 @@ function IntelligencePanel({
                                                         : 'border-white/40 hover:border-amber-400'
                                                 }`}
                                             >
-                                                {isDone && <span className="text-white text-[9px] font-bold">✓</span>}
+                                                {isDone && <span className="text-white text-2xs font-bold">✓</span>}
                                             </button>
                                             <div className="flex-1 min-w-0">
                                                 <div className={`text-xs font-medium ${isDone ? 'text-white/50 line-through' : 'text-white/90'}`}>
@@ -426,17 +426,17 @@ function IntelligencePanel({
                                                 </div>
                                                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                                                     {item.assigned_to_name && (
-                                                        <span className={`inline-flex items-center gap-0.5 text-[9px] ${isMine ? 'text-indigo-300 font-bold' : 'text-white/50'}`}>
+                                                        <span className={`inline-flex items-center gap-0.5 text-2xs ${isMine ? 'text-indigo-300 font-bold' : 'text-white/50'}`}>
                                                             👤 {item.assigned_to_name}{isMine && ' (you)'}
                                                         </span>
                                                     )}
                                                     {item.due_date && (
-                                                        <span className="inline-flex items-center gap-0.5 text-[9px] text-orange-300">
+                                                        <span className="inline-flex items-center gap-0.5 text-2xs text-orange-300">
                                                             📅 {item.due_date}
                                                         </span>
                                                     )}
                                                     {item.priority === 'high' && (
-                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500/20 text-red-300 text-[9px] font-bold">HIGH</span>
+                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-red-500/20 text-red-300 text-2xs font-bold">HIGH</span>
                                                     )}
                                                 </div>
                                             </div>
@@ -476,13 +476,13 @@ function IntelligencePanel({
                                 >
                                     <div className="flex items-start gap-2">
                                         <div className="w-4 h-4 rounded-full bg-emerald-500/30 border-2 border-emerald-500 shrink-0 flex items-center justify-center">
-                                            <span className="text-emerald-300 text-[9px] font-bold">✓</span>
+                                            <span className="text-emerald-300 text-2xs font-bold">✓</span>
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="text-xs text-white/90 font-medium">{d.description}</div>
-                                            {d.context && <div className="text-[10px] text-white/50 italic mt-1">{d.context}</div>}
+                                            {d.context && <div className="text-2xs text-white/50 italic mt-1">{d.context}</div>}
                                             {d.decided_by_name && (
-                                                <div className="text-[9px] text-emerald-400 mt-1">
+                                                <div className="text-2xs text-emerald-400 mt-1">
                                                     by {d.decided_by_name}
                                                 </div>
                                             )}
@@ -528,13 +528,13 @@ function IntelligencePanel({
                             onChange={e => setNewItemDraft(e.target.value)}
                             onKeyDown={e => e.key === 'Enter' && onAddItem()}
                             placeholder="Add action item manually..."
-                            className="flex-1 bg-white/10 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white
+                            className="flex-1 bg-white/10 border border-white/15 rounded-lg px-2 py-1.5 text-caption text-white
                                        placeholder-white/40 focus:outline-none focus:border-amber-500/50"
                         />
                         <button
                             onClick={onAddItem}
                             disabled={!newItemDraft.trim()}
-                            className="px-2 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 disabled:opacity-30 hover:bg-amber-500/30 transition-colors text-[11px] font-bold"
+                            className="px-2 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 disabled:opacity-30 hover:bg-amber-500/30 transition-colors text-caption font-bold"
                         >
                             Add
                         </button>
@@ -1150,7 +1150,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                     <div className={`w-3 h-3 rounded-full ${isActive ? 'bg-red-500 animate-pulse' : isEnded ? 'bg-surface-400' : 'bg-yellow-500'}`} />
                     <div>
                         <div className="text-white font-bold text-sm">{meeting.title}</div>
-                        <div className="text-white/70 text-[11px] flex items-center gap-2">
+                        <div className="text-white/70 text-caption flex items-center gap-2">
                             <span className={isActive ? 'text-red-400 font-semibold' : isEnded ? 'text-slate-400' : 'text-yellow-400 font-semibold'}>
                                 {isActive ? 'Live' : isEnded ? 'Ended' : 'Waiting'}
                             </span>
@@ -1175,7 +1175,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                     {[0,1,2,3].map(i => <motion.div key={i} className="w-0.5 bg-indigo-400 rounded-full"
                                         animate={{ height: [3, 12, 3] }} transition={{ duration: 0.4, delay: i * 0.08, repeat: Infinity }} />)}
                                 </div>
-                                <span className="text-indigo-300 text-[10px] font-medium">Oli speaking</span>
+                                <span className="text-indigo-300 text-2xs font-medium">Oli speaking</span>
                             </motion.div>
                         )}
                     </AnimatePresence>
@@ -1206,9 +1206,9 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                         <div className="flex items-center gap-1">
                             <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40">
                                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                <span className="text-emerald-300 text-[10px] font-bold">LIVE</span>
-                                <span className="text-white/60 text-[10px]">·</span>
-                                <span className="text-white/80 text-[10px] font-medium">{remotePeers.size + 1}</span>
+                                <span className="text-emerald-300 text-2xs font-bold">LIVE</span>
+                                <span className="text-white/60 text-2xs">·</span>
+                                <span className="text-white/80 text-2xs font-medium">{remotePeers.size + 1}</span>
                             </div>
                             <button
                                 onClick={toggleMicMute}
@@ -1273,7 +1273,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                         <motion.div className="w-56 bg-slate-900 border-r border-white/10 flex flex-col"
                             initial={{ width: 0, opacity: 0 }} animate={{ width: 224, opacity: 1 }} exit={{ width: 0, opacity: 0 }}>
                             <div className="p-3 border-b border-white/10">
-                                <div className="text-white/80 text-[11px] font-semibold uppercase tracking-wider">
+                                <div className="text-white/80 text-caption font-semibold uppercase tracking-wider">
                                     Participants ({onlineCount})
                                 </div>
                             </div>
@@ -1288,7 +1288,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                     </div>
                                     <div>
                                         <div className="text-white text-xs font-bold">Oli</div>
-                                        <div className="text-indigo-300 text-[9px]">AI Assistant</div>
+                                        <div className="text-indigo-300 text-2xs">AI Assistant</div>
                                     </div>
                                 </div>
 
@@ -1333,9 +1333,9 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                             <div className="min-w-0 flex-1">
                                                 <div className={`text-xs font-medium flex items-center gap-1 ${isTransmitting ? 'text-emerald-300' : 'text-white'}`}>
                                                     <span className="truncate">{p.name}</span>
-                                                    {p.user_id === currentUserId && <span className="text-[9px] text-white/60 shrink-0">(you)</span>}
+                                                    {p.user_id === currentUserId && <span className="text-2xs text-white/60 shrink-0">(you)</span>}
                                                 </div>
-                                                <div className={`text-[10px] capitalize flex items-center gap-1 ${
+                                                <div className={`text-2xs capitalize flex items-center gap-1 ${
                                                     isTransmitting ? 'text-emerald-400' : inCallNow ? 'text-indigo-300' : 'text-white/60'
                                                 }`}>
                                                     {isTransmitting ? '🎤 Speaking...' : inCallNow ? (
@@ -1481,7 +1481,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                             <MessageSquare className="w-4 h-4 text-indigo-400" />
                             <span className="text-white text-sm font-bold">Meeting Chat</span>
                         </div>
-                        <div className="text-white/60 text-[11px]">{messages.length} messages</div>
+                        <div className="text-white/60 text-caption">{messages.length} messages</div>
                     </div>
 
                     {/* Messages */}
@@ -1492,7 +1492,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                 className={msg.message_type === 'system' ? 'text-center' : ''}>
 
                                 {msg.message_type === 'system' ? (
-                                    <div className="text-white/50 text-[11px] py-1 italic">{msg.content}</div>
+                                    <div className="text-white/50 text-caption py-1 italic">{msg.content}</div>
                                 ) : (
                                     <div className={`flex gap-2 ${msg.user_id === currentUserId ? 'flex-row-reverse' : ''}`}>
                                         {/* Avatar */}
@@ -1502,7 +1502,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                                     <Bot className="w-3.5 h-3.5 text-white" />
                                                 </div>
                                             ) : (
-                                                <div className="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center text-white text-[10px] font-bold">
+                                                <div className="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center text-white text-2xs font-bold">
                                                     {msg.sender_name.split(' ').map(w => w[0]).join('').slice(0, 2)}
                                                 </div>
                                             )}
@@ -1516,10 +1516,10 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                                 : 'bg-white/5 border border-white/10'
                                         }`}>
                                             <div className="flex items-center gap-2 mb-0.5">
-                                                <span className={`text-[10px] font-bold ${msg.sender_type === 'ai' ? 'text-indigo-300' : 'text-white/60'}`}>
+                                                <span className={`text-2xs font-bold ${msg.sender_type === 'ai' ? 'text-indigo-300' : 'text-white/60'}`}>
                                                     {msg.sender_name}
                                                 </span>
-                                                <span className="text-white/20 text-[9px]">{formatTime(msg.created_at)}</span>
+                                                <span className="text-white/20 text-2xs">{formatTime(msg.created_at)}</span>
                                             </div>
                                             <div className="text-white/80">
                                                 <ChatMarkdown text={msg.content} />
@@ -1546,7 +1546,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                                             <span className="text-2xl">📽️</span>
                                                             <div className="min-w-0 flex-1">
                                                                 <div className="text-white text-xs font-semibold truncate">{msg.metadata.attachment.name}</div>
-                                                                <div className="text-orange-300 text-[10px]">
+                                                                <div className="text-orange-300 text-2xs">
                                                                     PowerPoint · {msg.metadata.attachment.slide_count ?? '?'} slides · Click to download
                                                                 </div>
                                                             </div>
@@ -1561,12 +1561,12 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                                             <span className="text-2xl">📄</span>
                                                             <div className="min-w-0 flex-1">
                                                                 <div className="text-white text-xs font-semibold truncate">{msg.metadata.attachment.name}</div>
-                                                                <div className="text-white/50 text-[10px]">PDF document · Click to open</div>
+                                                                <div className="text-white/50 text-2xs">PDF document · Click to open</div>
                                                             </div>
                                                         </a>
                                                     )}
                                                     {msg.metadata.attachment.shared_to_screen && (
-                                                        <div className="mt-1 text-[9px] text-indigo-300 flex items-center gap-1">
+                                                        <div className="mt-1 text-2xs text-indigo-300 flex items-center gap-1">
                                                             <MonitorPlay className="w-2.5 h-2.5" />
                                                             {msg.metadata.attachment.type === 'pptx'
                                                                 ? `${msg.metadata.attachment.slide_count ?? 'All'} slides loaded on shared screen`
@@ -1578,7 +1578,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                             {/* Tool calls badge */}
                                             {msg.metadata?.tool_calls && msg.metadata.tool_calls.length > 0 && (
                                                 <div className="mt-1.5 pt-1.5 border-t border-white/10">
-                                                    <div className="flex items-center gap-1 text-[9px] text-indigo-300/60 font-medium">
+                                                    <div className="flex items-center gap-1 text-2xs text-indigo-300/60 font-medium">
                                                         <Sparkles className="w-2.5 h-2.5" />
                                                         Used: {msg.metadata.tool_calls.join(', ')}
                                                     </div>
@@ -1587,7 +1587,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                             {/* Slide indicator */}
                                             {msg.metadata?.slide && (
                                                 <div className="mt-1.5 pt-1.5 border-t border-emerald-500/20">
-                                                    <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-semibold">
+                                                    <div className="flex items-center gap-1.5 text-2xs text-emerald-400 font-semibold">
                                                         <PresentationIcon className="w-3 h-3" />
                                                         Shared: {msg.metadata.slide.title}
                                                     </div>
@@ -1625,7 +1625,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="text-red-300 text-xs font-bold">Listening...</div>
-                                            <div className="text-white/80 text-[11px] truncate italic">
+                                            <div className="text-white/80 text-caption truncate italic">
                                                 {interimTranscript || input || (listenMode === 'push' ? 'Hold and speak...' : 'Speak now — auto-stops after silence')}
                                             </div>
                                         </div>
@@ -1640,7 +1640,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                             <AnimatePresence>
                                 {voiceError && (
                                     <motion.div
-                                        className="mb-2 px-3 py-2 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[11px]"
+                                        className="mb-2 px-3 py-2 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-300 text-caption"
                                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                                     >
                                         ⚠️ {voiceError}
@@ -1673,7 +1673,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                             })()}
                                             <div className="flex-1 min-w-0">
                                                 <div className="text-white text-xs font-semibold truncate">{pendingFile.name}</div>
-                                                <div className="text-white/50 text-[10px]">
+                                                <div className="text-white/50 text-2xs">
                                                     {(pendingFile.size / 1024).toFixed(1)} KB
                                                     {(pendingFile.name.toLowerCase().endsWith('.pptx') || pendingFile.name.toLowerCase().endsWith('.ppt')) && ' · PowerPoint'}
                                                 </div>
@@ -1693,18 +1693,18 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                                     onChange={e => setShareToScreen(e.target.checked)}
                                                     className="w-3.5 h-3.5 rounded accent-indigo-500"
                                                 />
-                                                <span className="text-[10px] text-white/70 group-hover:text-white">
+                                                <span className="text-2xs text-white/70 group-hover:text-white">
                                                     🖥️ Share to all participants' screen
                                                 </span>
                                             </label>
                                         )}
                                         {(pendingFile.name.toLowerCase().endsWith('.pptx') || pendingFile.name.toLowerCase().endsWith('.ppt')) && (
-                                            <div className="mt-2 text-[10px] text-orange-300 flex items-center gap-1">
+                                            <div className="mt-2 text-2xs text-orange-300 flex items-center gap-1">
                                                 <MonitorPlay className="w-2.5 h-2.5" />
                                                 Slides will be loaded on the shared screen automatically
                                             </div>
                                         )}
-                                        <div className="text-[10px] text-indigo-300 mt-1.5 italic">
+                                        <div className="text-2xs text-indigo-300 mt-1.5 italic">
                                             ✨ Oli will see this and respond.
                                         </div>
                                     </motion.div>
@@ -1771,7 +1771,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
 
                             {/* Voice controls row */}
                             {voiceSupported && isActive && (
-                                <div className="flex items-center justify-between gap-2 mt-2 text-[10px]">
+                                <div className="flex items-center justify-between gap-2 mt-2 text-2xs">
                                     <div className="flex items-center gap-2 text-white/50">
                                         {/* Language toggle */}
                                         <button
@@ -1796,7 +1796,7 @@ export default function MeetingRoom({ meeting, messages: initialMessages, partic
                                 </div>
                             )}
 
-                            <div className="text-[10px] text-white/50 mt-1.5 text-center">
+                            <div className="text-2xs text-white/50 mt-1.5 text-center">
                                 💡 Start with <span className="text-indigo-300 font-semibold">"Oli"</span> to ask the AI
                                 {voiceSupported && <> · 🎤 Click mic to speak</>}
                             </div>

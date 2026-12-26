@@ -84,7 +84,7 @@ export default function EmergencyRequestShow({ request: er }: any) {
                                             <i className="fi fi-rr-box text-xs leading-none" />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <div className="text-[10px] font-semibold text-indigo-700 uppercase tracking-wider">Targeted Item</div>
+                                            <div className="text-2xs font-semibold text-indigo-700 uppercase tracking-wider">Targeted Item</div>
                                             <div className="text-sm font-mono font-bold text-indigo-900 mt-0.5">Job #{er.targetItem.job_number}</div>
                                             <div className="text-xs text-indigo-800/80 mt-0.5 truncate">
                                                 {er.targetItem.product ?? 'Item'} · {Number(er.targetItem.quantity).toLocaleString('en-IN')} {er.targetItem.unit}
@@ -92,23 +92,23 @@ export default function EmergencyRequestShow({ request: er }: any) {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="text-[11px] text-surface-500">
-                                        <i className="fi fi-rr-info text-[10px] leading-none mr-1" />
+                                    <div className="text-caption text-surface-500">
+                                        <i className="fi fi-rr-info text-2xs leading-none mr-1" />
                                         Applies to <strong>the whole work order</strong> (no specific item flagged).
                                     </div>
                                 )}
 
                                 <div>
-                                    <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Reason</div>
+                                    <div className="text-caption font-semibold text-surface-400 uppercase tracking-wider">Reason</div>
                                     <p className="mt-1 text-surface-800 leading-relaxed whitespace-pre-line">{er.reason}</p>
                                 </div>
                                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-surface-100">
                                     <div>
-                                        <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Needed By</div>
+                                        <div className="text-caption font-semibold text-surface-400 uppercase tracking-wider">Needed By</div>
                                         <div className="mt-0.5 text-surface-900 font-medium">{er.needed_by ?? '—'}</div>
                                     </div>
                                     <div>
-                                        <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Contact</div>
+                                        <div className="text-caption font-semibold text-surface-400 uppercase tracking-wider">Contact</div>
                                         <div className="mt-0.5 text-surface-700">{er.requester_name}</div>
                                         {er.requester_contact && <div className="text-xs text-surface-400">{er.requester_contact}</div>}
                                     </div>
@@ -186,39 +186,39 @@ export default function EmergencyRequestShow({ request: er }: any) {
                                 </div>
                                 <div className="card-body space-y-3">
                                     <div>
-                                        <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider">WO Number</div>
+                                        <div className="text-caption font-semibold text-surface-400 uppercase tracking-wider">WO Number</div>
                                         <Link href={`/work-orders/${er.workOrder.id}`} className="font-mono text-sm font-bold text-brand-600 hover:underline">
                                             {er.workOrder.wo_number}
                                         </Link>
                                     </div>
                                     {er.workOrder.product && (
                                         <div>
-                                            <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Product</div>
+                                            <div className="text-caption font-semibold text-surface-400 uppercase tracking-wider">Product</div>
                                             <div className="text-sm text-surface-800">{er.workOrder.product}</div>
                                         </div>
                                     )}
                                     <div className="grid grid-cols-2 gap-2 text-xs">
                                         <div>
-                                            <div className="text-[10px] font-semibold text-surface-400 uppercase">Quantity</div>
+                                            <div className="text-2xs font-semibold text-surface-400 uppercase">Quantity</div>
                                             <div className="font-mono text-surface-800">{er.workOrder.quantity}</div>
                                         </div>
                                         <div>
-                                            <div className="text-[10px] font-semibold text-surface-400 uppercase">Priority</div>
+                                            <div className="text-2xs font-semibold text-surface-400 uppercase">Priority</div>
                                             <div className={`font-bold uppercase ${
                                                 er.workOrder.priority === 'urgent' ? 'text-rose-600' : 'text-surface-700'
                                             }`}>{er.workOrder.priority}</div>
                                         </div>
                                         <div>
-                                            <div className="text-[10px] font-semibold text-surface-400 uppercase">Status</div>
+                                            <div className="text-2xs font-semibold text-surface-400 uppercase">Status</div>
                                             <div className="text-surface-800">{er.workOrder.status?.replace(/_/g, ' ')}</div>
                                         </div>
                                         <div>
-                                            <div className="text-[10px] font-semibold text-surface-400 uppercase">Due</div>
+                                            <div className="text-2xs font-semibold text-surface-400 uppercase">Due</div>
                                             <div className="text-surface-700">{er.workOrder.due_date ?? '—'}</div>
                                         </div>
                                     </div>
                                     <div className="pt-2 border-t border-surface-100">
-                                        <div className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Customer</div>
+                                        <div className="text-caption font-semibold text-surface-400 uppercase tracking-wider">Customer</div>
                                         <div className="text-sm text-surface-800">{er.workOrder.customer}</div>
                                     </div>
                                 </div>

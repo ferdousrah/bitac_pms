@@ -69,7 +69,7 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
             <div className="space-y-4 animate-fade-in">
 
                 <Link href="/ied/stakeholder-forms" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back to forms
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back to forms
                 </Link>
 
                 {/* Public link card */}
@@ -82,7 +82,7 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <h3 className="text-sm font-bold text-indigo-900">Public Shareable Link</h3>
-                                    <p className="text-[11px] text-indigo-700/80 mt-0.5 break-all font-mono">{publicUrl}</p>
+                                    <p className="text-caption text-indigo-700/80 mt-0.5 break-all font-mono">{publicUrl}</p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
@@ -104,11 +104,11 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                         <div className="card-header flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h3 className="text-sm font-bold text-surface-900">Send Invitations</h3>
-                                <p className="text-[11px] text-surface-400 mt-0.5">Pick clients to send a personalised invite email. Only clients with an email address are listed.</p>
+                                <p className="text-caption text-surface-400 mt-0.5">Pick clients to send a personalised invite email. Only clients with an email address are listed.</p>
                             </div>
                             <div className="flex items-center gap-2">
-                                <Link href="/admin/customers" className="text-[11px] font-semibold text-brand-600 hover:underline inline-flex items-center gap-1">
-                                    Manage clients <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                <Link href="/admin/customers" className="text-caption font-semibold text-brand-600 hover:underline inline-flex items-center gap-1">
+                                    Manage clients <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                 </Link>
                             </div>
                         </div>
@@ -121,7 +121,7 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                                 <option value="">All types</option>
                                 {Object.entries(CATEGORY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                             </select>
-                            <span className="text-[11px] text-surface-500 ml-auto">
+                            <span className="text-caption text-surface-500 ml-auto">
                                 <strong className="text-surface-900">{selected.size}</strong> selected / {filtered.length} shown
                             </span>
                         </div>
@@ -155,7 +155,7 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                                                 </td>
                                                 <td>
                                                     <div className="text-sm font-medium text-surface-900">{s.name}</div>
-                                                    <div className="text-[10px] text-surface-400 mt-0.5">{s.email}{s.organization && ` · ${s.organization}`}</div>
+                                                    <div className="text-2xs text-surface-400 mt-0.5">{s.email}{s.organization && ` · ${s.organization}`}</div>
                                                 </td>
                                                 <td className="text-xs text-surface-500">{CATEGORY_LABEL[s.category] ?? s.category}</td>
                                                 <td>
@@ -163,7 +163,7 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                                                         inv.completed_at ? <span className="badge badge-green">Responded</span>
                                                         : inv.opened_at  ? <span className="badge badge-amber">Opened</span>
                                                         : <span className="badge badge-blue">Sent</span>
-                                                    ) : <span className="text-[10px] text-surface-400">Not invited</span>}
+                                                    ) : <span className="text-2xs text-surface-400">Not invited</span>}
                                                 </td>
                                             </tr>
                                         );
@@ -186,7 +186,7 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                     <div className="card">
                         <div className="card-header">
                             <h3 className="text-sm font-bold text-surface-900">Invited ({invited.length})</h3>
-                            <p className="text-[11px] text-surface-400 mt-0.5">Response tracker</p>
+                            <p className="text-caption text-surface-400 mt-0.5">Response tracker</p>
                         </div>
                         <div className="card-body p-0 max-h-[600px] overflow-y-auto">
                             {invited.length === 0 ? (
@@ -200,17 +200,17 @@ export default function Distribute({ form, stakeholders, invited, publicUrl }: a
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="min-w-0 flex-1">
                                                     <div className="text-sm font-semibold text-surface-900 truncate">{i.name}</div>
-                                                    <div className="text-[10px] text-surface-400 mt-0.5 truncate">{i.email}</div>
+                                                    <div className="text-2xs text-surface-400 mt-0.5 truncate">{i.email}</div>
                                                 </div>
                                                 {i.completed_at ? (
-                                                    <span className="badge badge-green text-[9px] shrink-0">Done</span>
+                                                    <span className="badge badge-green text-2xs shrink-0">Done</span>
                                                 ) : i.opened_at ? (
-                                                    <span className="badge badge-amber text-[9px] shrink-0">Opened</span>
+                                                    <span className="badge badge-amber text-2xs shrink-0">Opened</span>
                                                 ) : (
-                                                    <span className="badge badge-blue text-[9px] shrink-0">Sent</span>
+                                                    <span className="badge badge-blue text-2xs shrink-0">Sent</span>
                                                 )}
                                             </div>
-                                            <div className="text-[10px] text-surface-400 mt-1">
+                                            <div className="text-2xs text-surface-400 mt-1">
                                                 Sent {i.sent_at ?? '—'}
                                                 {i.completed_at && ` · Responded ${i.completed_at}`}
                                             </div>

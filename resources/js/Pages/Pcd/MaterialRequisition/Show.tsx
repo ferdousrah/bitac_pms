@@ -76,13 +76,13 @@ function SignatureBox({ role, roleBn, name, date }: { role: string; roleBn: stri
                 {signed ? (
                     <div>
                         <div className="font-semibold text-surface-900 text-sm">{name}</div>
-                        {date && <div className="text-[11px] text-surface-500 mt-1">{date}</div>}
+                        {date && <div className="text-caption text-surface-500 mt-1">{date}</div>}
                     </div>
                 ) : <span className="text-xs text-surface-400 italic">Pending</span>}
             </div>
             <div className="pt-3 mt-2 border-t border-surface-200">
-                <div className="text-[11px] font-semibold text-surface-700 uppercase tracking-wide">{role}</div>
-                <div className="text-[10px] text-surface-500 mt-0.5">{roleBn}</div>
+                <div className="text-caption font-semibold text-surface-700 uppercase tracking-wide">{role}</div>
+                <div className="text-2xs text-surface-500 mt-0.5">{roleBn}</div>
             </div>
         </div>
     );
@@ -101,9 +101,9 @@ function Stepper({ status }: { status: string }) {
                     <li key={s.key} className="flex items-center gap-1 sm:gap-2 shrink-0">
                         <span className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-xs font-semibold ${
                             current ? 'bg-brand-600 text-white' : done ? 'bg-emerald-50 text-emerald-700' : 'bg-surface-100 text-surface-500'}`}>
-                            <span className={`w-5 h-5 rounded-full grid place-items-center text-[10px] ${
+                            <span className={`w-5 h-5 rounded-full grid place-items-center text-2xs ${
                                 current ? 'bg-white/20' : done ? 'bg-emerald-500 text-white' : 'bg-white text-surface-400'}`}>
-                                {done ? <i className="fi fi-rr-check text-[9px] leading-none" /> : i + 1}
+                                {done ? <i className="fi fi-rr-check text-2xs leading-none" /> : i + 1}
                             </span>
                             {label}
                         </span>

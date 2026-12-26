@@ -64,7 +64,7 @@ export default function ChallansToSign({ challans }: { challans: ChallanToSign[]
                     </div>
                     <div>
                         <h3 className="text-sm font-bold text-emerald-900 leading-tight">Delivery challans to sign</h3>
-                        <p className="text-[11px] text-emerald-700/70 leading-tight mt-0.5">
+                        <p className="text-caption text-emerald-700/70 leading-tight mt-0.5">
                             Your signature goes on the challan — then the goods can go, and Billing & Accounts sees it.
                         </p>
                     </div>
@@ -80,27 +80,27 @@ export default function ChallansToSign({ challans }: { challans: ChallanToSign[]
                         <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-mono text-xs font-bold text-surface-900">{c.challan_number}</span>
-                                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${c.type === 'partial'
+                                <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold ${c.type === 'partial'
                                     ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}`}>
                                     {c.type === 'partial' ? 'Partial' : 'Full'}
                                 </span>
                                 {(c.waiting_days ?? 0) >= 1 && (
-                                    <span className="text-[10px] px-1.5 py-0.5 rounded border font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                                    <span className="text-2xs px-1.5 py-0.5 rounded border font-semibold bg-amber-50 text-amber-700 border-amber-200">
                                         {c.waiting_days}d waiting
                                     </span>
                                 )}
                             </div>
                             <p className="text-sm font-semibold text-surface-900 mt-0.5">{c.customer ?? '—'}</p>
-                            <p className="text-[11px] text-surface-500">
+                            <p className="text-caption text-surface-500">
                                 Job #{c.job_number ?? '—'} · {c.wo_number} · {c.quantity} of {c.ordered} pcs
                                 {c.vehicle ? ` · ${c.vehicle}` : ''}
                             </p>
                             {c.lines.length > 0 && (
-                                <p className="text-[11px] text-surface-600 mt-0.5 truncate">
+                                <p className="text-caption text-surface-600 mt-0.5 truncate">
                                     {c.lines.map(l => `${l.description} × ${l.quantity}${l.unit ? ' ' + l.unit : ''}`).join(' · ')}
                                 </p>
                             )}
-                            <p className="text-[11px] text-surface-400 mt-0.5">Raised by {c.raised_by ?? '—'} · {c.raised_at}</p>
+                            <p className="text-caption text-surface-400 mt-0.5">Raised by {c.raised_by ?? '—'} · {c.raised_at}</p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                             <button type="button" onClick={() => setPdf(c)} className="btn-outline btn-sm">
@@ -126,7 +126,7 @@ export default function ChallansToSign({ challans }: { challans: ChallanToSign[]
                     <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg">
                         <div className="px-5 py-3 border-b border-surface-100">
                             <h3 className="text-sm font-bold text-surface-900">Sign challan {signing.challan_number}</h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">
+                            <p className="text-caption text-surface-500 mt-0.5">
                                 Your signature prints over "Executive Engineer, Production Control Division" on the challan.
                             </p>
                         </div>
@@ -149,7 +149,7 @@ export default function ChallansToSign({ challans }: { challans: ChallanToSign[]
                     <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md">
                         <div className="px-5 py-3 border-b border-surface-100">
                             <h3 className="text-sm font-bold text-surface-900">Reject challan {rejecting.challan_number}</h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">
+                            <p className="text-caption text-surface-500 mt-0.5">
                                 The delivery is cancelled and its quantities freed — PCD raises a corrected one.
                             </p>
                         </div>

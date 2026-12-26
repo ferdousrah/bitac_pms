@@ -101,12 +101,12 @@ export default function AdminPortfolioIndex({ projects, filters }: Props) {
                                     )}
                                     <div className="absolute top-2 left-2">
                                         {p.is_published ? (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-md">
-                                                <i className="fi fi-sr-globe text-[9px] leading-none" /> Published
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500 text-white text-2xs font-bold uppercase tracking-wider shadow-md">
+                                                <i className="fi fi-sr-globe text-2xs leading-none" /> Published
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-700 text-white text-[10px] font-bold uppercase tracking-wider shadow-md">
-                                                <i className="fi fi-sr-eye-crossed text-[9px] leading-none" /> Hidden
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-700 text-white text-2xs font-bold uppercase tracking-wider shadow-md">
+                                                <i className="fi fi-sr-eye-crossed text-2xs leading-none" /> Hidden
                                             </span>
                                         )}
                                     </div>
@@ -114,20 +114,20 @@ export default function AdminPortfolioIndex({ projects, filters }: Props) {
                                 <div className="card-body">
                                     <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                                         {p.category && (
-                                            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[10px] font-bold uppercase tracking-wider">
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-2xs font-bold uppercase tracking-wider">
                                                 {p.category}
                                             </span>
                                         )}
                                         {p.completed_at && (
-                                            <span className="text-[10px] text-surface-400">{p.completed_at}</span>
+                                            <span className="text-2xs text-surface-400">{p.completed_at}</span>
                                         )}
                                     </div>
                                     <h3 className="text-sm font-bold text-surface-900 line-clamp-2">{p.title}</h3>
                                     {p.client_name && (
                                         <div className="text-xs text-surface-500 mt-0.5">{p.client_name}</div>
                                     )}
-                                    <div className="text-[11px] text-surface-400 mt-2 flex items-center gap-2">
-                                        <span><i className="fi fi-rr-picture text-[9px] leading-none mr-0.5" /> {p.photo_count} photos</span>
+                                    <div className="text-caption text-surface-400 mt-2 flex items-center gap-2">
+                                        <span><i className="fi fi-rr-picture text-2xs leading-none mr-0.5" /> {p.photo_count} photos</span>
                                         <span>·</span>
                                         <span className="font-mono">order #{p.display_order}</span>
                                     </div>
@@ -136,7 +136,7 @@ export default function AdminPortfolioIndex({ projects, filters }: Props) {
                                             href={`/admin/portfolio/${p.id}/edit`}
                                             className="flex-1 text-center px-3 py-1.5 rounded-lg bg-surface-50 hover:bg-brand-50 hover:text-brand-700 text-xs font-semibold text-surface-700 transition-colors"
                                         >
-                                            <i className="fi fi-rr-pencil text-[10px] leading-none mr-1" /> Edit
+                                            <i className="fi fi-rr-pencil text-2xs leading-none mr-1" /> Edit
                                         </Link>
                                         <button
                                             onClick={() => togglePublish(p.id)}
@@ -146,7 +146,7 @@ export default function AdminPortfolioIndex({ projects, filters }: Props) {
                                                     : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
                                             }`}
                                         >
-                                            <i className={`fi ${p.is_published ? 'fi-rr-eye-crossed' : 'fi-rr-globe'} text-[10px] leading-none mr-1`} />
+                                            <i className={`fi ${p.is_published ? 'fi-rr-eye-crossed' : 'fi-rr-globe'} text-2xs leading-none mr-1`} />
                                             {p.is_published ? 'Unpublish' : 'Publish'}
                                         </button>
                                         <button
@@ -154,7 +154,7 @@ export default function AdminPortfolioIndex({ projects, filters }: Props) {
                                             className="px-2.5 py-1.5 rounded-lg bg-surface-50 hover:bg-red-50 hover:text-red-600 text-xs text-surface-400 transition-colors"
                                             title="Delete project"
                                         >
-                                            <i className="fi fi-rr-trash text-[10px] leading-none" />
+                                            <i className="fi fi-rr-trash text-2xs leading-none" />
                                         </button>
                                     </div>
                                 </div>

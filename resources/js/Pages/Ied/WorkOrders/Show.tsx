@@ -67,18 +67,18 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                 <div className="card">
                     <div className="card-body flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider text-surface-400 font-bold mb-1">Work Order — Awaiting IED Acceptance</div>
+                            <div className="text-2xs uppercase tracking-wider text-surface-400 font-bold mb-1">Work Order — Awaiting IED Acceptance</div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <h2 className="text-xl font-bold text-surface-900 font-mono">{wo.wo_number}</h2>
                                 {wo.job_number ? (
                                     <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 font-bold">Job {wo.job_number}</span>
                                 ) : (
-                                    <span className="text-[10px] text-surface-400 italic">Job # assigned on PCD handoff</span>
+                                    <span className="text-2xs text-surface-400 italic">Job # assigned on PCD handoff</span>
                                 )}
                                 <span className="badge badge-amber capitalize">IED Pending</span>
                                 {wo.source === 'customer_portal' && (
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold uppercase">
-                                        <i className="fi fi-rr-building text-[9px]" /> Customer-issued
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-2xs font-bold uppercase">
+                                        <i className="fi fi-rr-building text-2xs" /> Customer-issued
                                     </span>
                                 )}
                             </div>
@@ -110,10 +110,10 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                 <table className="w-full">
                                     <thead>
                                         <tr>
-                                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Job #</th>
-                                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Description</th>
-                                            <th className="px-4 py-2 text-right text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Qty</th>
-                                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Unit</th>
+                                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Job #</th>
+                                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Description</th>
+                                            <th className="px-4 py-2 text-right text-2xs font-semibold text-surface-400 uppercase tracking-wider">Qty</th>
+                                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Unit</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-surface-100">
@@ -124,7 +124,7 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                                 </td>
                                                 <td className="px-4 py-3 text-sm text-surface-900">
                                                     {it.description}
-                                                    {it.product && <div className="text-[11px] text-surface-500">{it.product}</div>}
+                                                    {it.product && <div className="text-caption text-surface-500">{it.product}</div>}
                                                 </td>
                                                 <td className="px-4 py-3 text-right font-mono text-sm tabular-nums">{it.quantity}</td>
                                                 <td className="px-4 py-3 text-xs text-surface-500">{it.unit}</td>
@@ -150,7 +150,7 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                             <div className="card">
                                 <div className="card-header flex items-center justify-between">
                                     <h3 className="text-sm font-bold text-surface-900">Documents</h3>
-                                    <span className="text-[10px] font-bold text-surface-500">{docs.length}</span>
+                                    <span className="text-2xs font-bold text-surface-500">{docs.length}</span>
                                 </div>
                                 <div className="card-body grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     {docs.map((f: any) => {
@@ -167,9 +167,9 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <div className="text-xs font-semibold text-surface-900 truncate">{f.title ?? (isPo ? 'Customer Work Order' : f.original_name)}</div>
-                                                    <div className="text-[10px] text-surface-400 truncate">{isPo || (f.title && f.title !== f.original_name) ? f.original_name : 'Other document'}</div>
+                                                    <div className="text-2xs text-surface-400 truncate">{isPo || (f.title && f.title !== f.original_name) ? f.original_name : 'Other document'}</div>
                                                 </div>
-                                                <i className="fi fi-rr-arrow-up-right-from-square text-[10px] text-surface-400" />
+                                                <i className="fi fi-rr-arrow-up-right-from-square text-2xs text-surface-400" />
                                             </button>
                                         );
                                     })}
@@ -184,28 +184,28 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                             <div className="card-header"><h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">Details</h3></div>
                             <div className="card-body space-y-3 text-sm">
                                 <div>
-                                    <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Customer</dt>
+                                    <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Customer</dt>
                                     <dd className="font-semibold text-surface-900">{wo.customer?.name}</dd>
-                                    {wo.customer?.email && <dd className="text-[11px] text-surface-500">{wo.customer.email}</dd>}
+                                    {wo.customer?.email && <dd className="text-caption text-surface-500">{wo.customer.email}</dd>}
                                 </div>
                                 {wo.customer_po_no && (
                                     <div>
-                                        <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Customer PO No.</dt>
+                                        <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Customer PO No.</dt>
                                         <dd className="font-mono font-semibold text-surface-800">{wo.customer_po_no}</dd>
                                     </div>
                                 )}
                                 {wo.due_date_label && (
                                     <div>
-                                        <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Required Delivery</dt>
+                                        <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Required Delivery</dt>
                                         <dd className="font-semibold text-surface-800">{wo.due_date_label}</dd>
                                     </div>
                                 )}
                                 <div>
-                                    <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Priority</dt>
+                                    <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Priority</dt>
                                     <dd className="capitalize font-semibold text-surface-800">{wo.priority}</dd>
                                 </div>
                                 <div>
-                                    <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Quantity</dt>
+                                    <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Quantity</dt>
                                     <dd className="font-semibold text-surface-800">{wo.quantity}</dd>
                                 </div>
                             </div>
@@ -228,7 +228,7 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                                 : a.status === 'rejected' ? 'border-rose-200 bg-rose-50/50'
                                                 : 'border-surface-200'
                                             }`}>
-                                            <span className={`w-6 h-6 shrink-0 rounded-lg flex items-center justify-center text-[10px] font-bold ${
+                                            <span className={`w-6 h-6 shrink-0 rounded-lg flex items-center justify-center text-2xs font-bold ${
                                                 a.status === 'approved' ? 'bg-emerald-500 text-white'
                                                 : a.status === 'rejected' ? 'bg-rose-500 text-white'
                                                 : 'bg-surface-200 text-surface-600'
@@ -239,10 +239,10 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                                 <div className="flex items-center gap-1.5 flex-wrap">
                                                     <span className="text-sm font-semibold text-surface-800">{a.approver ?? '—'}</span>
                                                     {a.is_you && (
-                                                        <span className="text-[9px] px-1 py-0.5 rounded bg-brand-500 text-white font-bold uppercase">You</span>
+                                                        <span className="text-2xs px-1 py-0.5 rounded bg-brand-500 text-white font-bold uppercase">You</span>
                                                     )}
                                                 </div>
-                                                <p className="text-[11px] text-surface-400">
+                                                <p className="text-caption text-surface-400">
                                                     {a.label}{a.acted_at ? ` · ${a.acted_at}` : ''}
                                                 </p>
                                                 {a.remarks && <p className="text-xs text-surface-600 mt-1">{a.remarks}</p>}
@@ -300,7 +300,7 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                     </div>
                                     <div>
                                         <h3 className="text-base font-bold text-surface-900">Forward to PCD</h3>
-                                        <p className="text-[11px] text-surface-500">{wo.wo_number} · {wo.customer?.name}</p>
+                                        <p className="text-caption text-surface-500">{wo.wo_number} · {wo.customer?.name}</p>
                                     </div>
                                 </div>
                                 <button onClick={() => setAcceptOpen(false)} disabled={acceptForm.processing} className="btn-ghost btn-icon">
@@ -309,7 +309,7 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                             </div>
                             <form onSubmit={submitAccept} className="flex flex-col flex-1 min-h-0">
                                 <div className="p-5 space-y-4 overflow-y-auto flex-1">
-                                    <div className="rounded-lg bg-emerald-50/60 border border-emerald-100 px-3 py-2.5 text-[11px] text-emerald-800 flex items-start gap-2">
+                                    <div className="rounded-lg bg-emerald-50/60 border border-emerald-100 px-3 py-2.5 text-caption text-emerald-800 flex items-start gap-2">
                                         <i className="fi fi-rr-info text-emerald-500 mt-0.5 shrink-0" />
                                         <span>
                                             {hasChain
@@ -346,19 +346,19 @@ export default function IedWorkOrderShow({ workOrder }: any) {
                                         <div>
                                             <div className="flex items-baseline justify-between mb-2">
                                                 <label className="form-label !mb-0">Item-wise Notes <span className="form-label-optional">(optional)</span></label>
-                                                <span className="text-[10px] text-surface-400">{wo.items.length} item{wo.items.length === 1 ? '' : 's'}</span>
+                                                <span className="text-2xs text-surface-400">{wo.items.length} item{wo.items.length === 1 ? '' : 's'}</span>
                                             </div>
                                             <div className="space-y-3">
                                                 {wo.items.map((it: any, idx: number) => (
                                                     <div key={it.id} className="rounded-lg border border-surface-200 p-3 space-y-2 bg-surface-50/30">
                                                         <div className="flex items-start gap-2">
-                                                            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white border border-surface-200 text-[10px] font-bold text-surface-700 shrink-0">
+                                                            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white border border-surface-200 text-2xs font-bold text-surface-700 shrink-0">
                                                                 {idx + 1}
                                                             </span>
                                                             <div className="flex-1 min-w-0">
                                                                 <div className="text-xs font-semibold text-surface-900 leading-tight">{it.description}</div>
-                                                                {it.product && <div className="text-[10px] text-surface-500 mt-0.5">{it.product}</div>}
-                                                                <div className="text-[10px] text-surface-400 mt-0.5">
+                                                                {it.product && <div className="text-2xs text-surface-500 mt-0.5">{it.product}</div>}
+                                                                <div className="text-2xs text-surface-400 mt-0.5">
                                                                     Qty {it.quantity} {it.unit}
                                                                 </div>
                                                             </div>

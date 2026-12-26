@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const SIZES = {
-    xs: 'w-7 h-7 text-[11px]',
+    xs: 'w-7 h-7 text-caption',
     sm: 'w-8 h-8 text-xs',
     md: 'w-10 h-10 text-sm',
 } as const;

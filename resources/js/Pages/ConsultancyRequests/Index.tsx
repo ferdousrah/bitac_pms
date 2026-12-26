@@ -117,8 +117,8 @@ export default function ConsultancyRequestsIndex({ requests, filters, stats }: a
                                         </td>
                                         <td>
                                             <div className="text-sm font-medium text-surface-900">{r.requester_name}</div>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">
-                                                <span className="inline-flex px-1.5 py-0.5 rounded-md bg-surface-100 text-surface-700 text-[9px] font-bold uppercase tracking-wider">
+                                            <div className="text-2xs text-surface-400 mt-0.5">
+                                                <span className="inline-flex px-1.5 py-0.5 rounded-md bg-surface-100 text-surface-700 text-2xs font-bold uppercase tracking-wider">
                                                     {TYPE_LABEL[r.requester_type] ?? r.requester_type}
                                                 </span>
                                                 {r.organization_name && <span className="ml-1.5">{r.organization_name}</span>}
@@ -127,14 +127,14 @@ export default function ConsultancyRequestsIndex({ requests, filters, stats }: a
                                         <td className="text-sm text-surface-700 max-w-[260px] truncate">{r.subject}</td>
                                         <td className="text-xs text-surface-500">{MODE_LABEL[r.preferred_mode] ?? r.preferred_mode}</td>
                                         <td>
-                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${STATUS_BADGE[r.status]}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border ${STATUS_BADGE[r.status]}`}>
                                                 {r.status}
                                             </span>
                                         </td>
                                         <td className="text-xs text-surface-500">{r.created_at}</td>
                                         <td className="text-right">
                                             <Link href={`/ied/consultancy-requests/${r.id}`} className="btn-ghost btn-xs">
-                                                View <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                                View <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                             </Link>
                                         </td>
                                     </tr>
@@ -145,7 +145,7 @@ export default function ConsultancyRequestsIndex({ requests, filters, stats }: a
                                             <div className="empty-state">
                                                 <div className="empty-state-icon"><i className="fi fi-rr-graduation-cap" /></div>
                                                 <p className="empty-state-title">No requests yet</p>
-                                                <p className="empty-state-text">Public submissions will appear here. Share the form link: <code className="text-[10px] bg-surface-100 px-2 py-1 rounded">/consultancy/request</code></p>
+                                                <p className="empty-state-text">Public submissions will appear here. Share the form link: <code className="text-2xs bg-surface-100 px-2 py-1 rounded">/consultancy/request</code></p>
                                             </div>
                                         </td>
                                     </tr>
@@ -186,7 +186,7 @@ function Stat({ label, value, color, icon }: any) {
         <div className="bg-white rounded-2xl border border-surface-100 p-4">
             <div className="flex items-center justify-between gap-3">
                 <div>
-                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</div>
+                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</div>
                     <div className="font-bold text-2xl text-surface-900 mt-1 font-mono leading-none">{value}</div>
                 </div>
                 <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colors[color]} flex items-center justify-center shrink-0`}>

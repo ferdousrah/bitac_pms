@@ -1,4 +1,4 @@
-import { Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { PropsWithChildren, ReactNode, useState, useEffect, useRef, useCallback } from 'react';
 import axios from 'axios';
 import { applyTheme, type AppSettings } from '@/lib/theme';
@@ -316,14 +316,16 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
 
     return (
         <div className="flex h-[100dvh] overflow-hidden">
+            {/* The browser tab names the page; a page's own <Head> still wins. */}
+            {typeof header === 'string' && header !== '' && <Head title={header} />}
 
             {/* ─── Desktop Sidebar ─────────────────────────────────────────── */}
             <aside
                 className={`
-                    hidden lg:flex fixed inset-y-0 left-0 z-50 flex-col
+                    on-dark hidden lg:flex fixed inset-y-0 left-0 z-50 flex-col
                     border-r border-white/5
                     transition-[width] duration-300 ease-out
-                    lg:static
+                    lg:relative lg:shrink-0
                 `}
                 style={{
                     background: `linear-gradient(to bottom, ${theme.sidebar_color || '#0f172a'}, ${theme.sidebar_accent || '#1e293b'})`,
@@ -343,7 +345,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                         {!sidebarCollapsed && (
                             <div>
                                 <div className="text-sm font-bold text-surface-900 tracking-tight">{theme.brand_name || 'BITAC PMS'}</div>
-                                <div className="text-[10px] text-surface-500 font-medium tracking-wider uppercase">
+                                <div className="text-2xs text-surface-400 font-medium whitespace-nowrap">
                                     {currentCenter?.name ?? theme.brand_subtitle ?? 'Production'}
                                 </div>
                             </div>
@@ -354,7 +356,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                     {/* GENERAL section — always expanded, Dashboard sits here */}
                     {!sidebarCollapsed && (
                         <div className="px-5 pb-1.5">
-                            <span className="text-[10px] font-bold text-surface-300/50 uppercase tracking-[0.15em]">
+                            <span className="text-2xs font-semibold text-surface-400 uppercase tracking-[0.12em]">
                                 General
                             </span>
                         </div>
@@ -440,7 +442,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
             <div className="flex-1 flex flex-col overflow-hidden min-w-0">
 
                 {/* ─── Top bar ──────────────────────────────────────────────── */}
-                <header className="h-16 shrink-0 bg-white/80 backdrop-blur-xl border-b border-surface-100 flex items-center justify-between px-4 lg:px-6 z-30">
+                <header className="h-16 shrink-0 bg-white border-b border-surface-200 flex items-center justify-between gap-3 px-4 lg:px-6 z-30">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                         {/* Sidebar toggle */}
                         <button
@@ -457,7 +459,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
 
                         {/* Page header */}
                         {header && (
-                            <h1 className="text-lg font-bold text-surface-900 truncate shrink-0">{header}</h1>
+                            <h1 className="text-lg font-bold text-surface-900 truncate min-w-0 lg:shrink-0">{header}</h1>
                         )}
 
                         {/* Search trigger — inline in left area */}
@@ -467,13 +469,13 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                         >
                             <i className="fi fi-rr-search text-sm leading-none shrink-0" />
                             <span className="flex-1 text-left truncate">Search...</span>
-                            <kbd className="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-white border border-surface-200 rounded-md text-[10px] font-mono text-surface-400 shrink-0">
+                            <kbd className="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-white border border-surface-200 rounded-md text-2xs font-mono text-surface-400 shrink-0">
                                 Ctrl K
                             </kbd>
                         </button>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
                         {/* Mobile search icon */}
                         <button
                             onClick={() => { setSearchOpen(true); setTimeout(() => searchInputRef.current?.focus(), 50); }}
@@ -501,7 +503,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
 
                                 {canSwitchCenter && centerOpen && (
                                     <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-premium-lg border border-surface-100 z-50 py-1 animate-scale-in origin-top-right">
-                                        <div className="px-4 py-2.5 text-[10px] font-bold text-surface-400 uppercase tracking-widest border-b border-surface-50">
+                                        <div className="px-4 py-2.5 text-2xs font-bold text-surface-400 uppercase tracking-widest border-b border-surface-50">
                                             Switch Center
                                         </div>
                                         <button
@@ -551,7 +553,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                     fill={notifOpen ? 'currentColor' : 'none'}
                                 />
                                 {unreadCount > 0 && (
-                                    <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 flex items-center justify-center px-1 rounded-full bg-red-500 text-white text-[10px] font-bold border-2 border-white">
+                                    <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 flex items-center justify-center px-1 rounded-full bg-red-500 text-white text-2xs font-bold border-2 border-white">
                                         {unreadCount > 99 ? '99+' : unreadCount}
                                     </span>
                                 )}
@@ -564,7 +566,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                         <div>
                                             <h3 className="text-sm font-bold text-surface-900">Notifications</h3>
                                             {unreadCount > 0 && (
-                                                <p className="text-[11px] text-surface-400">{unreadCount} unread</p>
+                                                <p className="text-caption text-surface-400">{unreadCount} unread</p>
                                             )}
                                         </div>
                                         {unreadCount > 0 && (
@@ -604,7 +606,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                                         {n.body && (
                                                             <p className="text-xs text-surface-500 mt-0.5 line-clamp-2">{n.body}</p>
                                                         )}
-                                                        <p className="text-[10px] text-surface-400 mt-1">{n.created_at}</p>
+                                                        <p className="text-2xs text-surface-400 mt-1">{n.created_at}</p>
                                                     </div>
                                                 </button>
                                             ))
@@ -667,10 +669,10 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-bold text-white truncate">{auth?.user?.name || auth?.customer?.name}</p>
-                                                <p className="text-[11px] text-white/50 truncate">{auth?.user?.email}</p>
+                                                <p className="text-caption text-white/50 truncate">{auth?.user?.email}</p>
                                                 {auth?.user?.is_super_admin && (
-                                                    <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-[9px] font-bold uppercase tracking-wider">
-                                                        <i className="fi fi-sr-shield-check text-[8px] leading-none" />
+                                                    <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-2xs font-bold uppercase tracking-wider">
+                                                        <i className="fi fi-sr-shield-check text-2xs leading-none" />
                                                         Super Admin
                                                     </span>
                                                 )}
@@ -680,9 +682,9 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                         {/* Current center chip */}
                                         {currentCenter && (
                                             <div className="relative mt-3 pt-3 border-t border-white/10 flex items-center gap-2">
-                                                <i className="fi fi-rr-building text-white/40 text-xs leading-none" />
-                                                <span className="text-[11px] text-white/60">
-                                                    <span className="text-white/40">at</span> <span className="font-semibold text-white/90">{currentCenter.name}</span>
+                                                <i className="fi fi-rr-building text-white/60 text-xs leading-none" />
+                                                <span className="text-caption text-white/60">
+                                                    <span className="text-white/60">at</span> <span className="font-semibold text-white/90">{currentCenter.name}</span>
                                                 </span>
                                             </div>
                                         )}
@@ -697,7 +699,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="font-semibold text-surface-800">My Profile</div>
-                                                <div className="text-[11px] text-surface-400">Personal information & preferences</div>
+                                                <div className="text-caption text-surface-400">Personal information & preferences</div>
                                             </div>
                                             <i className="fi fi-rr-angle-small-right text-surface-300 group-hover:text-surface-500 text-sm leading-none transition-colors" />
                                         </Link>
@@ -709,10 +711,10 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="font-semibold text-surface-800">Notifications</div>
-                                                <div className="text-[11px] text-surface-400">{unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}</div>
+                                                <div className="text-caption text-surface-400">{unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}</div>
                                             </div>
                                             {unreadCount > 0 && (
-                                                <span className="badge badge-red text-[9px]">{unreadCount}</span>
+                                                <span className="badge badge-red text-2xs">{unreadCount}</span>
                                             )}
                                         </Link>
 
@@ -735,9 +737,9 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                                 </div>
                                                 <div className="flex-1 min-w-0 text-left">
                                                     <div className="font-semibold text-surface-800">Install App</div>
-                                                    <div className="text-[11px] text-surface-400">Use BITAC PMS as a standalone app</div>
+                                                    <div className="text-caption text-surface-400">Use BITAC PMS as a standalone app</div>
                                                 </div>
-                                                <span className="badge bg-brand-100 text-brand-700 border-brand-200 text-[9px]">NEW</span>
+                                                <span className="badge bg-brand-100 text-brand-700 border-brand-200 text-2xs">NEW</span>
                                             </motion.button>
                                         )}
 
@@ -753,7 +755,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                             </div>
                                             <div className="flex-1 min-w-0 text-left">
                                                 <div className="font-semibold text-red-600">Sign Out</div>
-                                                <div className="text-[11px] text-red-400/70">End your session</div>
+                                                <div className="text-caption text-red-400/70">End your session</div>
                                             </div>
                                         </button>
                                     </div>
@@ -765,7 +767,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
 
                 {/* ─── Page content ─────────────────────────────────────────── */}
                 <main className="flex-1 overflow-y-auto">
-                    <div className="p-4 lg:p-6 pb-24 lg:pb-6 max-w-[1440px] mx-auto page-enter">
+                    <div className="p-4 lg:p-6 pb-24 lg:pb-24 max-w-[1440px] mx-auto page-enter">
                         <FlashMessages />
                         {children}
                     </div>
@@ -854,7 +856,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                     className="flex-1 bg-transparent border-none outline-none text-sm text-surface-900 placeholder:text-surface-400 focus:ring-0 p-0"
                                     autoComplete="off"
                                 />
-                                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 bg-surface-100 rounded-md text-[10px] font-mono text-surface-400">
+                                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 bg-surface-100 rounded-md text-2xs font-mono text-surface-400">
                                     ESC
                                 </kbd>
                             </div>
@@ -883,7 +885,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                     <div className="px-4 py-8 text-center">
                                         <i className="fi fi-rr-interrogation text-surface-200 text-2xl leading-none" />
                                         <p className="text-xs text-surface-500 mt-2 font-medium">No results for "{searchQuery}"</p>
-                                        <p className="text-[11px] text-surface-400 mt-1">Try a Job number, customer name, or RFQ ID</p>
+                                        <p className="text-caption text-surface-400 mt-1">Try a Job number, customer name, or RFQ ID</p>
                                     </div>
                                 ) : (
                                     <>
@@ -897,7 +899,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                             return Object.entries(grouped).map(([type, items]) => (
                                                 <div key={type}>
                                                     <div className="px-4 py-1.5 bg-surface-50 sticky top-0">
-                                                        <span className="text-[10px] font-bold text-surface-400 uppercase tracking-widest">{type}s</span>
+                                                        <span className="text-2xs font-bold text-surface-400 uppercase tracking-widest">{type}s</span>
                                                     </div>
                                                     {items.map(r => {
                                                         globalIdx++;
@@ -916,7 +918,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                                                     <p className="text-xs text-surface-500 truncate">{r.sub}</p>
                                                                 </div>
                                                                 {r.badge && (
-                                                                    <span className="badge badge-slate text-[10px]">{r.badge?.replace(/_/g, ' ')}</span>
+                                                                    <span className="badge badge-slate text-2xs">{r.badge?.replace(/_/g, ' ')}</span>
                                                                 )}
                                                                 <i className="fi fi-rr-angle-small-right text-surface-300 leading-none" />
                                                             </button>
@@ -931,11 +933,11 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
 
                             {/* Footer */}
                             {searchResults.length > 0 && (
-                                <div className="px-4 py-2 border-t border-surface-100 flex items-center justify-between text-[10px] text-surface-400">
+                                <div className="px-4 py-2 border-t border-surface-100 flex items-center justify-between text-2xs text-surface-400">
                                     <span>{searchResults.length} result{searchResults.length !== 1 && 's'}</span>
                                     <div className="flex items-center gap-2">
-                                        <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-surface-100 rounded text-[9px] font-mono">↑↓</kbd> navigate</span>
-                                        <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-surface-100 rounded text-[9px] font-mono">↵</kbd> open</span>
+                                        <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-surface-100 rounded text-2xs font-mono">↑↓</kbd> navigate</span>
+                                        <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-surface-100 rounded text-2xs font-mono">↵</kbd> open</span>
                                     </div>
                                 </div>
                             )}
@@ -974,7 +976,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                 `}>
                                     <i className={`fi ${isActive ? 'fi-sr' : 'fi-rr'}-home text-white text-xl leading-none`} />
                                 </div>
-                                <span className={`text-[10px] font-bold mt-1 ${isActive ? 'text-brand-600' : 'text-surface-400'}`}>
+                                <span className={`text-2xs font-bold mt-1 ${isActive ? 'text-brand-600' : 'text-surface-400'}`}>
                                     Home
                                 </span>
                             </Link>
@@ -994,7 +996,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                             ${moreOpen ? 'text-brand-600' : 'text-surface-400'}`}
                     >
                         <i className={`fi ${moreOpen ? 'fi-sr' : 'fi-rr'}-apps text-xl leading-none`} />
-                        <span className="text-[10px] font-semibold">More</span>
+                        <span className="text-2xs font-semibold">More</span>
                     </button>
                 </div>
             </nav>
@@ -1025,7 +1027,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                     <div key={group.label}>
                                         <div className="px-3 pt-3 pb-1 flex items-center gap-2">
                                             <i className={`fi ${group.icon} text-xs leading-none text-brand-500`} />
-                                            <span className="text-[10px] font-bold text-surface-400 uppercase tracking-widest">{group.label}</span>
+                                            <span className="text-2xs font-bold text-surface-400 uppercase tracking-widest">{group.label}</span>
                                         </div>
                                         <div className="grid grid-cols-4 gap-1 px-1">
                                             {itemsToShow.map(item => {
@@ -1038,7 +1040,7 @@ export default function AppLayout({ header, children }: PropsWithChildren<{ head
                                                             ${isActive ? 'bg-brand-100' : 'bg-surface-100'}`}>
                                                             <i className={`fi ${item.icon} text-base leading-none`} />
                                                         </div>
-                                                        <span className="text-[10px] font-semibold text-center leading-tight">{item.label}</span>
+                                                        <span className="text-2xs font-semibold text-center leading-tight">{item.label}</span>
                                                     </Link>
                                                 );
                                             })}
@@ -1155,7 +1157,7 @@ function SidebarGroup({ group, currentUrl, collapsed, isOpen, onToggle }: {
                     >
                         <div className="bg-surface-900 border border-white/10 rounded-xl shadow-2xl py-1.5 min-w-[220px]">
                             <div className="px-3 py-1.5 mb-0.5 border-b border-white/10">
-                                <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-400">
+                                <div className="text-2xs font-bold uppercase tracking-[0.12em] text-brand-400">
                                     {group.label}
                                 </div>
                             </div>
@@ -1191,15 +1193,15 @@ function SidebarGroup({ group, currentUrl, collapsed, isOpen, onToggle }: {
                 onClick={onToggle}
                 className={`hover-draw-icon relative w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200
                     ${hasActiveItem
-                        ? 'text-white bg-brand-500/15 border border-brand-500/40 shadow-[inset_0_0_0_1px_rgba(255,122,15,0.1)]'
-                        : 'text-surface-300/70 hover:text-white hover:bg-white/[0.04] border border-transparent'}`}
+                        ? 'text-white bg-brand-500/15 border border-brand-500/40 shadow-none'
+                        : 'text-surface-300 hover:text-white hover:bg-white/[0.06] border border-transparent'}`}
             >
                 <i className={`fi ${group.icon} text-base leading-none shrink-0 ${hasActiveItem ? 'text-brand-400' : ''}`} />
-                <span className="flex-1 text-left text-[11px] font-bold uppercase tracking-[0.12em]">
+                <span className="flex-1 text-left text-caption font-bold uppercase tracking-[0.12em]">
                     {group.label}
                 </span>
                 <i className={`fi fi-rr-angle-small-down text-sm leading-none transition-transform duration-300 ease-out
-                    ${isOpen ? 'rotate-0 text-brand-400' : '-rotate-90 text-surface-300/50'}`} />
+                    ${isOpen ? 'rotate-0 text-brand-400' : '-rotate-90 text-surface-400'}`} />
             </button>
 
             {/* Accordion panel with smooth CSS grid height animation */}
@@ -1266,8 +1268,8 @@ function SidebarSubItem({ item, isActive, isBeforeActive }: {
         <Link href={item.href}
             className={`relative flex items-center pl-3 pr-3 py-2 my-0.5 rounded-lg text-[13px] font-medium transition-all duration-150
                 ${isActive
-                    ? 'text-white bg-surface-800/80 shadow-sm'
-                    : 'text-surface-300/70 hover:text-white hover:bg-white/[0.03]'}`}
+                    ? 'text-white bg-white/[0.14] font-semibold'
+                    : 'text-surface-300 hover:text-white hover:bg-white/[0.06]'}`}
         >
             {/* Horizontal connector: from trunk to link edge */}
             <span className={`absolute left-[-12px] top-1/2 -translate-y-1/2 w-3 h-px pointer-events-none
@@ -1277,7 +1279,7 @@ function SidebarSubItem({ item, isActive, isBeforeActive }: {
             />
             <span className="truncate">{item.label}</span>
             {count > 0 && (
-                <span className="ml-auto mr-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold leading-[18px] text-center tabular-nums">
+                <span className="ml-auto mr-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-2xs font-bold leading-[18px] text-center tabular-nums">
                     {count > 99 ? '99+' : count}
                 </span>
             )}
@@ -1323,7 +1325,7 @@ function MobileNavGroup({ group, currentUrl, onClose, isOpen, onToggle }: {
                     <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-7 rounded-r-full bg-brand-500" />
                 )}
                 <i className={`fi ${group.icon} text-base leading-none ${hasActiveItem ? 'text-brand-500' : 'text-surface-400'}`} />
-                <span className="flex-1 text-left text-[11px] font-bold uppercase tracking-[0.12em]">
+                <span className="flex-1 text-left text-caption font-bold uppercase tracking-[0.12em]">
                     {group.label}
                 </span>
                 <i className={`fi fi-rr-angle-small-right text-base leading-none transition-transform duration-300 ease-out
@@ -1511,7 +1513,7 @@ function MobileDrawer({ open, onClose, auth, currentCenter, currentUrl, unreadCo
                             <p className="text-white font-bold text-base truncate">{userName}</p>
                             <p className="text-surface-400 text-xs truncate">{userEmail}</p>
                             {currentCenter && (
-                                <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-white/10 rounded-md text-[10px] text-brand-300 font-semibold">
+                                <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-white/10 rounded-md text-2xs text-brand-300 font-semibold">
                                     <i className="fi fi-rr-building leading-none" />
                                     {currentCenter.name}
                                 </span>
@@ -1522,15 +1524,15 @@ function MobileDrawer({ open, onClose, auth, currentCenter, currentUrl, unreadCo
                     <div className="flex gap-4 mt-4 pt-3 border-t border-white/10">
                         <Link href="/notifications" onClick={onClose} className="text-center flex-1">
                             <div className="text-white font-bold text-sm">{unreadCount}</div>
-                            <div className="text-surface-400 text-[10px] uppercase tracking-wider">Alerts</div>
+                            <div className="text-surface-400 text-2xs uppercase tracking-wider">Alerts</div>
                         </Link>
                         <Link href="/work-orders" onClick={onClose} className="text-center flex-1">
                             <div className="text-white font-bold text-sm"><i className="fi fi-rr-tools leading-none" /></div>
-                            <div className="text-surface-400 text-[10px] uppercase tracking-wider">Orders</div>
+                            <div className="text-surface-400 text-2xs uppercase tracking-wider">Orders</div>
                         </Link>
                         <Link href="/profile" onClick={onClose} className="text-center flex-1">
                             <div className="text-white font-bold text-sm"><i className="fi fi-rr-settings leading-none" /></div>
-                            <div className="text-surface-400 text-[10px] uppercase tracking-wider">Profile</div>
+                            <div className="text-surface-400 text-2xs uppercase tracking-wider">Profile</div>
                         </Link>
                     </div>
                 </div>
@@ -1539,7 +1541,7 @@ function MobileDrawer({ open, onClose, auth, currentCenter, currentUrl, unreadCo
                 <nav className="flex-1 overflow-y-auto py-3">
                     {/* GENERAL section — always visible */}
                     <div className="px-5 pb-2">
-                        <span className="text-[10px] font-bold text-surface-400 uppercase tracking-[0.15em]">
+                        <span className="text-2xs font-bold text-surface-400 uppercase tracking-[0.15em]">
                             General
                         </span>
                     </div>
@@ -1606,7 +1608,7 @@ function BottomTab({ item, currentUrl }: { item: NavItem; currentUrl: string }) 
                 <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-brand-500" />
             )}
             <i className={`fi ${isActive ? 'fi-sr' : 'fi-rr'}-${item.icon.replace('fi-rr-', '')} text-xl leading-none`} />
-            <span className="text-[10px] font-semibold">{item.label}</span>
+            <span className="text-2xs font-semibold">{item.label}</span>
         </Link>
     );
 }

@@ -93,8 +93,8 @@ export default function Contact({ offices, bitac, links }: Props) {
                         <aside className="lg:col-span-4 lg:sticky lg:top-24">
                             <div className="rounded-3xl border border-surface-200 bg-surface-50/70 p-2">
                                 <div className="px-3 pt-3 pb-2 flex items-center justify-between">
-                                    <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-surface-600">Our offices</span>
-                                    <span className="text-[11px] font-bold text-surface-400 tabular-nums">{offices.length}</span>
+                                    <span className="text-caption uppercase tracking-[0.2em] font-bold text-surface-600">Our offices</span>
+                                    <span className="text-caption font-bold text-surface-400 tabular-nums">{offices.length}</span>
                                 </div>
                                 <div className="space-y-1">
                                     {offices.map((o) => {
@@ -125,7 +125,7 @@ export default function Contact({ offices, bitac, links }: Props) {
                                                             {o.name}
                                                         </span>
                                                         {o.is_head_office && (
-                                                            <span className="shrink-0 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
+                                                            <span className="shrink-0 text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
                                                                 HQ
                                                             </span>
                                                         )}
@@ -148,7 +148,7 @@ export default function Contact({ offices, bitac, links }: Props) {
                             {headOffice && (
                                 <div className="mt-4 rounded-3xl bg-ink-900 bg-blueprint text-white p-6 relative overflow-hidden">
                                     <div className="relative">
-                                        <div className="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-300">Not sure which centre?</div>
+                                        <div className="text-caption uppercase tracking-[0.2em] font-bold text-amber-300">Not sure which centre?</div>
                                         <p className="text-sm text-white/90 mt-2 leading-relaxed">
                                             Write to the head office — your enquiry will reach the centre that can take the job.
                                         </p>
@@ -184,7 +184,7 @@ export default function Contact({ offices, bitac, links }: Props) {
                                             <div className="flex items-center gap-2">
                                                 <h2 className="text-lg font-bold text-surface-900 truncate">{office.name}</h2>
                                                 {office.is_head_office && (
-                                                    <span className="shrink-0 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
+                                                    <span className="shrink-0 text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
                                                         Head office
                                                     </span>
                                                 )}
@@ -311,7 +311,7 @@ function InfoRow({ icon, label, className = '', children }: {
                 <i className={`fi ${icon} text-sm leading-none`} />
             </span>
             <div className="min-w-0">
-                <dt className="text-[11px] uppercase tracking-[0.14em] font-bold text-surface-500">{label}</dt>
+                <dt className="text-caption uppercase tracking-[0.14em] font-bold text-surface-500">{label}</dt>
                 <dd className="text-[15px] text-surface-900 mt-0.5 leading-relaxed">{children}</dd>
             </div>
         </div>

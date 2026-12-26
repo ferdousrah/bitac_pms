@@ -99,16 +99,16 @@ export default function WorkOrderIndex({ workOrders, filters, statusList, can = 
                                                 <td>
                                                     <Link href={`/work-orders/${wo.id}`}>
                                                         <div className="flex items-center gap-1.5">
-                                                            <span className="font-mono text-sm font-bold text-brand-600 group-hover:underline">{wo.job_number ?? wo.wo_number}</span>
+                                                            <span className="font-mono text-sm font-bold text-brand-600 whitespace-nowrap group-hover:underline">{wo.job_number ?? wo.wo_number}</span>
                                                             <JobTypeBadge type={wo.job_type} size="xs" onlyRnd />
                                                         </div>
                                                     </Link>
                                                 </td>
                                                 <td>
-                                                    <div className="flex items-center gap-1.5 max-w-[280px]">
-                                                        <span className="font-semibold text-surface-900 text-sm truncate" title={wo.customer}>{wo.customer}</span>
+                                                    <div className="flex flex-col items-start gap-1 max-w-[230px]">
+                                                        <span className="font-semibold text-surface-900 text-sm truncate max-w-full" title={wo.customer}>{wo.customer}</span>
                                                         {wo.job_category && (
-                                                            <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-[9px] font-semibold uppercase tracking-wide">
+                                                            <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-2xs font-semibold uppercase tracking-wide">
                                                                 {wo.job_category}
                                                             </span>
                                                         )}
@@ -124,17 +124,17 @@ export default function WorkOrderIndex({ workOrders, filters, statusList, can = 
                                                                     background: wo.progress_pct >= 100 ? '#10b981' : wo.progress_pct >= 50 ? '#f59e0b' : '#94a3b8',
                                                                 }} />
                                                             </div>
-                                                            <span className="text-[10px] font-bold tabular-nums text-surface-600 w-8">{wo.progress_pct}%</span>
+                                                            <span className="text-2xs font-bold tabular-nums text-surface-600 w-8">{wo.progress_pct}%</span>
                                                         </div>
-                                                    ) : <span className="text-[10px] text-surface-300">—</span>}
+                                                    ) : <span className="text-2xs text-surface-300">—</span>}
                                                 </td>
                                                 <td>
-                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${st.badge}`}>
-                                                        <i className={`fi ${st.icon} text-[10px] leading-none`} /> {wo.status_label}
+                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap ${st.badge}`}>
+                                                        <i className={`fi ${st.icon} text-2xs leading-none`} /> {wo.status_label}
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border ${PRIORITY[wo.priority] ?? PRIORITY.normal}`}>
+                                                    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-semibold border ${PRIORITY[wo.priority] ?? PRIORITY.normal}`}>
                                                         {wo.priority}
                                                     </span>
                                                 </td>
@@ -179,19 +179,19 @@ export default function WorkOrderIndex({ workOrders, filters, statusList, can = 
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-1.5 flex-wrap">
-                                                <span className="font-mono text-sm font-bold text-brand-600">{wo.job_number ?? wo.wo_number}</span>
+                                                <span className="font-mono text-sm font-bold text-brand-600 whitespace-nowrap">{wo.job_number ?? wo.wo_number}</span>
                                                 <JobTypeBadge type={wo.job_type} size="xs" onlyRnd />
                                             </div>
                                             <div className="font-semibold text-surface-900 text-sm mt-0.5">{wo.customer}</div>
                                         </div>
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border shrink-0 ${st.badge}`}>
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold border shrink-0 ${st.badge}`}>
                                             <i className={`fi ${st.icon} leading-none`} /> {wo.status_label}
                                         </span>
                                     </div>
-                                    <div className="flex items-center justify-between text-[10px] text-surface-400 pt-2 border-t border-surface-100">
+                                    <div className="flex items-center justify-between text-2xs text-surface-400 pt-2 border-t border-surface-100">
                                         <div className="flex items-center gap-3">
                                             <span>Qty: <strong className="text-surface-700">{wo.quantity}</strong></span>
-                                            <span className={`px-1.5 py-0.5 rounded text-[9px] font-semibold border ${PRIORITY[wo.priority] ?? PRIORITY.normal}`}>{wo.priority}</span>
+                                            <span className={`px-1.5 py-0.5 rounded text-2xs font-semibold border ${PRIORITY[wo.priority] ?? PRIORITY.normal}`}>{wo.priority}</span>
                                         </div>
                                         {wo.due_date && <span className={wo.is_overdue ? 'text-red-600 font-semibold' : ''}>{wo.due_date}</span>}
                                     </div>

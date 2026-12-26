@@ -55,7 +55,7 @@ export default function ConsultancyRequestShow({ cr, assignableUsers }: any) {
             <div className="max-w-4xl space-y-6 animate-fade-in">
 
                 <Link href="/ied/consultancy-requests" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> All Requests
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> All Requests
                 </Link>
 
                 {/* Header card */}
@@ -67,10 +67,10 @@ export default function ConsultancyRequestShow({ cr, assignableUsers }: any) {
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-mono text-base font-bold text-indigo-600">{cr.request_number}</span>
-                                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${STATUS_BADGE[cr.status]}`}>
+                                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border ${STATUS_BADGE[cr.status]}`}>
                                     {cr.status}
                                 </span>
-                                <span className="inline-flex px-1.5 py-0.5 rounded-md bg-surface-100 text-surface-700 text-[9px] font-bold uppercase tracking-wider">
+                                <span className="inline-flex px-1.5 py-0.5 rounded-md bg-surface-100 text-surface-700 text-2xs font-bold uppercase tracking-wider">
                                     {TYPE_LABEL[cr.requester_type] ?? cr.requester_type}
                                 </span>
                             </div>
@@ -100,7 +100,7 @@ export default function ConsultancyRequestShow({ cr, assignableUsers }: any) {
                         {cr.attachment_url && (
                             <a href={`/ied/consultancy-requests/${cr.id}/attachment`}
                                 className="inline-flex items-center gap-1 mt-3 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100">
-                                <i className="fi fi-rr-paperclip text-[10px] leading-none" /> Download attachment
+                                <i className="fi fi-rr-paperclip text-2xs leading-none" /> Download attachment
                             </a>
                         )}
                     </div>
@@ -248,7 +248,7 @@ export default function ConsultancyRequestShow({ cr, assignableUsers }: any) {
 function Field({ label, value, className = '' }: any) {
     return (
         <div className={className}>
-            <dt className="text-[10px] font-bold text-surface-400 uppercase tracking-wider">{label}</dt>
+            <dt className="text-2xs font-bold text-surface-400 uppercase tracking-wider">{label}</dt>
             <dd className="text-sm text-surface-900 mt-0.5 break-words">{value}</dd>
         </div>
     );

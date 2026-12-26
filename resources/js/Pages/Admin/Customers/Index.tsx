@@ -57,7 +57,7 @@ export default function CustomersIndex({ customers }: any) {
                                             <td className="text-surface-600">{c.phone ?? '—'}</td>
                                             <td>
                                                 <span className={c.is_active ? 'badge badge-green' : 'badge badge-red'}>
-                                                    <i className={`fi fi-sr-${c.is_active ? 'check-circle' : 'cross-circle'} mr-1 text-[10px]`} />
+                                                    <i className={`fi fi-sr-${c.is_active ? 'check-circle' : 'cross-circle'} mr-1 text-2xs`} />
                                                     {c.is_active ? 'Active' : 'Inactive'}
                                                 </span>
                                             </td>

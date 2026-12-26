@@ -56,7 +56,7 @@ export default function News({ posts, bitac, links }: Props) {
                         })}
                     </div>
                     <div className="relative w-full sm:w-64">
-                        <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                        <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                         <input
                             value={q}
                             onChange={(e) => setQ(e.target.value)}

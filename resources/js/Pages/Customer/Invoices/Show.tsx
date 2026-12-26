@@ -77,7 +77,7 @@ export default function CustomerInvoiceShow({ invoice, ledger, payments = [] }: 
                             <i className="fi fi-rr-badge-check text-base leading-none" />
                             <span className="text-sm font-bold uppercase tracking-wider">Payment Received</span>
                         </div>
-                        <span className="text-[11px] text-white/90">{invoice.paid_at}</span>
+                        <span className="text-caption text-white/90">{invoice.paid_at}</span>
                     </div>
                     <div className="card-body grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-3 text-sm">
                         <div>
@@ -157,7 +157,7 @@ export default function CustomerInvoiceShow({ invoice, ledger, payments = [] }: 
                                 ['Outstanding', ledger?.due ?? 0, Number(ledger?.due ?? 0) > 0.01 ? 'text-rose-700' : 'text-emerald-700'],
                             ].map(([label, value, tone]) => (
                                 <div key={label as string} className="rounded-xl border border-surface-200 p-3">
-                                    <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label as string}</p>
+                                    <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label as string}</p>
                                     <p className={`text-sm font-bold font-mono mt-1 ${tone}`}>{fmtBDT(value as any)}</p>
                                 </div>
                             ))}
@@ -171,11 +171,11 @@ export default function CustomerInvoiceShow({ invoice, ledger, payments = [] }: 
                                             <div className="min-w-0">
                                                 <p className="text-sm font-semibold text-surface-900">
                                                     {p.paid_on ?? '—'}
-                                                    <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded border font-bold bg-surface-100 text-surface-600 border-surface-200">
+                                                    <span className="ml-2 text-2xs px-1.5 py-0.5 rounded border font-bold bg-surface-100 text-surface-600 border-surface-200">
                                                         {p.kind_label}
                                                     </span>
                                                 </p>
-                                                <p className="text-[11px] text-surface-500 mt-0.5">
+                                                <p className="text-caption text-surface-500 mt-0.5">
                                                     {p.method ?? ''}{p.reference ? ` · ${p.reference}` : ''}
                                                 </p>
                                             </div>
@@ -184,7 +184,7 @@ export default function CustomerInvoiceShow({ invoice, ledger, payments = [] }: 
                                         {p.deductions.length > 0 && (
                                             <div className="mt-1.5 rounded-lg bg-surface-50 border border-surface-100 divide-y divide-surface-100">
                                                 {p.deductions.map((d: any, i: number) => (
-                                                    <div key={i} className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                                                    <div key={i} className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-caption">
                                                         <span className="text-surface-600">
                                                             {d.type}
                                                             {d.is_recoverable && (

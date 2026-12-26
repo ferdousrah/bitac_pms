@@ -37,23 +37,23 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="card"><div className="card-body">
-                        <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">To review</p>
+                        <p className="text-caption uppercase tracking-wider font-bold text-surface-400">To review</p>
                         <p className="text-2xl font-bold text-surface-900 mt-1">{stats?.waiting ?? 0}</p>
                     </div></div>
                     <div className="card"><div className="card-body">
-                        <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">To release</p>
+                        <p className="text-caption uppercase tracking-wider font-bold text-surface-400">To release</p>
                         <p className={`text-2xl font-bold mt-1 ${stats?.releases ? 'text-indigo-600' : 'text-surface-900'}`}>
                             {stats?.releases ?? 0}
                         </p>
                     </div></div>
                     <div className="card"><div className="card-body">
-                        <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">Challans to sign</p>
+                        <p className="text-caption uppercase tracking-wider font-bold text-surface-400">Challans to sign</p>
                         <p className={`text-2xl font-bold mt-1 ${stats?.challans ? 'text-emerald-600' : 'text-surface-900'}`}>
                             {stats?.challans ?? 0}
                         </p>
                     </div></div>
                     <div className="card"><div className="card-body">
-                        <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">Waiting 2+ days</p>
+                        <p className="text-caption uppercase tracking-wider font-bold text-surface-400">Waiting 2+ days</p>
                         <p className={`text-2xl font-bold mt-1 ${stats?.overdue ? 'text-amber-600' : 'text-surface-900'}`}>
                             {stats?.overdue ?? 0}
                         </p>
@@ -73,7 +73,7 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-purple-900 leading-tight">Material requisitions to approve</h3>
-                                    <p className="text-[11px] text-purple-700/70 leading-tight mt-0.5">
+                                    <p className="text-caption text-purple-700/70 leading-tight mt-0.5">
                                         Checked by the Assistant Engineer — your signature goes on as Approved By, then the store can issue.
                                     </p>
                                 </div>
@@ -119,7 +119,7 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-indigo-900 leading-tight">Waiting to be released</h3>
-                                    <p className="text-[11px] text-indigo-700/70 leading-tight mt-0.5">
+                                    <p className="text-caption text-indigo-700/70 leading-tight mt-0.5">
                                         Planned by the সহকারী প্রকৌশলী — your approval opens the shop floor.
                                     </p>
                                 </div>
@@ -131,7 +131,7 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                         <div className="p-0 overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2 w-40">Work Order</th>
                                         <th className="text-left px-3 py-2">Customer</th>
                                         <th className="text-left px-3 py-2">Routing</th>
@@ -147,11 +147,11 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                                                     className="font-mono text-xs font-bold text-brand-600 hover:underline">
                                                     {r.wo_number}
                                                 </Link>
-                                                {r.job_number && <p className="text-[11px] text-surface-400">Job #{r.job_number}</p>}
+                                                {r.job_number && <p className="text-caption text-surface-400">Job #{r.job_number}</p>}
                                             </td>
                                             <td className="px-3 py-2.5">
                                                 <span className="font-semibold text-surface-900">{r.customer ?? '—'}</span>
-                                                <p className="text-[11px] text-surface-400">
+                                                <p className="text-caption text-surface-400">
                                                     {r.quantity} pc{r.quantity !== 1 ? 's' : ''} · {r.item_count} item{r.item_count !== 1 ? 's' : ''}
                                                 </p>
                                             </td>
@@ -161,7 +161,7 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                                             <td className="px-3 py-2.5 text-xs text-surface-500">
                                                 {r.requested_at ?? '—'}
                                                 {(r.waiting_days ?? 0) >= 2 && (
-                                                    <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded border font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                                                    <span className="ml-1.5 text-2xs px-1.5 py-0.5 rounded border font-semibold bg-amber-50 text-amber-700 border-amber-200">
                                                         {r.waiting_days}d
                                                     </span>
                                                 )}
@@ -199,7 +199,7 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                         ) : (
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2 w-40">Work Order</th>
                                         <th className="text-left px-3 py-2">Customer</th>
                                         <th className="text-right px-3 py-2 w-24">Qty</th>
@@ -218,14 +218,14 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                                                     {job.wo_number}
                                                 </Link>
                                                 {job.priority && job.priority !== 'normal' && (
-                                                    <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded border font-semibold uppercase bg-red-50 text-red-700 border-red-200">
+                                                    <span className="ml-1.5 text-2xs px-1.5 py-0.5 rounded border font-semibold uppercase bg-red-50 text-red-700 border-red-200">
                                                         {job.priority}
                                                     </span>
                                                 )}
                                             </td>
                                             <td className="px-3 py-2.5">
                                                 <span className="font-semibold text-surface-900">{job.customer ?? '—'}</span>
-                                                <p className="text-[11px] text-surface-400">
+                                                <p className="text-caption text-surface-400">
                                                     {job.item_count} item{job.item_count !== 1 ? 's' : ''}
                                                     {job.customer_po_no ? ` · PO ${job.customer_po_no}` : ''}
                                                 </p>
@@ -238,7 +238,7 @@ export default function PcdInbox({ jobs = [], releases = [], challans = [], requ
                                             <td className="px-3 py-2.5 text-xs text-surface-500">
                                                 {job.handed_over_at ?? '—'}
                                                 {(job.waiting_days ?? 0) >= 2 && (
-                                                    <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded border font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                                                    <span className="ml-1.5 text-2xs px-1.5 py-0.5 rounded border font-semibold bg-amber-50 text-amber-700 border-amber-200">
                                                         {job.waiting_days}d
                                                     </span>
                                                 )}

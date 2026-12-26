@@ -46,7 +46,7 @@ export default function JobCosting({ job }: any) {
                 <div className="card">
                     <div className="card-body flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                         <div className="min-w-0">
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-1">
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-1">
                                 Job Costing · RFQ #{job.rfq_id}
                             </div>
                             <h2 className="text-lg font-bold text-surface-900">{job.job_description}</h2>
@@ -82,23 +82,23 @@ export default function JobCosting({ job }: any) {
                     {/* Totals strip */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-surface-100 border-t border-surface-100">
                         <div className="px-5 py-3.5">
-                            <div className="text-[10px] uppercase tracking-wider font-semibold text-surface-500">Job total</div>
+                            <div className="text-2xs uppercase tracking-wider font-semibold text-surface-500">Job total</div>
                             <div className="text-2xl font-bold text-surface-900 tabular-nums">{fmt(job.job_total)}</div>
-                            <div className="text-[11px] text-surface-400">incl. VAT &amp; Tax · goes to the quotation</div>
+                            <div className="text-caption text-surface-400">incl. VAT &amp; Tax · goes to the quotation</div>
                         </div>
                         <div className="px-5 py-3.5">
-                            <div className="text-[10px] uppercase tracking-wider font-semibold text-surface-500">Per {job.job_unit}</div>
+                            <div className="text-2xs uppercase tracking-wider font-semibold text-surface-500">Per {job.job_unit}</div>
                             <div className="text-2xl font-bold text-surface-900 tabular-nums">{fmt(job.per_job_unit)}</div>
-                            <div className="text-[11px] text-surface-400">
+                            <div className="text-caption text-surface-400">
                                 {job.parts_per_unit ? `sum of parts · × ${job.job_quantity} = job total` : `job total ÷ ${job.job_quantity}`}
                             </div>
                         </div>
                         <div className="px-5 py-3.5">
-                            <div className="text-[10px] uppercase tracking-wider font-semibold text-surface-500">Net production cost</div>
+                            <div className="text-2xs uppercase tracking-wider font-semibold text-surface-500">Net production cost</div>
                             <div className="text-2xl font-bold text-surface-900 tabular-nums">
                                 {fmt(t.material + t.machining + t.surface + t.other)}
                             </div>
-                            <div className="text-[11px] text-surface-400">material + machining + surface + other</div>
+                            <div className="text-caption text-surface-400">material + machining + surface + other</div>
                         </div>
                     </div>
                 </div>
@@ -128,7 +128,7 @@ export default function JobCosting({ job }: any) {
                         ) : (
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-[10px] uppercase tracking-wider text-surface-500 font-bold border-b border-surface-100 bg-surface-50/80">
+                                    <tr className="text-2xs uppercase tracking-wider text-surface-500 font-bold border-b border-surface-100 bg-surface-50/80">
                                         <th className="text-left px-4 py-2.5">Part</th>
                                         <th className="text-right px-3 py-2.5">Qty</th>
                                         <th className="text-right px-3 py-2.5">Material</th>
@@ -152,7 +152,7 @@ export default function JobCosting({ job }: any) {
                                                     onClick={() => r.estimate && toggle(i)}>
                                                     <td className="px-4 py-3 align-top">
                                                         <div className="flex items-start gap-2">
-                                                            <span className="shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                                            <span className="shrink-0 font-mono text-2xs font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
                                                                 {r.part_no}
                                                             </span>
                                                             <div className="min-w-0">
@@ -161,17 +161,17 @@ export default function JobCosting({ job }: any) {
                                                                     <div className="flex flex-wrap items-center gap-1.5 mt-1">
                                                                         <Link href={`/cost-estimates/${r.estimate.id}`}
                                                                             onClick={(e) => e.stopPropagation()}
-                                                                            className="font-mono text-[10px] font-bold text-brand-600 hover:underline">
+                                                                            className="font-mono text-2xs font-bold text-brand-600 hover:underline">
                                                                             {r.estimate.estimate_no}
                                                                         </Link>
-                                                                        <span className={`text-[9px] px-1.5 py-0.5 rounded border font-semibold ${ap.cls}`}>{ap.label}</span>
-                                                                        <span className="text-[10px] text-surface-400">group {r.estimate.pricing_group}</span>
+                                                                        <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold ${ap.cls}`}>{ap.label}</span>
+                                                                        <span className="text-2xs text-surface-400">group {r.estimate.pricing_group}</span>
                                                                     </div>
                                                                 ) : (
                                                                     r.part_id && (
                                                                         <Link href={`/cost-estimates/create?rfq_item_part_id=${r.part_id}`}
-                                                                            className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-semibold hover:bg-brand-100">
-                                                                            <i className="fi fi-rr-plus text-[9px] leading-none" /> Estimate this part
+                                                                            className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-2xs font-semibold hover:bg-brand-100">
+                                                                            <i className="fi fi-rr-plus text-2xs leading-none" /> Estimate this part
                                                                         </Link>
                                                                     )
                                                                 )}
@@ -206,7 +206,7 @@ export default function JobCosting({ job }: any) {
                                                         <td colSpan={11} className="px-4 py-3">
                                                             <table className="w-full text-xs">
                                                                 <thead>
-                                                                    <tr className="text-[10px] uppercase tracking-wider text-surface-400">
+                                                                    <tr className="text-2xs uppercase tracking-wider text-surface-400">
                                                                         <th className="text-left py-1 w-24">Section</th>
                                                                         <th className="text-left py-1">Description</th>
                                                                         <th className="text-right py-1 w-24">Qty</th>

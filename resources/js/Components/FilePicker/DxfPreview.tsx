@@ -151,7 +151,7 @@ export default function DxfPreview({ url, filename = 'drawing.dxf', className = 
 
             {/* DXF badge */}
             {!loading && !error && (
-                <div className="absolute top-2 left-2 px-2 py-1 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+                <div className="absolute top-2 left-2 px-2 py-1 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-700 text-2xs font-bold uppercase tracking-wider">
                     DXF Preview
                 </div>
             )}
@@ -187,7 +187,7 @@ export function DwgUnsupportedCard({
                 <div className="flex items-center gap-2 px-3 py-2 border-b border-surface-100 bg-amber-50/50">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                     <span className="text-xs font-bold text-amber-700">DWG Preview (converted server-side)</span>
-                    <a href={url} download={filename} className="ml-auto text-[10px] text-surface-500 hover:text-surface-900 flex items-center gap-1">
+                    <a href={url} download={filename} className="ml-auto text-2xs text-surface-500 hover:text-surface-900 flex items-center gap-1">
                         <Download className="w-3 h-3" /> Download original DWG
                     </a>
                 </div>

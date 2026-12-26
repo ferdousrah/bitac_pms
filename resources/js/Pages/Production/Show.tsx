@@ -290,12 +290,12 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                         </span>
                                         {wos.weight_pct > 0 && (
                                             <span className="badge badge-violet" title="This shop's share of the whole job, and how much of it is done">
-                                                <i className="fi fi-rr-chart-pie-alt text-[9px]" /> {wos.weight_pct.toFixed(2)}% of job · {wos.section_progress}% done
+                                                <i className="fi fi-rr-chart-pie-alt text-2xs" /> {wos.weight_pct.toFixed(2)}% of job · {wos.section_progress}% done
                                             </span>
                                         )}
                                         {scopedSub && (
                                             <span className="badge badge-violet" title="You're viewing only this sub-section's work">
-                                                <i className="fi fi-rr-corner-down-right text-[9px]" /> {scopedSub.name}
+                                                <i className="fi fi-rr-corner-down-right text-2xs" /> {scopedSub.name}
                                             </span>
                                         )}
                                     </div>
@@ -310,31 +310,31 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
 
                                     {/* Partial-forward flow ledger */}
                                     {wos.target_qty > 0 && (
-                                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-caption">
                                             {wos.received_qty !== null && (
                                                 <span className="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100">
-                                                    <i className="fi fi-rr-inbox-in text-[9px]" /> Received {nf(wos.received_qty)} / {nf(wos.target_qty)}
+                                                    <i className="fi fi-rr-inbox-in text-2xs" /> Received {nf(wos.received_qty)} / {nf(wos.target_qty)}
                                                 </span>
                                             )}
                                             <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
-                                                <i className="fi fi-rr-box-check text-[9px]" /> Completed here {nf(wos.output_qty)}
+                                                <i className="fi fi-rr-box-check text-2xs" /> Completed here {nf(wos.output_qty)}
                                             </span>
                                             {wos.forwarded_qty > 0 && (
                                                 <span className="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-100">
-                                                    <i className="fi fi-rr-paper-plane text-[9px]" /> Transferred {nf(wos.forwarded_qty)}
+                                                    <i className="fi fi-rr-paper-plane text-2xs" /> Transferred {nf(wos.forwarded_qty)}
                                                 </span>
                                             )}
                                             {wos.forwardable_qty > 0 && (
                                                 <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-100">
-                                                    <i className="fi fi-rr-time-forward text-[9px]" /> Ready to transfer {nf(wos.forwardable_qty)}
+                                                    <i className="fi fi-rr-time-forward text-2xs" /> Ready to transfer {nf(wos.forwardable_qty)}
                                                 </span>
                                             )}
                                         </div>
                                     )}
                                     {/* Why pieces can't move yet — a lagging operation in this section */}
                                     {stuckQty > 0 && laggingOps.length > 0 && (
-                                        <div className="mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-2.5 py-1.5">
-                                            <i className="fi fi-rr-info text-[10px]" /> {nf(stuckQty)} pcs done on some operations can't be transferred yet —
+                                        <div className="mt-2 text-caption text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-2.5 py-1.5">
+                                            <i className="fi fi-rr-info text-2xs" /> {nf(stuckQty)} pcs done on some operations can't be transferred yet —
                                             a piece must clear <b>every</b> operation here first. Finish: <b>{laggingOps.join(', ')}</b>.
                                         </div>
                                     )}
@@ -347,8 +347,8 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                     {/* When scoped, remind the operator that other items also need
                                         to be closed at this section before the WHOLE section forwards. */}
                                     {scoped_item && siblings_count > 0 && (
-                                        <p className="text-[11px] text-surface-500 mt-1.5">
-                                            <i className="fi fi-rr-info text-[10px] mr-1" />
+                                        <p className="text-caption text-surface-500 mt-1.5">
+                                            <i className="fi fi-rr-info text-2xs mr-1" />
                                             {siblings_count} other item{siblings_count > 1 ? 's' : ''} at this section also need to be closed before the section can be forwarded.
                                         </p>
                                     )}
@@ -366,7 +366,7 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                             <div className="flex-1 min-w-0">
                                 <div className="text-sm font-bold text-orange-900">Flagged as a bottleneck · {wos.bottleneck.at}</div>
                                 <div className="text-sm text-orange-800 mt-0.5">{wos.bottleneck.reason}</div>
-                                <div className="text-[11px] text-orange-600 mt-1">PCD has been notified — they can reroute this job so a free section works first.</div>
+                                <div className="text-caption text-orange-600 mt-1">PCD has been notified — they can reroute this job so a free section works first.</div>
                             </div>
                             {canAct && (
                                 <button
@@ -389,7 +389,7 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                 <i className="fi fi-rr-undo-alt text-base leading-none" />
                                 <span className="text-sm font-bold uppercase tracking-wider">Rework Requested</span>
                             </div>
-                            <span className="text-[11px] text-white/80">{rework_context.transferred_at}</span>
+                            <span className="text-caption text-white/80">{rework_context.transferred_at}</span>
                         </div>
                         <div className="card-body space-y-3">
                             <div className="text-sm">
@@ -430,11 +430,11 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                             : 'border-surface-100 bg-white'
                                     }`}>
                                         <div className="flex items-center gap-1.5">
-                                            <span className="text-[10px] font-bold text-surface-400">{r.sequence}.</span>
+                                            <span className="text-2xs font-bold text-surface-400">{r.sequence}.</span>
                                             <span className={`text-xs font-semibold ${r.id === wos.id ? 'text-brand-700' : 'text-surface-800'}`}>{r.section.name}</span>
                                         </div>
-                                        <div className="text-[10px] mt-0.5">
-                                            <span className={`badge ${STATUS_BADGE[r.status] ?? 'badge-slate'} text-[9px]`}>
+                                        <div className="text-2xs mt-0.5">
+                                            <span className={`badge ${STATUS_BADGE[r.status] ?? 'badge-slate'} text-2xs`}>
                                                 {STATUS_LABEL[r.status] ?? r.status}
                                             </span>
                                         </div>
@@ -466,7 +466,7 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                         style={{ width: `${stepProgressPct}%` }}
                                     />
                                 </div>
-                                <div className="text-[10px] text-surface-400 mt-0.5">{stepProgressPct}%</div>
+                                <div className="text-2xs text-surface-400 mt-0.5">{stepProgressPct}%</div>
                             </div>
                         </div>
                         <div className="card-body p-0 divide-y divide-surface-100">
@@ -475,11 +475,11 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                     <div className="px-5 py-2.5 bg-surface-50/70 border-b border-surface-100 flex items-center gap-2 flex-wrap">
                                         {block.item ? (
                                             <>
-                                                <span className="badge badge-amber text-[10px]">Item {block.item.sequence}</span>
+                                                <span className="badge badge-amber text-2xs">Item {block.item.sequence}</span>
                                                 <span className="text-sm font-semibold text-surface-900 truncate">
                                                     {block.item.description ?? '—'}
                                                 </span>
-                                                <span className="text-[11px] text-surface-500">
+                                                <span className="text-caption text-surface-500">
                                                     {(() => {
                                                         const lane = wos.transfer_lanes.find((l) => l.sheet_id === block.sheet_id);
                                                         const got = lane ? lane.received : wos.received_qty;
@@ -499,7 +499,7 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                             <span className="text-sm font-semibold text-surface-700">Shared (WO-level)</span>
                                         )}
                                         {block.sheet_number && (
-                                            <span className="ml-auto text-[10px] font-mono text-surface-400">Sheet {block.sheet_number}</span>
+                                            <span className="ml-auto text-2xs font-mono text-surface-400">Sheet {block.sheet_number}</span>
                                         )}
                                     </div>
                                     {block.steps.map((s) => (
@@ -593,7 +593,7 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                 </button>
                             )}
                             {scopedSub && (
-                                <div className="text-[11px] text-surface-400 text-center px-2 py-1">
+                                <div className="text-caption text-surface-400 text-center px-2 py-1">
                                     Transfers &amp; handoffs are handled by the shop in-charge.
                                 </div>
                             )}
@@ -646,8 +646,8 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                 {docItems.map((block, i) => (
                                     <div key={block.item?.id ?? `doc-${i}`} className="space-y-2">
                                         {docItems.length > 1 && block.item && (
-                                            <div className="flex items-center gap-2 text-[11px] text-surface-600">
-                                                <span className="badge badge-amber text-[10px]">Item {block.item.sequence}</span>
+                                            <div className="flex items-center gap-2 text-caption text-surface-600">
+                                                <span className="badge badge-amber text-2xs">Item {block.item.sequence}</span>
                                                 <span className="truncate">{block.item.description}</span>
                                             </div>
                                         )}
@@ -666,8 +666,8 @@ export default function ProductionShow({ wos, routing, op_items, handoffs, rewor
                                         )}
                                         {block.references && block.references.length > 0 && (
                                             <div>
-                                                <div className="text-[10px] font-semibold text-surface-500 uppercase tracking-wider mb-1.5">
-                                                    <i className="fi fi-rr-paperclip text-[9px]" /> Reference — drawings &amp; samples
+                                                <div className="text-2xs font-semibold text-surface-500 uppercase tracking-wider mb-1.5">
+                                                    <i className="fi fi-rr-paperclip text-2xs" /> Reference — drawings &amp; samples
                                                 </div>
                                                 <div className="flex flex-wrap gap-2">
                                                     {block.references.map((r) => <ReferenceChip key={`${r.kind}-${r.id}`} r={r} />)}
@@ -804,19 +804,19 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-sm font-semibold text-surface-900">{step.operation_name}</span>
-                        <span className={`badge ${sb.cls} text-[10px]`}>
-                            <i className={`fi ${sb.icon} text-[9px]`} /> {sb.label}
+                        <span className={`badge ${sb.cls} text-2xs`}>
+                            <i className={`fi ${sb.icon} text-2xs`} /> {sb.label}
                         </span>
                     </div>
                     <div className="flex items-center gap-3 mt-1 text-xs text-surface-500 flex-wrap">
                         {subSections.length > 0 && canAct ? (
                             <span className="inline-flex items-center gap-1">
-                                <i className="fi fi-rr-corner-down-right text-[10px] text-violet-500" />
+                                <i className="fi fi-rr-corner-down-right text-2xs text-violet-500" />
                                 <select
                                     value={step.sub_section_id ?? ''}
                                     onChange={(e) => assignSub(e.target.value)}
                                     disabled={busy}
-                                    className={`text-[11px] py-0.5 pl-1.5 pr-5 rounded-md border outline-none ${step.sub_section_id ? 'border-violet-200 bg-violet-50 text-violet-700 font-semibold' : 'border-dashed border-surface-300 text-surface-500'}`}
+                                    className={`max-w-[16rem] sm:max-w-none truncate text-caption py-1 pl-2 pr-6 rounded-md border outline-none ${step.sub_section_id ? 'border-violet-200 bg-violet-50 text-violet-700 font-semibold' : 'border-dashed border-surface-300 text-surface-500'}`}
                                     title="Assign this step to a sub-section"
                                 >
                                     <option value="">Assign sub-section…</option>
@@ -826,7 +826,7 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                                 </select>
                             </span>
                         ) : (
-                            step.sub_section && <span className="text-violet-600"><i className="fi fi-rr-corner-down-right text-[10px]" /> {step.sub_section}</span>
+                            step.sub_section && <span className="text-violet-600"><i className="fi fi-rr-corner-down-right text-2xs" /> {step.sub_section}</span>
                         )}
 
                         {/* Who is responsible for THIS operation. Separate from the
@@ -834,12 +834,12 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                             three different names across its operations. */}
                         {assignees.length > 0 && canAct ? (
                             <span className="inline-flex items-center gap-1">
-                                <i className="fi fi-rr-user text-[10px] text-sky-500" />
+                                <i className="fi fi-rr-user text-2xs text-sky-500" />
                                 <select
                                     value={step.assigned_to ?? ''}
                                     onChange={(e) => assignUser(e.target.value)}
                                     disabled={busy}
-                                    className={`text-[11px] py-0.5 pl-1.5 pr-5 rounded-md border outline-none ${step.assigned_to ? 'border-sky-200 bg-sky-50 text-sky-700 font-semibold' : 'border-dashed border-surface-300 text-surface-500'}`}
+                                    className={`max-w-[16rem] sm:max-w-none truncate text-caption py-1 pl-2 pr-6 rounded-md border outline-none ${step.assigned_to ? 'border-sky-200 bg-sky-50 text-sky-700 font-semibold' : 'border-dashed border-surface-300 text-surface-500'}`}
                                     title="Who is responsible for this operation"
                                 >
                                     <option value="">Assign person…</option>
@@ -862,7 +862,7 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                         ) : (
                             step.assigned_to_name && (
                                 <span className="text-sky-600" title={step.assigned_at ? `Assigned ${step.assigned_at}` : undefined}>
-                                    <i className="fi fi-rr-user text-[10px]" /> {step.assigned_to_name}
+                                    <i className="fi fi-rr-user text-2xs" /> {step.assigned_to_name}
                                 </span>
                             )
                         )}
@@ -871,21 +871,21 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                             over — the step stays off that bench's queue. Say so,
                             or picking a sub-section looks like it did nothing. */}
                         {step.sub_section_id && !step.assigned_to && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
-                                <i className="fi fi-rr-hourglass-end text-[9px]" />
+                            <span className="inline-flex items-center gap-1 text-caption text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
+                                <i className="fi fi-rr-hourglass-end text-2xs" />
                                 Not with {step.sub_section ?? 'the sub-section'} yet — assign a person
                             </span>
                         )}
-                        {step.machine && <span><i className="fi fi-rr-settings text-[10px]" /> {step.machine}</span>}
-                        {step.operator && <span><i className="fi fi-rr-user text-[10px]" /> {step.operator}</span>}
-                        {step.estimated_hours > 0 && <span><i className="fi fi-rr-clock text-[10px]" /> est {step.estimated_hours.toFixed(1)}h</span>}
+                        {step.machine && <span><i className="fi fi-rr-settings text-2xs" /> {step.machine}</span>}
+                        {step.operator && <span><i className="fi fi-rr-user text-2xs" /> {step.operator}</span>}
+                        {step.estimated_hours > 0 && <span><i className="fi fi-rr-clock text-2xs" /> est {step.estimated_hours.toFixed(1)}h</span>}
                         {step.actual_hours > 0 && <span className="text-emerald-600">· actual {step.actual_hours.toFixed(2)}h</span>}
                     </div>
 
                     {/* Quantity progress */}
                     {hasQty && (
                         <div className="mt-2">
-                            <div className="flex items-center justify-between text-[11px] mb-1">
+                            <div className="flex items-center justify-between text-caption mb-1">
                                 <span className="text-surface-600">
                                     Completed <span className="font-bold text-surface-900">{fmtQty(step.completed_qty)}</span> / {fmtQty(effTarget)}
                                     {effRemaining > 0 && <span className="text-amber-600"> · {fmtQty(effRemaining)} left</span>}
@@ -912,9 +912,9 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                             <span className="text-xs font-bold text-amber-800 font-mono">
                                 <LiveElapsed startIso={step.started_at_iso} />
                             </span>
-                            <span className="text-[10px] text-amber-700">running</span>
+                            <span className="text-2xs text-amber-700">running</span>
                             {step.started_at && (
-                                <span className="text-[10px] text-amber-600 ml-1">· since {step.started_at}</span>
+                                <span className="text-2xs text-amber-600 ml-1">· since {step.started_at}</span>
                             )}
                         </div>
                     )}
@@ -924,11 +924,11 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                     )}
                     {step.qc_notes && (
                         <div className="text-xs text-rose-700 mt-1 bg-rose-50 border border-rose-100 rounded-lg px-2 py-1">
-                            <i className="fi fi-rr-shield-check text-[10px]" /> QC: {step.qc_notes}
+                            <i className="fi fi-rr-shield-check text-2xs" /> QC: {step.qc_notes}
                         </div>
                     )}
                     {step.completed_at && step.status === 'completed' && (
-                        <div className="text-[10px] text-emerald-700 mt-1">
+                        <div className="text-2xs text-emerald-700 mt-1">
                             Completed {step.completed_at}
                             {(() => {
                                 const el = staticElapsed(step.started_at_iso, step.completed_at_iso);
@@ -942,27 +942,27 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                         <div className="mt-3 p-3 rounded-xl border border-brand-200 bg-brand-50/40 space-y-2">
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                 <div>
-                                    <label className="text-[10px] font-semibold text-surface-500 uppercase">Qty completed *</label>
+                                    <label className="text-2xs font-semibold text-surface-500 uppercase">Qty completed *</label>
                                     <input type="number" min="0" step="any" value={form.qty}
                                         onChange={e => setForm(f => ({ ...f, qty: e.target.value }))}
                                         max={effRemaining || undefined}
                                         className="form-input w-full text-sm py-1.5" placeholder={`max ${fmtQty(effRemaining)}`} />
                                 </div>
                                 <div>
-                                    <label className="text-[10px] font-semibold text-surface-500 uppercase">Date</label>
+                                    <label className="text-2xs font-semibold text-surface-500 uppercase">Date</label>
                                     <input type="date" value={form.log_date}
                                         onChange={e => setForm(f => ({ ...f, log_date: e.target.value }))}
                                         className="form-input w-full text-sm py-1.5" />
                                 </div>
                                 <div>
-                                    <label className="text-[10px] font-semibold text-surface-500 uppercase">Machine <span className="text-surface-400 normal-case font-normal">(optional)</span></label>
+                                    <label className="text-2xs font-semibold text-surface-500 uppercase">Machine <span className="text-surface-400 normal-case font-normal">(optional)</span></label>
                                     <select value={form.machine_id} onChange={e => setForm(f => ({ ...f, machine_id: e.target.value }))} className="form-select w-full text-sm py-1.5">
                                         <option value="">—</option>
                                         {machines.map(m => <option key={m.id} value={m.id}>{m.name}{m.code ? ` (${m.code})` : ''}</option>)}
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="text-[10px] font-semibold text-surface-500 uppercase">Operator <span className="text-surface-400 normal-case font-normal">(optional)</span></label>
+                                    <label className="text-2xs font-semibold text-surface-500 uppercase">Operator <span className="text-surface-400 normal-case font-normal">(optional)</span></label>
                                     <select value={form.operator_id} onChange={e => setForm(f => ({ ...f, operator_id: e.target.value }))} className="form-select w-full text-sm py-1.5">
                                         <option value="">—</option>
                                         {operators.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
@@ -984,7 +984,7 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                     {step.logs.length > 0 && (
                         <div className="mt-2 space-y-1">
                             {step.logs.map(l => (
-                                <div key={l.id} className="flex items-center gap-2 text-[11px] text-surface-600 bg-surface-50 rounded-lg px-2.5 py-1.5">
+                                <div key={l.id} className="flex items-center gap-2 text-caption text-surface-600 bg-surface-50 rounded-lg px-2.5 py-1.5">
                                     <span className="font-mono font-semibold text-surface-800">{fmtQty(l.qty)}</span>
                                     <span className="text-surface-400">pcs ·</span>
                                     <span>{l.log_date}</span>
@@ -994,7 +994,7 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                                     {l.logged_by && <span className="text-surface-300 ml-auto">by {l.logged_by}</span>}
                                     {canAct && (
                                         <button type="button" onClick={() => deleteLog(l.id)} className="text-rose-500 hover:text-rose-700 shrink-0" title="Remove">
-                                            <i className="fi fi-rr-trash text-[10px] leading-none" />
+                                            <i className="fi fi-rr-trash text-2xs leading-none" />
                                         </button>
                                     )}
                                 </div>
@@ -1013,7 +1013,7 @@ function OpStepRow({ step, canAct, machines, operators, subSections, assignees =
                                     <i className="fi fi-rr-plus text-xs" /> Log Output
                                 </button>
                             ) : (
-                                <span className="badge badge-green text-[10px]"><i className="fi fi-rr-check-circle text-[9px]" /> Done</span>
+                                <span className="badge badge-green text-2xs"><i className="fi fi-rr-check-circle text-2xs" /> Done</span>
                             )
                         ) : (
                             <>
@@ -1053,19 +1053,19 @@ function ReferenceChip({ r }: { r: RefFile }) {
                     <img src={r.url} alt={r.filename ?? ''} className="w-12 h-12 rounded-lg object-cover border border-surface-100" />
                 </a>
             ) : (
-                <div className="w-12 h-12 rounded-lg bg-surface-50 border border-surface-100 flex items-center justify-center text-[9px] font-bold text-surface-500 shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-surface-50 border border-surface-100 flex items-center justify-center text-2xs font-bold text-surface-500 shrink-0">
                     {r.extension ?? 'FILE'}
                 </div>
             )}
             <div className="min-w-0">
-                <div className={`text-[10px] font-bold uppercase tracking-wide ${kindColor}`}>{r.kind}</div>
-                <div className="text-[11px] text-surface-700 truncate max-w-[140px]" title={r.filename ?? ''}>{r.filename ?? '—'}</div>
+                <div className={`text-2xs font-bold uppercase tracking-wide ${kindColor}`}>{r.kind}</div>
+                <div className="text-caption text-surface-700 truncate max-w-[140px]" title={r.filename ?? ''}>{r.filename ?? '—'}</div>
                 <div className="flex items-center gap-2 mt-0.5">
-                    <a href={r.url} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-brand-600 hover:text-brand-700">
-                        <i className="fi fi-rr-eye text-[9px]" /> View
+                    <a href={r.url} target="_blank" rel="noreferrer" className="text-2xs font-semibold text-brand-600 hover:text-brand-700">
+                        <i className="fi fi-rr-eye text-2xs" /> View
                     </a>
-                    <a href={r.url} download className="text-[10px] font-semibold text-surface-500 hover:text-surface-700">
-                        <i className="fi fi-rr-download text-[9px]" /> Download
+                    <a href={r.url} download className="text-2xs font-semibold text-surface-500 hover:text-surface-700">
+                        <i className="fi fi-rr-download text-2xs" /> Download
                     </a>
                 </div>
             </div>
@@ -1088,16 +1088,16 @@ function HandoffRow({ h }: { h: Handoff }) {
                 {h.from_section && (
                     <span className="text-xs text-surface-700">
                         {h.from_section.name}
-                        <i className="fi fi-rr-arrow-right text-[10px] text-surface-400 mx-1.5" />
+                        <i className="fi fi-rr-arrow-right text-2xs text-surface-400 mx-1.5" />
                     </span>
                 )}
                 <span className="text-xs font-semibold text-surface-900">{h.to_section.name}</span>
                 {h.qty !== null && (
-                    <span className="badge badge-violet text-[10px]">{Number(h.qty).toLocaleString('en-IN', { maximumFractionDigits: 2 })} pcs</span>
+                    <span className="badge badge-violet text-2xs">{Number(h.qty).toLocaleString('en-IN', { maximumFractionDigits: 2 })} pcs</span>
                 )}
-                <span className="ml-auto text-[11px] text-surface-500">{h.transferred_at}</span>
+                <span className="ml-auto text-caption text-surface-500">{h.transferred_at}</span>
             </div>
-            <div className="text-[11px] text-surface-500 mt-1">
+            <div className="text-caption text-surface-500 mt-1">
                 by {h.transferred_by ?? '—'}
             </div>
             {h.note && (
@@ -1118,12 +1118,12 @@ function FileLink({ file }: { file: HandoffFile }) {
     return (
         <a href={file.url} target="_blank" rel="noreferrer"
             className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-surface-100 hover:border-brand-300">
-            <div className="w-8 h-8 rounded-lg bg-surface-50 text-surface-600 text-[9px] font-bold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-surface-50 text-surface-600 text-2xs font-bold flex items-center justify-center shrink-0">
                 {(file.extension ?? 'FILE').toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
-                <div className="text-[11px] font-semibold text-surface-800 truncate">{file.filename}</div>
-                <div className="text-[10px] text-surface-400">{file.human_size}</div>
+                <div className="text-caption font-semibold text-surface-800 truncate">{file.filename}</div>
+                <div className="text-2xs text-surface-400">{file.human_size}</div>
             </div>
             <i className="fi fi-rr-download text-surface-400 text-xs" />
         </a>
@@ -1230,7 +1230,7 @@ function TransferModal({ wosId, lanes, forwardable, isLast, onClose }: { wosId: 
                             <div className="flex items-center gap-3">
                                 <div className="min-w-0 flex-1">
                                     <div className="text-sm font-semibold text-surface-900 truncate">{l.label}</div>
-                                    <div className="text-[11px] text-surface-500">
+                                    <div className="text-caption text-surface-500">
                                         {l.forwardable > 0
                                             ? <>{nf(l.forwardable)} ready · {nf(l.forwarded)} of {nf(l.target)} already transferred</>
                                             : l.forwarded >= l.target && l.target > 0
@@ -1371,7 +1371,7 @@ function FilesInput({ files, setFiles, label = 'Attachments' }: { files: File[];
             <label className="block border-2 border-dashed border-surface-200 rounded-xl px-4 py-5 text-center cursor-pointer hover:border-brand-300 hover:bg-brand-50/20 transition-colors">
                 <i className="fi fi-rr-cloud-upload text-2xl text-surface-400 leading-none" />
                 <div className="text-sm font-semibold text-surface-700 mt-2">Click to upload</div>
-                <div className="text-[11px] text-surface-400 mt-0.5">PDF, JPG, PNG, DOC, XLS · up to 20 MB each</div>
+                <div className="text-caption text-surface-400 mt-0.5">PDF, JPG, PNG, DOC, XLS · up to 20 MB each</div>
                 <input type="file" multiple onChange={onPick}
                     accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" className="hidden" />
             </label>
@@ -1382,7 +1382,7 @@ function FilesInput({ files, setFiles, label = 'Attachments' }: { files: File[];
                             <div className="flex items-center gap-2 min-w-0">
                                 <i className="fi fi-rr-document text-surface-400 text-sm shrink-0" />
                                 <span className="text-xs font-medium text-surface-700 truncate">{f.name}</span>
-                                <span className="text-[10px] text-surface-400 shrink-0">{(f.size / 1024).toFixed(0)} KB</span>
+                                <span className="text-2xs text-surface-400 shrink-0">{(f.size / 1024).toFixed(0)} KB</span>
                             </div>
                             <button type="button" onClick={() => remove(idx)} className="text-red-500 hover:text-red-700 p-1">
                                 <i className="fi fi-rr-cross-small text-sm leading-none" />

@@ -100,11 +100,11 @@ export default function TargetAchievementCard({ t }: { t: TargetData }) {
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                                 <span className="text-2xl font-bold tabular-nums text-surface-900">{hasTarget ? `${pct}%` : '—'}</span>
-                                <span className="text-[10px] font-semibold uppercase tracking-wider text-surface-400">{hasTarget ? 'of target' : 'no target'}</span>
+                                <span className="text-2xs font-semibold uppercase tracking-wider text-surface-400">{hasTarget ? 'of target' : 'no target'}</span>
                             </div>
                         </div>
                         <div className="min-w-0 space-y-1">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-surface-500">Achieved</div>
+                            <div className="text-2xs font-bold uppercase tracking-wider text-surface-500">Achieved</div>
                             <div className="text-2xl font-bold tabular-nums text-brand-700">{tk(t.achieved)}</div>
                             <div className="text-xs text-surface-500">{t.work_orders} work order{t.work_orders === 1 ? '' : 's'} this year</div>
                         </div>
@@ -133,7 +133,7 @@ export default function TargetAchievementCard({ t }: { t: TargetData }) {
                             {showTarget ? 'Running total against the target' : 'Orders received — each month and to date'}
                         </div>
                         {hasTarget && (
-                            <div className="inline-flex rounded-lg bg-surface-100 p-0.5 text-[11px] font-semibold">
+                            <div className="inline-flex rounded-lg bg-surface-100 p-0.5 text-caption font-semibold">
                                 {([['target', 'Against target'], ['achieved', 'Achieved only']] as const).map(([k, l]) => (
                                     <button key={k} type="button" onClick={() => setView(k)}
                                         className={`px-2.5 py-1 rounded-md transition ${view === k ? 'bg-white text-brand-700 shadow-sm' : 'text-surface-500 hover:text-surface-700'}`}>
@@ -211,9 +211,9 @@ export default function TargetAchievementCard({ t }: { t: TargetData }) {
 function Fig({ label, value, sub, tone = 'text-surface-900' }: { label: string; value: string; sub?: string; tone?: string }) {
     return (
         <div className="rounded-xl border border-surface-200 px-3.5 py-3">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-surface-500">{label}</div>
+            <div className="text-2xs font-bold uppercase tracking-wider text-surface-500">{label}</div>
             <div className={`text-base font-bold tabular-nums mt-1 ${tone}`}>{value}</div>
-            {sub && <div className="text-[10px] text-surface-400 mt-0.5">{sub}</div>}
+            {sub && <div className="text-2xs text-surface-400 mt-0.5">{sub}</div>}
         </div>
     );
 }

@@ -40,16 +40,16 @@ export default function CustomerComplaintShow({ complaint }: any) {
                             <h2 className="text-xl font-bold font-mono text-rose-600 mt-1">{complaint.reference_number}</h2>
                             <p className="text-surface-800 text-base font-semibold mt-2">{complaint.subject}</p>
                             <div className="flex items-center gap-3 mt-2 text-xs text-surface-500 flex-wrap">
-                                <span><i className="fi fi-rr-tag-alt text-[10px]" /> {CATEGORY_LABEL[complaint.category] ?? complaint.category}</span>
-                                <span><i className="fi fi-rr-calendar text-[10px]" /> {complaint.created_at}</span>
+                                <span><i className="fi fi-rr-tag-alt text-2xs" /> {CATEGORY_LABEL[complaint.category] ?? complaint.category}</span>
+                                <span><i className="fi fi-rr-calendar text-2xs" /> {complaint.created_at}</span>
                                 {complaint.work_order && (
                                     <Link href={`/customer/work-orders/${complaint.work_order.id}`} className="text-brand-600 hover:underline">
-                                        <i className="fi fi-rr-briefcase text-[10px]" /> Job #{complaint.work_order.job_number ?? '—'} ({complaint.work_order.wo_number})
+                                        <i className="fi fi-rr-briefcase text-2xs" /> Job #{complaint.work_order.job_number ?? '—'} ({complaint.work_order.wo_number})
                                     </Link>
                                 )}
                                 {complaint.affected_qty != null && complaint.total_qty != null && (
                                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 border border-rose-100 text-rose-700 font-semibold">
-                                        <i className="fi fi-rr-triangle-warning text-[10px]" />
+                                        <i className="fi fi-rr-triangle-warning text-2xs" />
                                         {complaint.affected_qty} of {complaint.total_qty} units defective
                                     </span>
                                 )}
@@ -82,7 +82,7 @@ export default function CustomerComplaintShow({ complaint }: any) {
                             <i className="fi fi-rr-refresh text-base leading-none" />
                             <span className="text-sm font-bold uppercase tracking-wider">Accepted for Rework</span>
                         </div>
-                        <span className="text-[11px] text-white/90">{complaint.accepted_at}</span>
+                        <span className="text-caption text-white/90">{complaint.accepted_at}</span>
                     </div>
                     <div className="card-body space-y-3">
                         <div className="text-sm text-surface-700">
@@ -91,7 +91,7 @@ export default function CustomerComplaintShow({ complaint }: any) {
                         <div className="text-xs">
                             <span className="text-surface-500">NCR Reference:</span>{' '}
                             <span className="font-mono font-semibold text-rose-700">{complaint.ncr.ncr_number}</span>
-                            <span className={`badge ${complaint.ncr.status === 'closed' ? 'badge-green' : 'badge-amber'} ml-2 text-[10px]`}>
+                            <span className={`badge ${complaint.ncr.status === 'closed' ? 'badge-green' : 'badge-amber'} ml-2 text-2xs`}>
                                 {String(complaint.ncr.status).replace(/_/g, ' ')}
                             </span>
                         </div>
@@ -105,7 +105,7 @@ export default function CustomerComplaintShow({ complaint }: any) {
                                                 <span className="font-semibold text-surface-900">{r.section ?? 'Section'}</span>
                                                 <span className="text-surface-500 ml-2 font-mono">{r.rework_number}</span>
                                             </div>
-                                            <span className={`badge ${REWORK_STATUS_BADGE[r.status] ?? 'badge-slate'} text-[9px]`}>
+                                            <span className={`badge ${REWORK_STATUS_BADGE[r.status] ?? 'badge-slate'} text-2xs`}>
                                                 {String(r.status).replace(/_/g, ' ')}
                                             </span>
                                         </div>
@@ -118,7 +118,7 @@ export default function CustomerComplaintShow({ complaint }: any) {
                                 <div className="flex items-center justify-between gap-3 flex-wrap">
                                     <div>
                                         <div className="font-semibold text-amber-900">
-                                            <i className="fi fi-rr-shield-check text-[11px]" /> Sample Return Gate Pass In
+                                            <i className="fi fi-rr-shield-check text-caption" /> Sample Return Gate Pass In
                                         </div>
                                         <div className="text-amber-800 mt-1">
                                             Pass No: <b className="font-mono">{complaint.gate_pass.pass_no}</b> · {String(complaint.gate_pass.status).replace(/_/g, ' ')}
@@ -129,10 +129,10 @@ export default function CustomerComplaintShow({ complaint }: any) {
                                         onClick={() => setShowGatePdf(true)}
                                         className="btn-outline btn-xs border-amber-300 text-amber-800 hover:bg-amber-100"
                                     >
-                                        <i className="fi fi-rr-file-pdf text-[10px]" /> View Gate Pass PDF
+                                        <i className="fi fi-rr-file-pdf text-2xs" /> View Gate Pass PDF
                                     </button>
                                 </div>
-                                <div className="text-amber-700 mt-2 text-[11px]">
+                                <div className="text-amber-700 mt-2 text-caption">
                                     Print the pass and show it at the BITAC gate when bringing back the defective part(s).
                                 </div>
                             </div>
@@ -149,14 +149,14 @@ export default function CustomerComplaintShow({ complaint }: any) {
                             <i className="fi fi-rr-comment-check text-base leading-none" />
                             <span className="text-sm font-bold uppercase tracking-wider">BITAC Response</span>
                         </div>
-                        <span className="text-[11px] text-white/90">{complaint.responded_at}</span>
+                        <span className="text-caption text-white/90">{complaint.responded_at}</span>
                     </div>
                     <div className="card-body space-y-2">
                         <div className="text-sm text-surface-800 whitespace-pre-line leading-relaxed">
                             {complaint.response}
                         </div>
                         {complaint.responded_by && (
-                            <div className="text-[11px] text-surface-500 italic">— {complaint.responded_by}</div>
+                            <div className="text-caption text-surface-500 italic">— {complaint.responded_by}</div>
                         )}
                     </div>
                 </div>

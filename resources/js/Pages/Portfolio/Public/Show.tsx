@@ -70,11 +70,11 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pb-20">
                     <nav className="flex items-center gap-2 text-xs text-white/50 mb-8" aria-label="Breadcrumb">
                         <Link href="/" className="hover:text-white transition-colors">Home</Link>
-                        <i className="fi fi-rr-angle-small-right text-[10px] leading-none" />
+                        <i className="fi fi-rr-angle-small-right text-2xs leading-none" />
                         <Link href="/portfolio/products" className="hover:text-white transition-colors">Products</Link>
                         {project.category && (
                             <>
-                                <i className="fi fi-rr-angle-small-right text-[10px] leading-none" />
+                                <i className="fi fi-rr-angle-small-right text-2xs leading-none" />
                                 <span className="text-white/70">{project.category}</span>
                             </>
                         )}
@@ -83,7 +83,7 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                         <div className="lg:col-span-6">
                             {project.category && (
-                                <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-bold text-amber-300">
+                                <div className="inline-flex items-center gap-2.5 text-caption uppercase tracking-[0.2em] font-bold text-amber-300">
                                     <span className="h-px w-8 bg-amber-400" />{project.category}
                                 </div>
                             )}
@@ -98,7 +98,7 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
                                             <i className={`fi ${icon} text-sm leading-none`} />
                                         </span>
                                         <span>
-                                            <span className="block text-[10px] uppercase tracking-[0.16em] font-bold text-white/45">{label}</span>
+                                            <span className="block text-2xs uppercase tracking-[0.16em] font-bold text-white/60">{label}</span>
                                             <span className="block text-sm font-semibold text-white mt-0.5">{value}</span>
                                         </span>
                                     </div>
@@ -120,7 +120,7 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
                                         <span className="mx-auto w-24 h-24 rounded-3xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
                                             <i className={`fi ${categoryIcon(project.category)} text-4xl text-brand-300 leading-none`} />
                                         </span>
-                                        <div className="text-xs text-white/40 mt-4">Photographs to follow</div>
+                                        <div className="text-xs text-white/60 mt-4">Photographs to follow</div>
                                     </div>
                                 </div>
                             )}
@@ -135,7 +135,7 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
                     <div className="lg:col-span-8 space-y-12">
                         {project.description && (
                             <div>
-                                <h2 className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-bold text-brand-600 mb-5">
+                                <h2 className="flex items-center gap-2.5 text-caption uppercase tracking-[0.2em] font-bold text-brand-600 mb-5">
                                     <span className="h-px w-8 bg-brand-500" /> About this work
                                 </h2>
                                 <Prose text={project.description} className="text-[16px] text-surface-700" />
@@ -144,7 +144,7 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
 
                         {photos.length > 0 && (
                             <div>
-                                <h2 className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-bold text-brand-600 mb-5">
+                                <h2 className="flex items-center gap-2.5 text-caption uppercase tracking-[0.2em] font-bold text-brand-600 mb-5">
                                     <span className="h-px w-8 bg-brand-500" /> Photographs
                                     <span className="text-surface-400 normal-case tracking-normal font-semibold">· {photos.length}</span>
                                 </h2>
@@ -248,7 +248,7 @@ export default function PortfolioPublicShow({ project, related, bitac, links }: 
                         <img src={photos[open].url} alt={photos[open].caption ?? ''} className="max-w-full max-h-[80vh] object-contain rounded-2xl" />
                         <figcaption className="text-center mt-4">
                             {photos[open].caption && <span className="block text-sm text-white/85">{photos[open].caption}</span>}
-                            <span className="block text-xs text-white/45 mt-1 tabular-nums">{open + 1} / {photos.length}</span>
+                            <span className="block text-xs text-white/60 mt-1 tabular-nums">{open + 1} / {photos.length}</span>
                         </figcaption>
                     </figure>
                 </div>

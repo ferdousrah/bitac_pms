@@ -57,10 +57,10 @@ export default function CollapsibleCard({
                             ? <h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">{title}</h3>
                             : title}
                         {!open && summary && (
-                            <span className="text-[11px] text-surface-500 truncate">{summary}</span>
+                            <span className="text-caption text-surface-500 truncate">{summary}</span>
                         )}
                     </div>
-                    <i className={`fi fi-rr-angle-down text-[10px] leading-none text-surface-400 transition-transform shrink-0 ml-1 ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
+                    <i className={`fi fi-rr-angle-down text-2xs leading-none text-surface-400 transition-transform shrink-0 ml-1 ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
                 </button>
                 {headerRight && <div className="shrink-0">{headerRight}</div>}
             </div>

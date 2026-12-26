@@ -213,7 +213,7 @@ export default function MaterialRequisitionForm({ requisition, work_order, work_
 
                         {rfqItems.length > 0 && (
                             <div className="rounded-lg border border-surface-100 bg-surface-50/60 p-3">
-                                <div className="text-[11px] font-semibold uppercase text-surface-500 mb-2">
+                                <div className="text-caption font-semibold uppercase text-surface-500 mb-2">
                                     {selectedWorkOrder?.job_number ? `Job ${selectedWorkOrder.job_number} — ` : ''}what was ordered
                                 </div>
                                 <ul className="space-y-1 text-xs text-surface-700">
@@ -235,7 +235,7 @@ export default function MaterialRequisitionForm({ requisition, work_order, work_
                         <div>
                             <h3 className="text-sm font-bold text-surface-900">Materials</h3>
                             <p className="text-xs text-surface-500 mt-0.5">
-                                Pick from the materials master. <i className="fi fi-rr-scale text-[10px]" /> works out the weight from the size.
+                                Pick from the materials master. <i className="fi fi-rr-scale text-2xs" /> works out the weight from the size.
                             </p>
                         </div>
                         <button type="button" onClick={addRow} className="btn-outline btn-sm shrink-0">

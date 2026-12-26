@@ -88,7 +88,7 @@ export default function NewsForm({ post, kinds }: { post: Post | null; kinds: st
                                     <label className="form-label">Event date</label>
                                     <input type="date" className="form-input" value={form.data.event_date}
                                            onChange={(e) => form.setData('event_date', e.target.value)} />
-                                    <div className="text-[11px] text-surface-400 mt-1">For an event — shown instead of the publish date.</div>
+                                    <div className="text-caption text-surface-400 mt-1">For an event — shown instead of the publish date.</div>
                                 </div>
                                 <div className="form-group">
                                     <label className="form-label">Location</label>
@@ -102,7 +102,7 @@ export default function NewsForm({ post, kinds }: { post: Post | null; kinds: st
                                 <label className="form-label">Short summary</label>
                                 <textarea className="form-textarea" rows={2} value={form.data.excerpt}
                                           onChange={(e) => form.setData('excerpt', e.target.value)} />
-                                <div className="text-[11px] text-surface-400 mt-1">
+                                <div className="text-caption text-surface-400 mt-1">
                                     The line shown on the news list and the home page.
                                 </div>
                                 {form.errors.excerpt && <div className="form-error">{form.errors.excerpt}</div>}
@@ -112,7 +112,7 @@ export default function NewsForm({ post, kinds }: { post: Post | null; kinds: st
                                 <label className="form-label">Full text</label>
                                 <textarea className="form-textarea font-normal" rows={12} value={form.data.body}
                                           onChange={(e) => form.setData('body', e.target.value)} />
-                                <div className="text-[11px] text-surface-400 mt-1">
+                                <div className="text-caption text-surface-400 mt-1">
                                     Plain text — line breaks are kept. HTML is not rendered on the site.
                                 </div>
                                 {form.errors.body && <div className="form-error">{form.errors.body}</div>}
@@ -133,7 +133,7 @@ export default function NewsForm({ post, kinds }: { post: Post | null; kinds: st
                                     <input type="file" accept="image/*"
                                            onChange={(e) => pickCover(e.target.files?.[0] ?? null)}
                                            className="text-sm" />
-                                    <div className="text-[11px] text-surface-400 mt-2">
+                                    <div className="text-caption text-surface-400 mt-2">
                                         Optional. Up to 8 MB. Landscape reads best on the list.
                                     </div>
                                     {form.errors.cover_image && <div className="form-error">{form.errors.cover_image}</div>}
@@ -151,7 +151,7 @@ export default function NewsForm({ post, kinds }: { post: Post | null; kinds: st
                                        className="rounded border-surface-300 text-brand-500 focus:ring-brand-400" />
                                 <span className="text-sm text-surface-700">
                                     Publish on the website
-                                    <span className="block text-[11px] text-surface-400">
+                                    <span className="block text-caption text-surface-400">
                                         Off keeps it a draft — nothing is visible to the public.
                                     </span>
                                 </span>
@@ -161,7 +161,7 @@ export default function NewsForm({ post, kinds }: { post: Post | null; kinds: st
                                     <label className="form-label">Publish date</label>
                                     <input type="date" className="form-input" value={form.data.published_at}
                                            onChange={(e) => form.setData('published_at', e.target.value)} />
-                                    <div className="text-[11px] text-surface-400 mt-1">
+                                    <div className="text-caption text-surface-400 mt-1">
                                         Leave blank for today. A future date holds it back until then.
                                     </div>
                                 </div>

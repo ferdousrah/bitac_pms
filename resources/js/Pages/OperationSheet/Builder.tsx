@@ -486,7 +486,7 @@ export default function OperationSheetBuilder({
                                     className="form-input"
                                     placeholder="e.g. Mfg. of Spur Gear, NT-21 & 16"
                                 />
-                                <p className="text-[11px] text-surface-400 mt-1">
+                                <p className="text-caption text-surface-400 mt-1">
                                     Inherits from the item description. Edit if you want a different title on the printed sheet.
                                 </p>
                                 {errors.job_title && <div className="form-error">{errors.job_title}</div>}
@@ -571,7 +571,7 @@ export default function OperationSheetBuilder({
                                             <h2 className="text-base font-bold text-surface-900 truncate">
                                                 {section.name}
                                             </h2>
-                                            <p className="text-[11px] text-surface-500 font-mono mt-0.5">
+                                            <p className="text-caption text-surface-500 font-mono mt-0.5">
                                                 {section.code}
                                             </p>
                                         </div>
@@ -622,7 +622,7 @@ export default function OperationSheetBuilder({
                                         onClick={() => addStep(section.id)}
                                         className="w-full py-3 border-2 border-dashed border-surface-200 rounded-2xl text-surface-500 hover:border-brand-400 hover:text-brand-600 hover:bg-brand-50/30 text-xs font-medium transition-colors flex items-center justify-center gap-2"
                                     >
-                                        <i className="fi fi-rr-plus text-[10px] leading-none" />
+                                        <i className="fi fi-rr-plus text-2xs leading-none" />
                                         Add Operation in {section.name}
                                     </button>
                                 </div>
@@ -644,7 +644,7 @@ export default function OperationSheetBuilder({
                                         <h2 className="text-base font-bold text-amber-900">
                                             Unassigned operations
                                         </h2>
-                                        <p className="text-[11px] text-amber-700 mt-0.5">
+                                        <p className="text-caption text-amber-700 mt-0.5">
                                             These rows don't match any section in the current WO routing.
                                         </p>
                                     </div>

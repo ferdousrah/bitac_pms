@@ -34,7 +34,7 @@ export default function ServiceDemandCreateEdit({ log, categories }: any) {
             <div className="max-w-3xl space-y-4 animate-fade-in">
 
                 <Link href="/ied/service-demand" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back to log
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back to log
                 </Link>
 
                 <form onSubmit={e => submit(e, false)} className="card overflow-hidden">
@@ -49,7 +49,7 @@ export default function ServiceDemandCreateEdit({ log, categories }: any) {
 
                     {/* Service block */}
                     <div className="card-body border-b border-surface-100 space-y-4">
-                        <h3 className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Service Asked For</h3>
+                        <h3 className="text-2xs uppercase tracking-wider font-bold text-surface-400">Service Asked For</h3>
                         <div className="form-group">
                             <label className="form-label">Service Requested <span className="text-red-500">*</span></label>
                             <input type="text" value={data.requested_service}
@@ -94,7 +94,7 @@ export default function ServiceDemandCreateEdit({ log, categories }: any) {
 
                     {/* Requester block */}
                     <div className="card-body border-b border-surface-100 space-y-4">
-                        <h3 className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Requester <span className="text-surface-300 normal-case">(optional — for walk-in / verbal inquiries leave blank)</span></h3>
+                        <h3 className="text-2xs uppercase tracking-wider font-bold text-surface-400">Requester <span className="text-surface-300 normal-case">(optional — for walk-in / verbal inquiries leave blank)</span></h3>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="form-group">

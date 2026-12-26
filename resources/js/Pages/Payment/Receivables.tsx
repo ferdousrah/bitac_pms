@@ -115,7 +115,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                 <div className="rounded-2xl border border-surface-200 bg-white shadow-sm overflow-hidden">
                     <div className="grid grid-cols-1 lg:grid-cols-12">
                         <div className="lg:col-span-4 p-5 bg-gradient-to-br from-surface-50 via-white to-white lg:border-r border-surface-100">
-                            <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">Total due</p>
+                            <p className="text-caption uppercase tracking-wider font-bold text-surface-400">Total due</p>
                             <p className="text-3xl font-bold text-surface-900 tabular-nums mt-1 leading-none">
                                 {money(due)}
                             </p>
@@ -128,7 +128,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                                     <div className="h-full bg-emerald-500 rounded-full transition-all"
                                         style={{ width: `${collectedPct}%` }} />
                                 </div>
-                                <p className="text-[11px] text-surface-400 mt-1.5">
+                                <p className="text-caption text-surface-400 mt-1.5">
                                     {collectedPct.toFixed(collectedPct > 0 && collectedPct < 1 ? 1 : 0)}% collected
                                     {totals.advance_available > 0 && (
                                         <> · net receivable{' '}
@@ -155,11 +155,11 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                                 { label: 'Net receivable', value: totals.net_receivable, tone: 'text-surface-900', hint: 'due − advance' },
                             ].map((cell) => (
                                 <div key={cell.label} className="bg-white p-4">
-                                    <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{cell.label}</p>
+                                    <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">{cell.label}</p>
                                     <p className={`text-lg font-bold tabular-nums mt-1 leading-tight ${cell.tone}`}>
                                         {money(cell.value)}
                                     </p>
-                                    <p className="text-[10px] text-surface-400 mt-0.5">{cell.hint}</p>
+                                    <p className="text-2xs text-surface-400 mt-0.5">{cell.hint}</p>
                                 </div>
                             ))}
                         </div>
@@ -170,7 +170,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                 <div className="card">
                     <div className="card-header flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-sm font-bold text-surface-900">Ageing of the dues</h3>
-                        <span className="text-[11px] text-surface-400">
+                        <span className="text-caption text-surface-400">
                             counted from {creditDays} days after a bill was issued
                         </span>
                     </div>
@@ -193,14 +193,14 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                                             <div key={b} className="flex items-start gap-2">
                                                 <span className={`mt-1 w-2.5 h-2.5 rounded-sm shrink-0 ${value > 0 ? bucketFill[b] : 'bg-surface-200'}`} />
                                                 <div className="min-w-0">
-                                                    <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400 truncate">
+                                                    <p className="text-2xs uppercase tracking-wider font-bold text-surface-400 truncate">
                                                         {bucketLabels[b]}
                                                     </p>
                                                     <p className={`text-sm font-bold tabular-nums ${value > 0 ? bucketText[b] : 'text-surface-300'}`}>
                                                         {money(value)}
                                                     </p>
                                                     {value > 0 && (
-                                                        <p className="text-[10px] text-surface-400">{pct.toFixed(0)}% of the dues</p>
+                                                        <p className="text-2xs text-surface-400">{pct.toFixed(0)}% of the dues</p>
                                                     )}
                                                 </div>
                                             </div>
@@ -220,7 +220,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                         </h3>
                         <div className="flex items-center gap-2">
                             <div className="relative">
-                                <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                                <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                                 <input className="form-input !py-1.5 !pl-8 text-sm w-56" placeholder="Search client…"
                                     value={search} onChange={(e) => setSearch(e.target.value)}
                                     onKeyDown={(e) => e.key === 'Enter' && go({ search })} />
@@ -248,7 +248,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                         ) : (
                             <table className="w-full text-[13px]">
                                 <thead>
-                                    <tr className="border-b border-surface-200 text-[10px] uppercase tracking-wider text-surface-400 font-bold">
+                                    <tr className="border-b border-surface-200 text-2xs uppercase tracking-wider text-surface-400 font-bold">
                                         <th className="text-left px-4 py-2.5">Client</th>
                                         <th className="text-right px-3 py-2.5 w-28">Billed</th>
                                         <th className="text-right px-3 py-2.5 w-28">Settled</th>
@@ -268,7 +268,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
                                                     {r.customer}
                                                 </Link>
                                                 <div className="flex items-center gap-2 mt-1.5">
-                                                    <span className="text-[11px] text-surface-400 shrink-0">
+                                                    <span className="text-caption text-surface-400 shrink-0">
                                                         {r.invoice_count} bill{r.invoice_count !== 1 ? 's' : ''}
                                                     </span>
                                                     {r.due > 0 && (
@@ -317,7 +317,7 @@ export default function Receivables({ rows = [], filters, totals, ageing, bucket
 
                 {/* ⚠️ These are not three separate debts — say so, here as on the
                     printed sheet, or the columns read as if they add up. */}
-                <p className="text-[11px] text-surface-400 leading-relaxed px-1">
+                <p className="text-caption text-surface-400 leading-relaxed px-1">
                     <span className="font-semibold text-surface-500">Security held</span> is money a client withheld from a
                     payment and has not returned — it is part of the Due, not additional to it.
                     <span className="font-semibold text-surface-500"> Advance in hand</span> is the client's money, already

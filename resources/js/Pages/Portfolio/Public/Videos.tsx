@@ -52,7 +52,7 @@ export default function Videos({ videos, bitac, links }: Props) {
                                     <div className="p-4">
                                         {v.title && <h3 className="text-sm font-bold text-surface-900">{v.title}</h3>}
                                         {v.caption && <p className="text-xs text-surface-600 mt-1.5 leading-relaxed">{v.caption}</p>}
-                                        {v.taken_on && <div className="text-[11px] text-surface-400 mt-2">{v.taken_on}</div>}
+                                        {v.taken_on && <div className="text-caption text-surface-400 mt-2">{v.taken_on}</div>}
                                     </div>
                                 )}
                             </div>

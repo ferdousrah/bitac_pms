@@ -191,7 +191,7 @@ export default function FilePreviewModal({ open, files, initialIndex = 0, onClos
                                     ) : (
                                         <div className="w-full h-full bg-slate-700 flex flex-col items-center justify-center">
                                             <FileText className="w-4 h-4 text-white/60" />
-                                            <span className="text-[8px] font-bold text-white/60 mt-0.5 uppercase">
+                                            <span className="text-2xs font-bold text-white/60 mt-0.5 uppercase">
                                                 {(f.extension || f.filename?.split('.').pop() || '').slice(0, 4)}
                                             </span>
                                         </div>

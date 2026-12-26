@@ -59,9 +59,9 @@ export default function CustomerRfqShow({ rfq }: any) {
                         <div className="text-xs uppercase text-surface-400 font-semibold tracking-wide">Request for Quotation</div>
                         <h2 className="text-xl font-bold font-mono text-brand-600 mt-1">RFQ #{rfq.id}</h2>
                         <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-surface-500">
-                            <span><i className="fi fi-rr-calendar text-[10px]" /> Submitted {rfq.created_at}</span>
-                            {rfq.required_by && <span><i className="fi fi-rr-clock text-[10px]" /> Required by {rfq.required_by}</span>}
-                            {rfq.customer_ref_no && <span><i className="fi fi-rr-tag-alt text-[10px]" /> Ref {rfq.customer_ref_no}</span>}
+                            <span><i className="fi fi-rr-calendar text-2xs" /> Submitted {rfq.created_at}</span>
+                            {rfq.required_by && <span><i className="fi fi-rr-clock text-2xs" /> Required by {rfq.required_by}</span>}
+                            {rfq.customer_ref_no && <span><i className="fi fi-rr-tag-alt text-2xs" /> Ref {rfq.customer_ref_no}</span>}
                         </div>
                     </div>
                     <span className={`badge ${STATUS_BADGE[rfq.status] ?? 'badge-slate'} self-start`}>
@@ -101,7 +101,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                                 <div className="flex-1 min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <div className="text-sm font-bold">Work Order issued</div>
-                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/80 border border-white text-[10px] font-bold uppercase tracking-wider">
+                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/80 border border-white text-2xs font-bold uppercase tracking-wider">
                                             <span className={`w-1.5 h-1.5 rounded-full ${dotCls}`} />
                                             {wo.status_label}
                                         </span>
@@ -110,8 +110,8 @@ export default function CustomerRfqShow({ rfq }: any) {
                                         <span className="font-mono font-semibold">{wo.wo_number}</span>
                                         {wo.due_date && <span>· Due {wo.due_date}</span>}
                                         {wo.priority && wo.priority !== 'normal' && (
-                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/70 text-[9px] font-bold uppercase tracking-wider">
-                                                <i className="fi fi-rr-bolt text-[9px]" /> {wo.priority}
+                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/70 text-2xs font-bold uppercase tracking-wider">
+                                                <i className="fi fi-rr-bolt text-2xs" /> {wo.priority}
                                             </span>
                                         )}
                                     </div>
@@ -126,7 +126,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                             </div>
                             {typeof wo.progress_pct === 'number' && wo.progress_pct > 0 && (
                                 <div className="mt-3 pt-3 border-t border-white/60">
-                                    <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold opacity-70 mb-1">
+                                    <div className="flex items-center justify-between text-2xs uppercase tracking-wider font-bold opacity-70 mb-1">
                                         <span>Production Progress</span>
                                         <span>{Math.round(wo.progress_pct)}%</span>
                                     </div>
@@ -205,13 +205,13 @@ export default function CustomerRfqShow({ rfq }: any) {
                                     )}
                                     {showBreakdown && vat > 0 && (
                                         <div className="flex items-center justify-between text-emerald-800/80">
-                                            <span>VAT <span className="text-[10px] text-emerald-600/70">({q.vat_rate}%)</span></span>
+                                            <span>VAT <span className="text-2xs text-emerald-600/70">({q.vat_rate}%)</span></span>
                                             <span className="font-mono tabular-nums">+ ৳{fmt(vat)}</span>
                                         </div>
                                     )}
                                     {showBreakdown && tax > 0 && (
                                         <div className="flex items-center justify-between text-emerald-800/80">
-                                            <span>Tax <span className="text-[10px] text-emerald-600/70">({q.tax_rate}%)</span></span>
+                                            <span>Tax <span className="text-2xs text-emerald-600/70">({q.tax_rate}%)</span></span>
                                             <span className="font-mono tabular-nums">+ ৳{fmt(tax)}</span>
                                         </div>
                                     )}
@@ -278,9 +278,9 @@ export default function CustomerRfqShow({ rfq }: any) {
                             </div>
                             <div className="flex-1 min-w-0">
                                 <div className="text-sm font-semibold text-surface-900 truncate">{rfq.rfq_letter.title}</div>
-                                <div className="text-[10px] text-surface-400 uppercase tracking-wider mt-0.5">{rfq.rfq_letter.extension}</div>
+                                <div className="text-2xs text-surface-400 uppercase tracking-wider mt-0.5">{rfq.rfq_letter.extension}</div>
                             </div>
-                            <i className="fi fi-rr-arrow-up-right-from-square text-[10px] text-surface-400 group-hover:text-brand-600 shrink-0" />
+                            <i className="fi fi-rr-arrow-up-right-from-square text-2xs text-surface-400 group-hover:text-brand-600 shrink-0" />
                         </button>
                     </div>
                 </div>
@@ -306,7 +306,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                         <div key={it.id} className="rounded-xl border border-surface-200 p-4 space-y-3 bg-surface-50/40">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex-1 min-w-0">
-                                    <div className="text-[10px] font-bold text-surface-400 uppercase tracking-wider">Item #{idx + 1}</div>
+                                    <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider">Item #{idx + 1}</div>
                                     <p className="text-sm font-medium text-surface-900 mt-0.5">
                                         {it.product ?? it.job_description ?? '—'}
                                     </p>
@@ -316,7 +316,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                                 </div>
                                 <div className="text-right shrink-0">
                                     <div className="font-mono font-semibold text-surface-900">{Number(it.quantity).toLocaleString('en-IN')}</div>
-                                    <div className="text-[10px] text-surface-400">{it.unit}</div>
+                                    <div className="text-2xs text-surface-400">{it.unit}</div>
                                 </div>
                             </div>
 
@@ -324,7 +324,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                                 <p className="text-xs text-surface-600 italic">"{it.notes}"</p>
                             )}
 
-                            <div className="flex flex-wrap items-center gap-2 text-[10px] text-surface-400">
+                            <div className="flex flex-wrap items-center gap-2 text-2xs text-surface-400">
                                 <span className="px-2 py-0.5 bg-surface-100 rounded-md font-semibold uppercase tracking-wider">
                                     {REFERENCE_LABEL[it.reference_type] ?? 'No reference'}
                                 </span>
@@ -332,13 +332,13 @@ export default function CustomerRfqShow({ rfq }: any) {
 
                             {it.drawings && it.drawings.length > 0 && (
                                 <div>
-                                    <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider mb-1.5">Drawings</div>
+                                    <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider mb-1.5">Drawings</div>
                                     <ul className="space-y-1">
                                         {it.drawings.map((f: any) => (
                                             <li key={f.id}>
                                                 <a href={f.url} target="_blank" rel="noreferrer"
                                                     className="text-xs text-brand-600 hover:underline inline-flex items-center gap-1">
-                                                    <i className="fi fi-rr-document text-[10px] leading-none" /> {f.filename}
+                                                    <i className="fi fi-rr-document text-2xs leading-none" /> {f.filename}
                                                 </a>
                                             </li>
                                         ))}
@@ -348,7 +348,7 @@ export default function CustomerRfqShow({ rfq }: any) {
 
                             {it.sample_photos && it.sample_photos.length > 0 && (
                                 <div>
-                                    <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider mb-1.5">Sample Photos</div>
+                                    <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider mb-1.5">Sample Photos</div>
                                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                                         {it.sample_photos.map((f: any) => (
                                             <a key={f.id} href={f.url} target="_blank" rel="noreferrer">
@@ -399,7 +399,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                                     </div>
                                     <div>
                                         <h3 className="text-base font-bold leading-tight">Issue Work Order</h3>
-                                        <p className="text-[11px] text-white/80">RFQ #{rfq.id} · Quotation v{rfq.latest_quotation?.version}</p>
+                                        <p className="text-caption text-white/80">RFQ #{rfq.id} · Quotation v{rfq.latest_quotation?.version}</p>
                                     </div>
                                 </div>
                                 <button onClick={() => !woForm.processing && setWoOpen(false)} className="p-1.5 rounded-lg hover:bg-white/20 transition-colors">
@@ -407,7 +407,7 @@ export default function CustomerRfqShow({ rfq }: any) {
                                 </button>
                             </div>
                             <form onSubmit={submitWorkOrder} className="p-5 space-y-4">
-                                <div className="rounded-lg bg-emerald-50/60 border border-emerald-100 px-3 py-2.5 text-[11px] text-emerald-800 flex items-start gap-2">
+                                <div className="rounded-lg bg-emerald-50/60 border border-emerald-100 px-3 py-2.5 text-caption text-emerald-800 flex items-start gap-2">
                                     <i className="fi fi-rr-info text-emerald-500 mt-0.5 shrink-0" />
                                     <span>BITAC's PCD team will set up Material Requisition, Routing and the Operation Sheet once this is issued. Priority is set to <b>Normal</b> by default.</span>
                                 </div>
@@ -459,9 +459,9 @@ export default function CustomerRfqShow({ rfq }: any) {
                                         required
                                     />
                                     {woForm.data.customer_po_file && (
-                                        <p className="text-[10px] text-emerald-600 mt-1">Selected: <b>{(woForm.data.customer_po_file as File).name}</b></p>
+                                        <p className="text-2xs text-emerald-600 mt-1">Selected: <b>{(woForm.data.customer_po_file as File).name}</b></p>
                                     )}
-                                    <p className="text-[10px] text-surface-500 mt-1">Upload your signed work order — PDF, image or Word document up to 10 MB.</p>
+                                    <p className="text-2xs text-surface-500 mt-1">Upload your signed work order — PDF, image or Word document up to 10 MB.</p>
                                     {woForm.errors.customer_po_file && <p className="form-error">{woForm.errors.customer_po_file as any}</p>}
                                 </div>
 

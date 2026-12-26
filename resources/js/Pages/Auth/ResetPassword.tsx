@@ -88,7 +88,7 @@ export default function ResetPassword({
                                     </div>
                                     {errors.email && (
                                         <p className="text-red-600 text-xs font-medium flex items-center gap-1">
-                                            <i className="fi fi-rr-exclamation text-[10px] leading-none" />{errors.email}
+                                            <i className="fi fi-rr-exclamation text-2xs leading-none" />{errors.email}
                                         </p>
                                     )}
                                 </div>
@@ -126,7 +126,7 @@ export default function ResetPassword({
                                     </div>
                                     {errors.password && (
                                         <p className="text-red-600 text-xs font-medium flex items-center gap-1">
-                                            <i className="fi fi-rr-exclamation text-[10px] leading-none" />{errors.password}
+                                            <i className="fi fi-rr-exclamation text-2xs leading-none" />{errors.password}
                                         </p>
                                     )}
                                 </div>
@@ -163,7 +163,7 @@ export default function ResetPassword({
                                     </div>
                                     {errors.password_confirmation && (
                                         <p className="text-red-600 text-xs font-medium flex items-center gap-1">
-                                            <i className="fi fi-rr-exclamation text-[10px] leading-none" />{errors.password_confirmation}
+                                            <i className="fi fi-rr-exclamation text-2xs leading-none" />{errors.password_confirmation}
                                         </p>
                                     )}
                                 </div>

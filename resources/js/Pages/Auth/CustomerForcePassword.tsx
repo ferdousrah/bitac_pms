@@ -74,8 +74,8 @@ export default function CustomerForcePassword({ email }: { email: string }) {
 
                         {/* Heading */}
                         <div className="mb-8">
-                            <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 bg-amber-50 text-amber-800 rounded-full text-[11px] font-medium border border-amber-100">
-                                <i className="fi fi-rr-shield-keyhole text-[10px] leading-none" />
+                            <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 bg-amber-50 text-amber-800 rounded-full text-caption font-medium border border-amber-100">
+                                <i className="fi fi-rr-shield-keyhole text-2xs leading-none" />
                                 One-time setup
                             </div>
                             <h1 className="text-[28px] leading-tight font-semibold text-surface-900 tracking-tight">
@@ -111,7 +111,7 @@ export default function CustomerForcePassword({ email }: { email: string }) {
                                         <i className={`fi ${showCurrent ? 'fi-rr-eye-crossed' : 'fi-rr-eye'} text-xs leading-none`} />
                                     </button>
                                 </div>
-                                {errors.current_password && <p className="mt-1.5 text-[11px] text-red-600">{errors.current_password}</p>}
+                                {errors.current_password && <p className="mt-1.5 text-caption text-red-600">{errors.current_password}</p>}
                             </div>
 
                             {/* New password */}
@@ -137,7 +137,7 @@ export default function CustomerForcePassword({ email }: { email: string }) {
                                         <i className={`fi ${showNew ? 'fi-rr-eye-crossed' : 'fi-rr-eye'} text-xs leading-none`} />
                                     </button>
                                 </div>
-                                {errors.password && <p className="mt-1.5 text-[11px] text-red-600">{errors.password}</p>}
+                                {errors.password && <p className="mt-1.5 text-caption text-red-600">{errors.password}</p>}
                             </div>
 
                             {/* Confirm */}
@@ -176,14 +176,14 @@ export default function CustomerForcePassword({ email }: { email: string }) {
                             </button>
                         </form>
 
-                        <p className="mt-6 text-[11px] text-surface-400 leading-relaxed">
+                        <p className="mt-6 text-caption text-surface-400 leading-relaxed">
                             Use at least 8 characters with a mix of letters and numbers. Avoid reusing passwords from other sites.
                         </p>
                     </div>
                 </main>
 
                 {/* Footer */}
-                <footer className="px-6 sm:px-10 py-5 flex items-center justify-between text-[11px] text-surface-400">
+                <footer className="px-6 sm:px-10 py-5 flex items-center justify-between text-caption text-surface-400">
                     <a href="https://technocratsbd.com" target="_blank" rel="noopener noreferrer"
                         className="hover:text-surface-700 transition-colors">
                         Developed by <span className="font-semibold">Technocrats</span>

@@ -111,7 +111,7 @@ export default function SectorsIndex({ sectors, filters = {} }: any) {
                             ) : (
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                        <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                             <th className="text-left px-4 py-2">Sector</th>
                                             <th className="text-left px-3 py-2 w-28">Applies to</th>
                                             <th className="text-right px-3 py-2 w-24">Customers</th>
@@ -124,9 +124,9 @@ export default function SectorsIndex({ sectors, filters = {} }: any) {
                                                 <td className="px-4 py-2.5">
                                                     <div className="flex items-center gap-2">
                                                         <span className="font-semibold text-surface-900">{s.name}</span>
-                                                        {s.code && <span className="text-[10px] font-mono text-surface-400">{s.code}</span>}
+                                                        {s.code && <span className="text-2xs font-mono text-surface-400">{s.code}</span>}
                                                         {!s.is_active && (
-                                                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-200 text-surface-600 font-bold uppercase">
+                                                            <span className="text-2xs px-1.5 py-0.5 rounded bg-surface-200 text-surface-600 font-bold uppercase">
                                                                 Inactive
                                                             </span>
                                                         )}
@@ -136,7 +136,7 @@ export default function SectorsIndex({ sectors, filters = {} }: any) {
                                                     )}
                                                 </td>
                                                 <td className="px-3 py-2.5">
-                                                    <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold uppercase ${badge(s.applies_to)}`}>
+                                                    <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold uppercase ${badge(s.applies_to)}`}>
                                                         {s.applies_to}
                                                     </span>
                                                 </td>
@@ -196,7 +196,7 @@ export default function SectorsIndex({ sectors, filters = {} }: any) {
                                                 onChange={() => form.setData('applies_to', a.value)} />
                                             <span>
                                                 <span className="text-sm font-semibold text-surface-800">{a.label}</span>
-                                                <span className="block text-[11px] text-surface-400">{a.hint}</span>
+                                                <span className="block text-caption text-surface-400">{a.hint}</span>
                                             </span>
                                         </label>
                                     ))}

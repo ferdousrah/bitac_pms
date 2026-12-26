@@ -87,13 +87,13 @@ export default function IedJobsIndex({ jobs, filters }: any) {
                                                         {j.job_number}
                                                     </Link>
                                                 ) : (
-                                                    <span className="text-[10px] text-surface-300 italic">pending</span>
+                                                    <span className="text-2xs text-surface-300 italic">pending</span>
                                                 )}
                                             </td>
                                             <td className="font-mono text-xs text-surface-600">{j.wo_number}</td>
                                             <td>
                                                 <div className="font-semibold text-surface-900 text-sm">{j.customer}</div>
-                                                {j.rfq_id && <div className="text-[10px] text-surface-400">RFQ #{j.rfq_id}</div>}
+                                                {j.rfq_id && <div className="text-2xs text-surface-400">RFQ #{j.rfq_id}</div>}
                                             </td>
                                             <td>
                                                 {j.customer_po_no ? (

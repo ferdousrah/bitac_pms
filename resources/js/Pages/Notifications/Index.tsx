@@ -92,7 +92,7 @@ export default function NotificationsIndex({ notifications }: Props) {
                         >
                             {f}
                             {f === 'unread' && unreadCount > 0 && (
-                                <span className={`ml-1.5 text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                                <span className={`ml-1.5 text-2xs px-1.5 py-0.5 rounded-md font-bold ${
                                     filter === f ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-700'
                                 }`}>{unreadCount}</span>
                             )}
@@ -132,15 +132,15 @@ export default function NotificationsIndex({ notifications }: Props) {
                                                 <div className="text-sm font-bold text-surface-900">{n.title}</div>
                                                 <div className="flex items-center gap-2 shrink-0">
                                                     {!n.read && <span className={`w-2 h-2 rounded-full ${palette.dot}`} title="Unread" />}
-                                                    <span className="text-[11px] text-surface-400 font-medium">{n.created_at}</span>
+                                                    <span className="text-caption text-surface-400 font-medium">{n.created_at}</span>
                                                 </div>
                                             </div>
                                             {n.body && (
                                                 <p className="text-xs text-surface-600 mt-1 whitespace-pre-line leading-relaxed">{n.body}</p>
                                             )}
                                             {n.link && (
-                                                <div className="text-[11px] font-semibold text-brand-600 mt-1.5 inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                    View details <i className="fi fi-rr-arrow-small-right text-[10px] leading-none" />
+                                                <div className="text-caption font-semibold text-brand-600 mt-1.5 inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                    View details <i className="fi fi-rr-arrow-small-right text-2xs leading-none" />
                                                 </div>
                                             )}
                                         </div>
@@ -151,7 +151,7 @@ export default function NotificationsIndex({ notifications }: Props) {
                     </div>
                 )}
 
-                <div className="text-center text-[11px] text-surface-400">
+                <div className="text-center text-caption text-surface-400">
                     Showing the {items.length} most recent. Older notifications are auto-archived.
                 </div>
             </div>

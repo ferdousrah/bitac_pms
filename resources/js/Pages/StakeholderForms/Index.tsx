@@ -71,11 +71,11 @@ export default function StakeholderFormsIndex({ forms }: any) {
                                             <Link href={`/ied/stakeholder-forms/${f.id}/edit`} className="font-semibold text-brand-600 hover:underline">
                                                 {f.title}
                                             </Link>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">by {f.created_by} · {f.created_at}</div>
+                                            <div className="text-2xs text-surface-400 mt-0.5">by {f.created_by} · {f.created_at}</div>
                                         </td>
                                         <td className="text-center font-mono text-surface-700">{f.year}</td>
                                         <td>
-                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${STATUS_BADGE[f.status]}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border ${STATUS_BADGE[f.status]}`}>
                                                 {f.status}
                                             </span>
                                         </td>
@@ -84,24 +84,24 @@ export default function StakeholderFormsIndex({ forms }: any) {
                                         <td className="text-center">
                                             <span className="font-mono font-bold text-emerald-600">{f.responses_count}</span>
                                             {f.invitations_count > 0 && (
-                                                <span className="text-[10px] text-surface-400">/{f.invitations_count}</span>
+                                                <span className="text-2xs text-surface-400">/{f.invitations_count}</span>
                                             )}
                                         </td>
                                         <td className="text-right">
                                             <div className="flex items-center justify-end gap-1">
                                                 <Link href={`/ied/stakeholder-forms/${f.id}/edit`} className="btn-ghost btn-xs" title="Edit / builder">
-                                                    <i className="fi fi-rr-pencil text-[10px] leading-none" />
+                                                    <i className="fi fi-rr-pencil text-2xs leading-none" />
                                                 </Link>
                                                 {f.status === 'published' && (
                                                     <Link href={`/ied/stakeholder-forms/${f.id}/distribute`} className="btn-ghost btn-xs" title="Distribute">
-                                                        <i className="fi fi-rr-paper-plane text-[10px] leading-none" />
+                                                        <i className="fi fi-rr-paper-plane text-2xs leading-none" />
                                                     </Link>
                                                 )}
                                                 <Link href={`/ied/stakeholder-forms/${f.id}/responses`} className="btn-ghost btn-xs" title="Responses">
-                                                    <i className="fi fi-rr-chart-pie text-[10px] leading-none" />
+                                                    <i className="fi fi-rr-chart-pie text-2xs leading-none" />
                                                 </Link>
                                                 <button onClick={() => remove(f.id, f.title)} className="btn-ghost btn-xs text-red-600 hover:text-red-700" title="Delete">
-                                                    <i className="fi fi-rr-trash text-[10px] leading-none" />
+                                                    <i className="fi fi-rr-trash text-2xs leading-none" />
                                                 </button>
                                             </div>
                                         </td>

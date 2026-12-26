@@ -45,7 +45,7 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                 {bottlenecks.map((b: any, i: number) => (
                                     <div key={i} className="text-sm text-orange-800 mt-1">
                                         <span className="font-semibold">{b.section}:</span> {b.reason}
-                                        <span className="text-[11px] text-orange-600"> · {b.by} · {b.at}</span>
+                                        <span className="text-caption text-orange-600"> · {b.by} · {b.at}</span>
                                     </div>
                                 ))}
                             </div>
@@ -167,16 +167,16 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                                     <i className={`fi ${stage.icon} text-base leading-none`} />
                                                 </div>
                                                 <div>
-                                                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Current Stage</div>
+                                                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Current Stage</div>
                                                     <div className="text-base font-bold text-surface-900 mt-0.5">{stage.label}</div>
                                                     <div className="text-xs text-surface-500 mt-0.5">{stage.subtitle}</div>
                                                 </div>
                                             </div>
                                             <div className="text-right">
-                                                <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Progress</div>
+                                                <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Progress</div>
                                                 <div className="text-2xl font-bold text-surface-900 font-mono tabular-nums mt-0.5">{pct}<span className="text-base text-surface-400">%</span></div>
                                                 {workOrder.progress && (
-                                                    <div className="text-[10px] text-surface-500 mt-0.5">
+                                                    <div className="text-2xs text-surface-500 mt-0.5">
                                                         {workOrder.progress.completed} / {workOrder.progress.total} steps done
                                                     </div>
                                                 )}
@@ -200,9 +200,9 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                                     {current.sequence}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <div className="text-[10px] uppercase tracking-wider font-bold text-brand-600">Current Step</div>
+                                                    <div className="text-2xs uppercase tracking-wider font-bold text-brand-600">Current Step</div>
                                                     <div className="text-sm font-semibold text-surface-900 truncate">{current.operation_name}</div>
-                                                    <div className="text-[11px] text-surface-500 mt-0.5">
+                                                    <div className="text-caption text-surface-500 mt-0.5">
                                                         {current.section && <>at <span className="font-medium text-surface-700">{current.section}</span> · </>}
                                                         <span className="capitalize">{current.status.replace(/_/g, ' ')}</span>
                                                         {current.weight_pct > 0 && <> · weight {current.weight_pct.toFixed(1)}%</>}
@@ -216,15 +216,15 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                             <div className="mt-4 grid grid-cols-3 gap-3 text-center">
                                                 <div className="p-2 rounded-lg bg-emerald-50/50">
                                                     <div className="text-lg font-bold text-emerald-700">{workOrder.progress.completed}</div>
-                                                    <div className="text-[10px] uppercase tracking-wider text-emerald-600 font-semibold">Done</div>
+                                                    <div className="text-2xs uppercase tracking-wider text-emerald-600 font-semibold">Done</div>
                                                 </div>
                                                 <div className="p-2 rounded-lg bg-amber-50/50">
                                                     <div className="text-lg font-bold text-amber-700">{workOrder.progress.in_progress}</div>
-                                                    <div className="text-[10px] uppercase tracking-wider text-amber-600 font-semibold">In Progress</div>
+                                                    <div className="text-2xs uppercase tracking-wider text-amber-600 font-semibold">In Progress</div>
                                                 </div>
                                                 <div className="p-2 rounded-lg bg-surface-50">
                                                     <div className="text-lg font-bold text-surface-700">{workOrder.progress.pending}</div>
-                                                    <div className="text-[10px] uppercase tracking-wider text-surface-500 font-semibold">Pending</div>
+                                                    <div className="text-2xs uppercase tracking-wider text-surface-500 font-semibold">Pending</div>
                                                 </div>
                                             </div>
                                         )}
@@ -429,7 +429,7 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                         </div>
                                         <div>
                                             <h3 className="text-sm font-bold text-indigo-900">Completion Certificate (Customer-Issued)</h3>
-                                            <p className="text-[11px] text-indigo-700/80 mt-0.5">
+                                            <p className="text-caption text-indigo-700/80 mt-0.5">
                                                 <span className="font-mono font-bold">{completion_certificate.certificate_number}</span>
                                                 {' '}· {completion_certificate.mode === 'self_issued' ? 'Self-issued (digitally signed)' : 'Uploaded letterhead'}
                                             </p>
@@ -439,30 +439,30 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                         <a href={`/ied/completion-certificates/${completion_certificate.id}/preview`}
                                             target="_blank" rel="noreferrer"
                                             className="btn-outline btn-xs">
-                                            <i className="fi fi-rr-eye text-[10px] leading-none" /> View
+                                            <i className="fi fi-rr-eye text-2xs leading-none" /> View
                                         </a>
                                         <a href={`/ied/completion-certificates/${completion_certificate.id}/download`}
-                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors">
-                                            <i className="fi fi-rr-download text-[10px] leading-none" /> Download
+                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors">
+                                            <i className="fi fi-rr-download text-2xs leading-none" /> Download
                                         </a>
                                     </div>
                                 </div>
                                 <div className="card-body">
                                     <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                                         <div>
-                                            <dt className="text-[10px] font-bold text-surface-400 uppercase tracking-wider">Issued By</dt>
+                                            <dt className="text-2xs font-bold text-surface-400 uppercase tracking-wider">Issued By</dt>
                                             <dd className="text-surface-900 mt-0.5">{completion_certificate.issued_by_name}</dd>
                                             {completion_certificate.issued_by_designation && (
                                                 <dd className="text-xs text-surface-500">{completion_certificate.issued_by_designation}</dd>
                                             )}
                                         </div>
                                         <div>
-                                            <dt className="text-[10px] font-bold text-surface-400 uppercase tracking-wider">Issued Date</dt>
+                                            <dt className="text-2xs font-bold text-surface-400 uppercase tracking-wider">Issued Date</dt>
                                             <dd className="text-surface-900 mt-0.5">{completion_certificate.issued_date}</dd>
                                         </div>
                                         {completion_certificate.rating && (
                                             <div>
-                                                <dt className="text-[10px] font-bold text-surface-400 uppercase tracking-wider">Satisfaction</dt>
+                                                <dt className="text-2xs font-bold text-surface-400 uppercase tracking-wider">Satisfaction</dt>
                                                 <dd className="text-amber-500 text-lg leading-none mt-0.5">
                                                     {'★'.repeat(completion_certificate.rating)}<span className="text-surface-200">{'★'.repeat(5 - completion_certificate.rating)}</span>
                                                 </dd>
@@ -471,7 +471,7 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                     </dl>
                                     {completion_certificate.remarks && (
                                         <div className="mt-3 bg-white/70 border border-indigo-100 rounded-lg px-3 py-2">
-                                            <div className="text-[10px] font-bold text-surface-400 uppercase tracking-wider mb-0.5">Remarks</div>
+                                            <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider mb-0.5">Remarks</div>
                                             <p className="text-sm text-surface-700 whitespace-pre-line italic">{completion_certificate.remarks}</p>
                                         </div>
                                     )}
@@ -552,7 +552,7 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                     </div>
                                     <div>
                                         <h3 className="text-sm font-bold text-emerald-900 leading-tight">Documents</h3>
-                                        <p className="text-[11px] text-emerald-700/70 leading-tight mt-0.5">
+                                        <p className="text-caption text-emerald-700/70 leading-tight mt-0.5">
                                             The issued work order, and what the client sent in.
                                         </p>
                                     </div>
@@ -566,11 +566,11 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                         </div>
                                         <div className="min-w-0">
                                             <p className="text-sm font-bold text-indigo-900 leading-tight">Work Order</p>
-                                            <p className="text-[11px] text-indigo-700/70 leading-tight mt-0.5">
+                                            <p className="text-caption text-indigo-700/70 leading-tight mt-0.5">
                                                 Issued by PCD — the routing this job runs to
                                             </p>
                                         </div>
-                                        <i className="fi fi-rr-arrow-up-right-from-square text-[11px] leading-none text-indigo-400 ml-auto shrink-0" />
+                                        <i className="fi fi-rr-arrow-up-right-from-square text-caption leading-none text-indigo-400 ml-auto shrink-0" />
                                     </a>
 
                                     {documents.items.length === 0 ? (
@@ -579,7 +579,7 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                         </p>
                                     ) : documents.items.map((item: any) => (
                                         <div key={item.id}>
-                                            <p className="text-[11px] font-bold text-surface-500 uppercase tracking-wider mb-2">
+                                            <p className="text-caption font-bold text-surface-500 uppercase tracking-wider mb-2">
                                                 {item.part_no ? `${item.part_no} · ` : ''}{item.description ?? 'Item'}
                                             </p>
                                             <div className="flex flex-wrap gap-2">
@@ -595,10 +595,10 @@ export default function WorkOrderShow({ workOrder, canApprove, canTransitionTo, 
                                                         ) : (
                                                             <div className="w-20 h-20 flex flex-col items-center justify-center gap-1 bg-surface-50">
                                                                 <i className="fi fi-rr-file text-surface-400 text-base leading-none" />
-                                                                <span className="text-[9px] font-bold text-surface-500">{f.extension ?? 'FILE'}</span>
+                                                                <span className="text-2xs font-bold text-surface-500">{f.extension ?? 'FILE'}</span>
                                                             </div>
                                                         )}
-                                                        <span className={`block text-[9px] font-bold text-center py-1 ${f.kind === 'drawing'
+                                                        <span className={`block text-2xs font-bold text-center py-1 ${f.kind === 'drawing'
                                                             ? 'bg-sky-50 text-sky-700' : 'bg-violet-50 text-violet-700'}`}>
                                                             {f.kind === 'drawing' ? 'Drawing' : 'Sample'}
                                                         </span>

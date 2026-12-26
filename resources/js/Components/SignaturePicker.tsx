@@ -67,7 +67,7 @@ const SignaturePicker = forwardRef<SignaturePickerHandle, Props>(function Signat
 
     return (
         <div className={`space-y-3 ${className}`}>
-            <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider">
+            <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider">
                 Sign with{ownerName ? ` — ${ownerName}` : ''}
             </div>
 
@@ -90,7 +90,7 @@ const SignaturePicker = forwardRef<SignaturePickerHandle, Props>(function Signat
                                     {s.url ? (
                                         <img src={s.url} alt={s.label} className="max-h-full max-w-full object-contain" />
                                     ) : (
-                                        <span className="text-[10px] text-surface-400">file missing</span>
+                                        <span className="text-2xs text-surface-400">file missing</span>
                                     )}
                                 </div>
                                 <div className="flex items-center gap-1.5 min-w-0">
@@ -98,7 +98,7 @@ const SignaturePicker = forwardRef<SignaturePickerHandle, Props>(function Signat
                                         {s.label}
                                     </span>
                                     {s.is_default && (
-                                        <span className="text-[9px] px-1 py-0.5 rounded bg-surface-200 text-surface-600 font-bold uppercase shrink-0">
+                                        <span className="text-2xs px-1 py-0.5 rounded bg-surface-200 text-surface-600 font-bold uppercase shrink-0">
                                             Default
                                         </span>
                                     )}
@@ -124,7 +124,7 @@ const SignaturePicker = forwardRef<SignaturePickerHandle, Props>(function Signat
                                 : 'border-surface-200 bg-white text-surface-600 hover:border-surface-300'
                         }`}
                     >
-                        <i className="fi fi-rr-signature text-[11px] leading-none mr-1.5" />
+                        <i className="fi fi-rr-signature text-caption leading-none mr-1.5" />
                         Draw one now instead
                     </button>
 
@@ -133,7 +133,7 @@ const SignaturePicker = forwardRef<SignaturePickerHandle, Props>(function Signat
                             <div className="rounded-xl border border-surface-200 bg-white p-2">
                                 <SignaturePad ref={padRef} width={padWidth} height={padHeight} className="w-full" />
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-surface-400">
+                            <div className="flex items-center justify-between text-caption text-surface-400">
                                 <span>A drawn signature prints the pen stroke only — no name or designation under it.</span>
                                 <button
                                     type="button"

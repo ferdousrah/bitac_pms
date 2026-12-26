@@ -74,7 +74,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                             </div>
                             <div className="text-right">
                                 <p className="text-2xl font-bold tabular-nums text-surface-900 leading-none">{workOrder.progress_pct ?? 0}%</p>
-                                <p className="text-[10px] text-surface-400 uppercase tracking-wider mt-1">Complete</p>
+                                <p className="text-2xs text-surface-400 uppercase tracking-wider mt-1">Complete</p>
                             </div>
                         </div>
                         <div className="card-body space-y-4">
@@ -108,15 +108,15 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                         return (
                                             <div key={stage.key} className="flex flex-col items-center flex-1">
                                                 <div
-                                                    className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold border-2 bg-white transition-all ${
+                                                    className={`w-6 h-6 rounded-full flex items-center justify-center text-2xs font-bold border-2 bg-white transition-all ${
                                                         done
                                                             ? 'bg-emerald-500 border-emerald-500 text-white'
                                                             : 'border-surface-200 text-surface-400'
                                                     } ${active ? 'ring-4 ring-emerald-100' : ''}`}
                                                 >
-                                                    {done ? <i className="fi fi-rr-check leading-none text-[9px]" /> : i + 1}
+                                                    {done ? <i className="fi fi-rr-check leading-none text-2xs" /> : i + 1}
                                                 </div>
-                                                <p className={`text-[10px] mt-1.5 text-center font-medium ${
+                                                <p className={`text-2xs mt-1.5 text-center font-medium ${
                                                     active ? 'text-emerald-700' : done ? 'text-surface-700' : 'text-surface-400'
                                                 }`}>
                                                     {stage.label}
@@ -130,7 +130,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                             {/* Step-by-step breakdown */}
                             {workOrder.steps && workOrder.steps.length > 0 && (
                                 <div className="pt-4 mt-2 border-t border-surface-100">
-                                    <p className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider mb-3">
+                                    <p className="text-caption font-semibold text-surface-400 uppercase tracking-wider mb-3">
                                         Operation Steps ({workOrder.steps.filter((s: any) => s.status === 'completed').length} / {workOrder.steps.length} complete)
                                     </p>
                                     <ol className="space-y-2">
@@ -143,22 +143,22 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                                     isWip  ? 'bg-amber-50/60 border-amber-100' :
                                                              'bg-surface-50/40 border-surface-100'
                                                 }`}>
-                                                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                                                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-caption font-bold shrink-0 ${
                                                         isDone ? 'bg-emerald-500 text-white' :
                                                         isWip  ? 'bg-amber-500 text-white' :
                                                                  'bg-surface-200 text-surface-500'
                                                     }`}>
-                                                        {isDone ? <i className="fi fi-rr-check leading-none text-[10px]" /> :
-                                                         isWip  ? <i className="fi fi-rr-loading leading-none text-[10px] animate-spin" /> :
+                                                        {isDone ? <i className="fi fi-rr-check leading-none text-2xs" /> :
+                                                         isWip  ? <i className="fi fi-rr-loading leading-none text-2xs animate-spin" /> :
                                                                   step.sequence}
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-sm font-medium text-surface-800 truncate">{step.operation}</p>
                                                         {step.weight > 0 && (
-                                                            <p className="text-[10px] text-surface-400 mt-0.5">Weight {step.weight}%</p>
+                                                            <p className="text-2xs text-surface-400 mt-0.5">Weight {step.weight}%</p>
                                                         )}
                                                     </div>
-                                                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                                                    <span className={`text-2xs font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                                                         isDone ? 'bg-emerald-100 text-emerald-700' :
                                                         isWip  ? 'bg-amber-100 text-amber-800' :
                                                                  'bg-surface-100 text-surface-500'
@@ -263,7 +263,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                         </div>
                         <div className="card-body p-0">
                             <table className="w-full text-sm">
-                                <thead className="bg-surface-50 text-[10px] uppercase tracking-wider text-surface-500">
+                                <thead className="bg-surface-50 text-2xs uppercase tracking-wider text-surface-500">
                                     <tr>
                                         <th className="text-left px-4 py-2.5 font-semibold">Job #</th>
                                         <th className="text-left px-4 py-2.5 font-semibold">Product / Description</th>
@@ -280,7 +280,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                                 {Number(item.quantity).toLocaleString('en-IN')} <span className="text-surface-400 text-xs">{item.unit}</span>
                                             </td>
                                             <td className="px-4 py-3">
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-surface-100 text-surface-700">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-semibold uppercase tracking-wide bg-surface-100 text-surface-700">
                                                     {item.status?.replace(/_/g, ' ')}
                                                 </span>
                                             </td>
@@ -436,13 +436,13 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-2">
                                                 <span className="font-mono text-sm font-bold text-rose-700">{gp.pass_no}</span>
-                                                <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                                                <span className={`text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
                                                     gp.direction === 'in' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' : 'bg-amber-50 text-amber-700 border border-amber-100'
                                                 }`}>
                                                     {gp.direction === 'in' ? 'Gate Pass In' : 'Gate Pass Out'}
                                                 </span>
                                             </div>
-                                            <p className="text-[11px] text-surface-400 mt-0.5">
+                                            <p className="text-caption text-surface-400 mt-0.5">
                                                 Issued {gp.pass_date ?? gp.issued_at ?? '—'} · Status: {String(gp.status).replace(/_/g, ' ')}
                                             </p>
                                         </div>
@@ -452,7 +452,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                             rel="noreferrer"
                                             className="btn-outline btn-xs shrink-0"
                                         >
-                                            <i className="fi fi-rr-print text-[10px] leading-none" /> View / Print
+                                            <i className="fi fi-rr-print text-2xs leading-none" /> View / Print
                                         </a>
                                     </li>
                                 ))}
@@ -477,7 +477,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                             <div className="text-right">
                                 <p className="text-lg font-bold text-surface-900 tabular-nums">BDT {Number(workOrder.invoice.total_amount).toLocaleString('en-IN')}</p>
                                 <Link href={`/customer/invoices/${workOrder.invoice.id}`} className="btn-outline btn-xs mt-1">
-                                    <i className="fi fi-rr-eye leading-none text-[10px]" /> View &amp; Download
+                                    <i className="fi fi-rr-eye leading-none text-2xs" /> View &amp; Download
                                 </Link>
                             </div>
                         </div>
@@ -534,7 +534,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                             </option>
                                         ))}
                                     </select>
-                                    {erForm.errors.work_order_item_id && <p className="mt-1.5 text-[11px] text-red-600">{erForm.errors.work_order_item_id}</p>}
+                                    {erForm.errors.work_order_item_id && <p className="mt-1.5 text-caption text-red-600">{erForm.errors.work_order_item_id}</p>}
                                 </div>
                             )}
 
@@ -554,7 +554,7 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                                focus:outline-none focus:border-surface-900 focus:ring-0
                                                transition-colors resize-none"
                                 />
-                                {erForm.errors.reason && <p className="mt-1.5 text-[11px] text-red-600">{erForm.errors.reason}</p>}
+                                {erForm.errors.reason && <p className="mt-1.5 text-caption text-red-600">{erForm.errors.reason}</p>}
                             </div>
 
                             <div>
@@ -570,10 +570,10 @@ export default function CustomerWorkOrderShow({ workOrder }: any) {
                                                focus:outline-none focus:border-surface-900 focus:ring-0
                                                transition-colors"
                                 />
-                                {erForm.errors.needed_by && <p className="mt-1.5 text-[11px] text-red-600">{erForm.errors.needed_by}</p>}
+                                {erForm.errors.needed_by && <p className="mt-1.5 text-caption text-red-600">{erForm.errors.needed_by}</p>}
                             </div>
 
-                            <div className="rounded-lg bg-amber-50 border border-amber-100 px-3 py-2 text-[11px] text-amber-800 leading-relaxed">
+                            <div className="rounded-lg bg-amber-50 border border-amber-100 px-3 py-2 text-caption text-amber-800 leading-relaxed">
                                 <i className="fi fi-rr-info text-xs leading-none mr-1" />
                                 Approval depends on shop floor capacity. BITAC will respond — you'll see the decision here.
                             </div>

@@ -91,7 +91,7 @@ export default function PaymentDeductionTypes({ types = [], filters }: { types: 
                     <div className="card-body p-0 overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                     <th className="text-left px-4 py-2">Name</th>
                                     <th className="text-left px-3 py-2 w-32">Recoverable</th>
                                     <th className="text-right px-3 py-2 w-24">Default %</th>
@@ -105,10 +105,10 @@ export default function PaymentDeductionTypes({ types = [], filters }: { types: 
                                     <tr key={row.id} className="border-b border-surface-50 hover:bg-surface-50/60">
                                         <td className="px-4 py-2.5">
                                             <p className="font-semibold text-surface-900">{row.name}</p>
-                                            {row.name_bn && <p className="text-[11px] text-surface-500">{row.name_bn}</p>}
+                                            {row.name_bn && <p className="text-caption text-surface-500">{row.name_bn}</p>}
                                         </td>
                                         <td className="px-3 py-2.5">
-                                            <span className={`text-[10px] px-1.5 py-0.5 rounded border font-bold ${row.is_recoverable
+                                            <span className={`text-2xs px-1.5 py-0.5 rounded border font-bold ${row.is_recoverable
                                                 ? 'bg-amber-50 text-amber-700 border-amber-200'
                                                 : 'bg-surface-100 text-surface-600 border-surface-200'}`}>
                                                 {row.is_recoverable ? 'stays a due' : 'settles the bill'}
@@ -121,7 +121,7 @@ export default function PaymentDeductionTypes({ types = [], filters }: { types: 
                                             {row.deductions_count || '—'}
                                         </td>
                                         <td className="px-3 py-2.5">
-                                            <span className={`text-[10px] px-1.5 py-0.5 rounded border font-bold ${row.is_active
+                                            <span className={`text-2xs px-1.5 py-0.5 rounded border font-bold ${row.is_active
                                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                 : 'bg-surface-100 text-surface-500 border-surface-200'}`}>
                                                 {row.is_active ? 'Active' : 'Inactive'}
@@ -194,7 +194,7 @@ export default function PaymentDeductionTypes({ types = [], filters }: { types: 
                                     onChange={(e) => form.setData('is_recoverable', e.target.checked)} />
                                 <span>
                                     <span className="text-sm font-bold text-surface-900">Recoverable</span>
-                                    <span className="block text-[11px] text-surface-500 leading-tight mt-0.5">
+                                    <span className="block text-caption text-surface-500 leading-tight mt-0.5">
                                         BITAC gets this money back later (security, performance deposit).
                                         It stays in the client's dues until released. Leave off for tax
                                         deducted at source, penalties and rounding — those settle the bill.

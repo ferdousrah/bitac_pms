@@ -85,7 +85,7 @@ export default function EmojiPicker({ onPick, onClose }: { onPick: (emoji: strin
                     </button>
                 ))}
             </div>
-            <p className="px-3 pt-2 text-[10px] font-bold uppercase tracking-wider text-surface-400">{current.label}</p>
+            <p className="px-3 pt-2 text-2xs font-bold uppercase tracking-wider text-surface-400">{current.label}</p>
             <div className="grid grid-cols-8 gap-0.5 p-2 max-h-52 overflow-y-auto">
                 {current.emojis.map(e => (
                     <button key={e} type="button" onClick={() => pick(e)}

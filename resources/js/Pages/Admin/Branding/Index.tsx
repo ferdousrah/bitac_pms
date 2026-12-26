@@ -133,7 +133,7 @@ export default function BrandingIndex({ settings }: any) {
                                             {(settings.logo_url || data.logo) && !data.remove_logo && (
                                                 <button type="button" onClick={() => { setData('remove_logo', true); setData('logo', null); }}
                                                     className="text-xs text-red-600 hover:text-red-700 font-medium">
-                                                    <i className="fi fi-rr-trash text-[10px] mr-1" />Remove logo
+                                                    <i className="fi fi-rr-trash text-2xs mr-1" />Remove logo
                                                 </button>
                                             )}
                                             {errors.logo && <p className="form-error">{errors.logo}</p>}
@@ -253,7 +253,7 @@ export default function BrandingIndex({ settings }: any) {
                                         {/* Mini sidebar preview */}
                                         <div className="flex h-[400px] border border-surface-100 rounded-xl m-4 overflow-hidden">
                                             {/* Sidebar mock */}
-                                            <div className="w-[140px] shrink-0 flex flex-col text-white text-[10px]"
+                                            <div className="w-[140px] shrink-0 flex flex-col text-white text-2xs"
                                                 style={{ background: `linear-gradient(to bottom, ${data.sidebar_color}, ${data.sidebar_accent})` }}>
                                                 {/* Logo area */}
                                                 <div className="p-3 border-b border-white/10 flex items-center gap-2">
@@ -266,7 +266,7 @@ export default function BrandingIndex({ settings }: any) {
                                                     ) : (
                                                         <div className="w-6 h-6 rounded-md flex items-center justify-center"
                                                             style={{ background: `linear-gradient(135deg, ${data.primary_color}, ${data.primary_color}dd)` }}>
-                                                            <i className="fi fi-sr-industry-windows text-white text-[8px] leading-none" />
+                                                            <i className="fi fi-sr-industry-windows text-white text-2xs leading-none" />
                                                         </div>
                                                     )}
                                                     <div className="min-w-0">
@@ -294,7 +294,7 @@ export default function BrandingIndex({ settings }: any) {
                                             {/* Content mock */}
                                             <div className="flex-1 bg-surface-50 flex flex-col min-w-0">
                                                 <div className="h-8 bg-white border-b border-surface-100 flex items-center px-3">
-                                                    <div className="text-[9px] font-bold text-surface-900">Dashboard</div>
+                                                    <div className="text-2xs font-bold text-surface-900">Dashboard</div>
                                                 </div>
                                                 <div className="flex-1 p-3 space-y-2">
                                                     {/* Stat cards mock */}
@@ -317,10 +317,10 @@ export default function BrandingIndex({ settings }: any) {
                                                     </div>
                                                     {/* Button mock */}
                                                     <div className="flex gap-1.5">
-                                                        <div className="px-3 py-1 rounded-md text-white text-[8px] font-semibold" style={{ backgroundColor: data.primary_color }}>
+                                                        <div className="px-3 py-1 rounded-md text-white text-2xs font-semibold" style={{ backgroundColor: data.primary_color }}>
                                                             Primary Button
                                                         </div>
-                                                        <div className="px-3 py-1 rounded-md border border-surface-200 text-surface-500 text-[8px]">
+                                                        <div className="px-3 py-1 rounded-md border border-surface-200 text-surface-500 text-2xs">
                                                             Outline
                                                         </div>
                                                     </div>

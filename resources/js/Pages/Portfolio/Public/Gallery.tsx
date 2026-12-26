@@ -75,7 +75,7 @@ export default function Gallery({ photos, albums, bitac, links }: Props) {
                                 )}
                                 {(g.title || g.caption) && (
                                     <span className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 to-transparent text-left opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <span className="block text-[11px] font-semibold text-white line-clamp-2">
+                                        <span className="block text-caption font-semibold text-white line-clamp-2">
                                             {g.title || g.caption}
                                         </span>
                                     </span>

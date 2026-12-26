@@ -71,7 +71,7 @@ export default function CustomerComplaintsIndex({ complaints }: any) {
                                             {c.work_order ? (
                                                 <div>
                                                     <div className="font-bold text-surface-900">Job #{c.work_order.job_number ?? '—'}</div>
-                                                    <div className="text-[11px] text-surface-400 font-mono mt-0.5">{c.work_order.wo_number}</div>
+                                                    <div className="text-caption text-surface-400 font-mono mt-0.5">{c.work_order.wo_number}</div>
                                                 </div>
                                             ) : (
                                                 <span className="text-surface-300">—</span>

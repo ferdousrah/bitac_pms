@@ -89,7 +89,7 @@ export default function TaxRecordIndex({ kind, labels, basePath, entries, summar
             <div className="space-y-5 animate-fade-in">
                 <div className="flex flex-col lg:flex-row lg:items-end gap-4 justify-between">
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-brand-600">Billing &amp; Accounts</div>
+                        <div className="text-caption font-bold uppercase tracking-wider text-brand-600">Billing &amp; Accounts</div>
                         <h1 className="text-xl font-bold text-surface-900 leading-snug">{labels.title}</h1>
                         <p className="text-sm text-surface-500">{labels.subtitle}</p>
                     </div>
@@ -105,13 +105,13 @@ export default function TaxRecordIndex({ kind, labels, basePath, entries, summar
 
                 <div className="grid grid-cols-2 gap-3 max-w-xl">
                     <div className="card card-body !py-3">
-                        <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">
+                        <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold">
                             Total {kind.toUpperCase()}{hasFilters ? ' (filtered)' : ''}
                         </div>
                         <div className="text-lg font-bold text-surface-900 tabular-nums mt-0.5">৳ {money(summary.total)}</div>
                     </div>
                     <div className="card card-body !py-3">
-                        <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">Records</div>
+                        <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold">Records</div>
                         <div className="text-lg font-bold text-surface-900 tabular-nums mt-0.5">{summary.count}</div>
                     </div>
                 </div>
@@ -119,7 +119,7 @@ export default function TaxRecordIndex({ kind, labels, basePath, entries, summar
                 <div className="card">
                     <div className="card-body border-b border-surface-100 grid grid-cols-1 md:grid-cols-[1fr_220px_auto_auto_auto] gap-3">
                         <div className="relative">
-                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                             <input className="form-input !pl-9" value={search} placeholder="Client, bill, certificate no., remarks…"
                                 onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && go({ search })} />
                         </div>
@@ -152,7 +152,7 @@ export default function TaxRecordIndex({ kind, labels, basePath, entries, summar
                             <div className="hidden md:block overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-surface-100 text-[11px] uppercase tracking-wider text-surface-500 font-bold">
+                                        <tr className="border-b border-surface-100 text-caption uppercase tracking-wider text-surface-500 font-bold">
                                             <th className="text-right px-4 py-2.5 w-12">Sl</th>
                                             <th className="text-left px-3 py-2.5 w-28">Date</th>
                                             <th className="text-left px-3 py-2.5">Client</th>
@@ -232,7 +232,7 @@ export default function TaxRecordIndex({ kind, labels, basePath, entries, summar
                             <h3 className="text-sm font-bold text-surface-900">
                                 {editing === 'new' ? `Add ${kind.toUpperCase()} record` : `Edit ${kind.toUpperCase()} record`}
                             </h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">{labels.subtitle}</p>
+                            <p className="text-caption text-surface-500 mt-0.5">{labels.subtitle}</p>
                         </div>
                         <div className="p-5 space-y-4">
                             <div>

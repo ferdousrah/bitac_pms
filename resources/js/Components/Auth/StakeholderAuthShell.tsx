@@ -59,7 +59,7 @@ export default function StakeholderAuthShell({ title, bitac, children }: {
                     </a>
 
                     <div className="relative max-w-lg py-12">
-                        <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-bold text-amber-300">
+                        <div className="inline-flex items-center gap-2.5 text-caption uppercase tracking-[0.2em] font-bold text-amber-300">
                             <span className="h-px w-8 bg-amber-400" /> Stakeholder Portal
                         </div>
                         <h2 className="text-4xl xl:text-[44px] font-bold leading-[1.1] mt-4">
@@ -82,15 +82,15 @@ export default function StakeholderAuthShell({ title, bitac, children }: {
                     </div>
 
                     <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-white/60">
-                        <span className="text-white/45">No account yet? Ask BITAC:</span>
+                        <span className="text-white/60">No account yet? Ask BITAC:</span>
                         {phone && (
                             <a href={telHref(phone)} className="inline-flex items-center gap-2 hover:text-white transition-colors">
-                                <i className="fi fi-rr-phone-call text-[11px] leading-none text-amber-300" />{phone}
+                                <i className="fi fi-rr-phone-call text-caption leading-none text-amber-300" />{phone}
                             </a>
                         )}
                         {bitac?.email && (
                             <a href={`mailto:${bitac.email}`} className="inline-flex items-center gap-2 hover:text-white transition-colors">
-                                <i className="fi fi-rr-envelope text-[11px] leading-none text-amber-300" />{bitac.email}
+                                <i className="fi fi-rr-envelope text-caption leading-none text-amber-300" />{bitac.email}
                             </a>
                         )}
                     </div>
@@ -143,7 +143,7 @@ export function StakeholderHead({ title, lead, badgeIcon = 'fi-rr-handshake' }: 
     return (
         <>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
-                <i className={`fi ${badgeIcon} text-[11px] leading-none`} /> Stakeholder Portal
+                <i className={`fi ${badgeIcon} text-caption leading-none`} /> Stakeholder Portal
             </div>
             <h1 className="text-3xl font-bold text-surface-900 tracking-tight mt-4">{title}</h1>
             <p className="text-[15px] text-surface-600 mt-2 leading-relaxed">{lead}</p>

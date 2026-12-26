@@ -235,7 +235,7 @@ export default function MusakChallanCreate({
                         <div className="card-body p-0 overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-3 py-2">বর্ণনা</th>
                                         <th className="text-left px-2 py-2 w-20">একক</th>
                                         <th className="text-right px-2 py-2 w-24">পরিমাণ</th>
@@ -312,7 +312,7 @@ export default function MusakChallanCreate({
                             </table>
                         </div>
                         {typeof errors.items === 'string' && <p className="form-error px-4 pb-3">{errors.items}</p>}
-                        <div className="px-4 pb-4 text-[11px] text-surface-400">
+                        <div className="px-4 pb-4 text-caption text-surface-400">
                             একক মূল্য includes the tax (AIT) at the কর % beside it, and excludes VAT. মূসক is worked out on the
                             price without the tax, so করসহ মূল্য = একক মূল্য + কর + মূসক — the bill's figure.
                             The columns are rounded to whole taka, as on the printed form.

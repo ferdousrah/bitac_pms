@@ -46,7 +46,7 @@ export default function QCResult({ inspection }: any) {
                                             <span className="badge badge-amber">Item {inspection.item.sequence}</span>
                                         )}
                                         {inspection.sheet_number && (
-                                            <span className="text-[10px] font-mono text-surface-400">Sheet {inspection.sheet_number}</span>
+                                            <span className="text-2xs font-mono text-surface-400">Sheet {inspection.sheet_number}</span>
                                         )}
                                     </div>
                                     {inspection.item ? (
@@ -63,11 +63,11 @@ export default function QCResult({ inspection }: any) {
                                             </>
                                         )}
                                     </p>
-                                    <p className="text-[11px] text-surface-400 mt-1">
-                                        <i className="fi fi-rr-user text-[10px] leading-none mr-1" />
+                                    <p className="text-caption text-surface-400 mt-1">
+                                        <i className="fi fi-rr-user text-2xs leading-none mr-1" />
                                         {inspection.inspector}
                                         <span className="mx-1 text-surface-300">|</span>
-                                        <i className="fi fi-rr-calendar text-[10px] leading-none mr-1" />
+                                        <i className="fi fi-rr-calendar text-2xs leading-none mr-1" />
                                         {inspection.inspected_at}
                                     </p>
                                 </div>

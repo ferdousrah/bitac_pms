@@ -100,7 +100,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
             <div className="space-y-5 animate-fade-in">
                 <div className="flex flex-col lg:flex-row lg:items-end gap-4 justify-between">
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-brand-600">Billing &amp; Accounts</div>
+                        <div className="text-caption font-bold uppercase tracking-wider text-brand-600">Billing &amp; Accounts</div>
                         <h1 className="text-xl font-bold text-surface-900 leading-snug">Money Receipt</h1>
                         <p className="text-sm text-surface-500">
                             A receipt for cash or a cheque received from an organisation. Its own book — it does not change any bill's dues.
@@ -121,7 +121,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                         ['Receipts', String(summary.count)],
                     ] as const).map(([label, value]) => (
                         <div key={label} className="card card-body !py-3">
-                            <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">{label}</div>
+                            <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold">{label}</div>
                             <div className="text-lg font-bold text-surface-900 tabular-nums mt-0.5">{value}</div>
                         </div>
                     ))}
@@ -130,7 +130,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                 <div className="card">
                     <div className="card-body border-b border-surface-100 grid grid-cols-1 md:grid-cols-[1fr_220px_130px_auto_auto_auto] gap-3">
                         <div className="relative">
-                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                             <input className="form-input !pl-9" value={search} placeholder="Receipt no., organisation, purpose, cheque no.…"
                                 onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && go({ search })} />
                         </div>
@@ -168,7 +168,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                             <div className="hidden md:block overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-surface-100 text-[11px] uppercase tracking-wider text-surface-500 font-bold">
+                                        <tr className="border-b border-surface-100 text-caption uppercase tracking-wider text-surface-500 font-bold">
                                             <th className="text-right px-4 py-2.5 w-12">Sl</th>
                                             <th className="text-left px-3 py-2.5">Receipt No.</th>
                                             <th className="text-left px-3 py-2.5 w-28">Date</th>
@@ -190,12 +190,12 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                                                 <td className="px-3 py-2.5 text-xs text-surface-600 whitespace-nowrap">{r.date_label}</td>
                                                 <td className="px-3 py-2.5 text-surface-900">
                                                     {r.payer_name}
-                                                    {r.bill && <div className="text-[11px] text-surface-500">Bill <Link href={`/invoices/${r.invoice_id}`} className="font-mono text-brand-600 hover:underline">{r.bill}</Link></div>}
+                                                    {r.bill && <div className="text-caption text-surface-500">Bill <Link href={`/invoices/${r.invoice_id}`} className="font-mono text-brand-600 hover:underline">{r.bill}</Link></div>}
                                                 </td>
                                                 <td className="px-3 py-2.5 text-surface-700">
                                                     {r.purpose}
-                                                    {r.details && <div className="text-[11px] text-surface-500">{r.details}</div>}
-                                                    {r.status === 'cancelled' && r.cancel_reason && <div className="text-[11px] text-red-600">Cancelled: {r.cancel_reason}</div>}
+                                                    {r.details && <div className="text-caption text-surface-500">{r.details}</div>}
+                                                    {r.status === 'cancelled' && r.cancel_reason && <div className="text-caption text-red-600">Cancelled: {r.cancel_reason}</div>}
                                                 </td>
                                                 <td className="px-3 py-2.5 text-xs text-surface-600">
                                                     {r.method === 'cash' ? 'Cash' : <>Cheque <span className="font-mono">{r.cheque_no}</span>{r.bank_name && <div>{r.bank_name}</div>}</>}
@@ -253,7 +253,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                     <form onSubmit={save} className="relative bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto">
                         <div className="px-5 py-3 border-b border-surface-100">
                             <h3 className="text-sm font-bold text-surface-900">{editing === 'new' ? 'New money receipt' : `Edit receipt ${(editing as Receipt).receipt_no}`}</h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">Prints on the receipt book's layout — the payer's copy and the office copy on one sheet.</p>
+                            <p className="text-caption text-surface-500 mt-0.5">Prints on the receipt book's layout — the payer's copy and the office copy on one sheet.</p>
                         </div>
                         <div className="p-5 space-y-4">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -282,7 +282,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                                     <input className="form-input" value={d.payer_name} placeholder="Name of the organisation"
                                         onChange={(e) => form.setData('payer_name', e.target.value)} />
                                 )}
-                                <button type="button" className="text-[11px] font-semibold text-brand-600 mt-1"
+                                <button type="button" className="text-caption font-semibold text-brand-600 mt-1"
                                     onClick={() => form.setData((x) => ({ ...x, other: !x.other, customer_id: '', payer_name: '', invoice_id: '' }))}>
                                     {d.other ? '← Pick from the list' : 'Not on the list? Type the name'}
                                 </button>
@@ -349,7 +349,7 @@ export default function MoneyReceiptIndex({ receipts, summary, filters, customer
                                         <option value="">— None —</option>
                                         {clientBills.map((b) => <option key={b.id} value={b.id}>{b.number} · ৳ {money(b.total)}</option>)}
                                     </select>
-                                    <p className="text-[11px] text-surface-500 mt-1">This does not settle the bill — record the payment on the bill itself.</p>
+                                    <p className="text-caption text-surface-500 mt-1">This does not settle the bill — record the payment on the bill itself.</p>
                                     {form.errors.invoice_id && <p className="form-error">{form.errors.invoice_id}</p>}
                                 </div>
                             )}

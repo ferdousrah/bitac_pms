@@ -91,7 +91,7 @@ export default function MusakChallanIndex({ challans, filters = {}, canSign = fa
                         ) : (
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2 w-24">নম্বর</th>
                                         <th className="text-left px-3 py-2">ক্রেতা</th>
                                         <th className="text-left px-3 py-2 w-36">বিআইএন</th>
@@ -112,16 +112,16 @@ export default function MusakChallanIndex({ challans, filters = {}, canSign = fa
                                             </td>
                                             <td className="px-3 py-2.5 text-right tabular-nums">৳ {money(c.total)}</td>
                                             <td className="px-3 py-2.5">
-                                                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold uppercase ${
+                                                <span className={`text-2xs px-1.5 py-0.5 rounded border font-semibold uppercase ${
                                                     c.status === 'issued'
                                                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                         : 'bg-surface-100 text-surface-500 border-surface-200'
                                                 }`}>{c.status}</span>
                                                 {c.signed_by
-                                                    ? <div className="text-[10px] text-emerald-700 mt-1" title={c.signed_at ?? ''}>
+                                                    ? <div className="text-2xs text-emerald-700 mt-1" title={c.signed_at ?? ''}>
                                                         <i className="fi fi-rr-signature mr-0.5" />Signed · {c.signed_by}
                                                       </div>
-                                                    : <div className="text-[10px] text-surface-400 mt-1">Not signed</div>}
+                                                    : <div className="text-2xs text-surface-400 mt-1">Not signed</div>}
                                             </td>
                                             <td className="px-4 py-2.5">
                                                 <div className="flex items-center justify-end gap-1.5">
@@ -132,19 +132,19 @@ export default function MusakChallanIndex({ challans, filters = {}, canSign = fa
                                                                 title: `${copy.label} কপি — ${c.challan_no ?? c.id}`,
                                                             })}
                                                             title={`${copy.label} কপি`}
-                                                            className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+                                                            className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
                                                             {copy.label}
                                                         </button>
                                                     ))}
                                                     {canSign && (c.signed_by ? (
                                                         <button onClick={() => unsign(c)} title="Remove signature"
-                                                            className="px-2 py-1 rounded-lg text-[11px] font-semibold text-surface-500 hover:bg-surface-100">
+                                                            className="px-2 py-1 rounded-lg text-caption font-semibold text-surface-500 hover:bg-surface-100">
                                                             Unsign
                                                         </button>
                                                     ) : (
                                                         <button onClick={() => setSigning(c)} title="Sign Document"
-                                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-white bg-brand-600 hover:bg-brand-500">
-                                                            <i className="fi fi-rr-signature text-[10px] leading-none" /> Sign
+                                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold text-white bg-brand-600 hover:bg-brand-500">
+                                                            <i className="fi fi-rr-signature text-2xs leading-none" /> Sign
                                                         </button>
                                                     ))}
                                                     <Link href={`/musak-challans/${c.id}/edit`} title="Edit"
@@ -178,7 +178,7 @@ export default function MusakChallanIndex({ challans, filters = {}, canSign = fa
                             </div>
                             <div>
                                 <h3 className="text-sm font-bold text-surface-900">Sign চালানপত্র {signing.challan_no ?? `#${signing.id}`}</h3>
-                                <p className="text-[11px] text-surface-500 leading-tight mt-0.5">
+                                <p className="text-caption text-surface-500 leading-tight mt-0.5">
                                     Your signature prints at স্বাক্ষর, with your name and designation as the দায়িত্বপ্রাপ্ত ব্যক্তি.
                                 </p>
                             </div>

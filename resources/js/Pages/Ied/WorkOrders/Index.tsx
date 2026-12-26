@@ -67,12 +67,12 @@ export default function IedWorkOrdersInbox({ workOrders, filters }: any) {
                                                 {wo.job_number ? (
                                                     <span className="font-mono text-xs text-surface-700">{wo.job_number}</span>
                                                 ) : (
-                                                    <span className="text-[10px] text-surface-300 italic">pending</span>
+                                                    <span className="text-2xs text-surface-300 italic">pending</span>
                                                 )}
                                             </td>
                                             <td>
                                                 <div className="font-semibold text-surface-900 text-sm">{wo.customer_name}</div>
-                                                {wo.rfq_id && <div className="text-[10px] text-surface-400">RFQ #{wo.rfq_id}</div>}
+                                                {wo.rfq_id && <div className="text-2xs text-surface-400">RFQ #{wo.rfq_id}</div>}
                                             </td>
                                             <td>
                                                 {wo.customer_po_no ? (
@@ -96,13 +96,13 @@ export default function IedWorkOrdersInbox({ workOrders, filters }: any) {
                                             </td>
                                             <td>
                                                 {wo.source === 'customer_portal' ? (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold uppercase">
-                                                        <i className="fi fi-rr-building text-[9px]" /> Customer
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-2xs font-bold uppercase">
+                                                        <i className="fi fi-rr-building text-2xs" /> Customer
                                                     </span>
                                                 ) : (
                                                     <div className="text-xs">
                                                         <div className="text-surface-700 font-medium">{wo.created_by ?? '—'}</div>
-                                                        <div className="text-[10px] text-surface-400">{wo.created_at}</div>
+                                                        <div className="text-2xs text-surface-400">{wo.created_at}</div>
                                                     </div>
                                                 )}
                                             </td>

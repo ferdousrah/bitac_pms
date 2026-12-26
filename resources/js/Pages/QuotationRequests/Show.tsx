@@ -53,7 +53,7 @@ export default function QuotationRequestShow({ request: r, customers, suggestedC
                             <i className="fi fi-rr-arrow-left text-xs leading-none" /> All requests
                         </Link>
                         <h1 className="font-mono text-lg font-bold text-surface-900">{r.reference_no}</h1>
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${QR_STATUS_BADGE[r.status] ?? QR_STATUS_BADGE.closed}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border ${QR_STATUS_BADGE[r.status] ?? QR_STATUS_BADGE.closed}`}>
                             {r.status_label}
                         </span>
                     </div>
@@ -69,7 +69,7 @@ export default function QuotationRequestShow({ request: r, customers, suggestedC
                             {r.rfq.status === 'draft' && ' It is still a draft — complete and submit it from the RFQ.'}
                         </div>
                         <Link href={r.rfq.status === 'draft' ? `/rfqs/${r.rfq.id}/edit` : `/rfqs/${r.rfq.id}`} className="btn-primary btn-sm shrink-0">
-                            Open RFQ #{r.rfq.id} <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                            Open RFQ #{r.rfq.id} <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                         </Link>
                     </div>
                 )}
@@ -96,7 +96,7 @@ export default function QuotationRequestShow({ request: r, customers, suggestedC
                                             {images.map((f) => (
                                                 <a key={f.id} href={f.url} target="_blank" rel="noopener" className="group block rounded-xl border border-surface-200 overflow-hidden">
                                                     <img src={f.url} alt={f.name} className="w-full aspect-[4/3] object-cover bg-surface-50 group-hover:opacity-90" loading="lazy" />
-                                                    <div className="px-2.5 py-1.5 text-[11px] text-surface-700 truncate">{f.name}</div>
+                                                    <div className="px-2.5 py-1.5 text-caption text-surface-700 truncate">{f.name}</div>
                                                 </a>
                                             ))}
                                         </div>
@@ -115,7 +115,7 @@ export default function QuotationRequestShow({ request: r, customers, suggestedC
                                             ))}
                                         </ul>
                                     )}
-                                    <p className="text-[11px] text-surface-500">Sent by a member of the public — open with the usual care.</p>
+                                    <p className="text-caption text-surface-500">Sent by a member of the public — open with the usual care.</p>
                                 </div>
                             )}
                         </Card>
@@ -142,7 +142,7 @@ export default function QuotationRequestShow({ request: r, customers, suggestedC
                                     </div>
                                 )}
                             </div>
-                            {r.ip && <div className="mt-3 text-[11px] text-surface-400">Sent from {r.ip}</div>}
+                            {r.ip && <div className="mt-3 text-caption text-surface-400">Sent from {r.ip}</div>}
                         </Card>
 
                         <Card title="Convert to RFQ">
@@ -234,7 +234,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
 function Fact({ label, value }: { label: string; value: string }) {
     return (
         <div className="rounded-xl bg-surface-50 border border-surface-100 px-3 py-2.5">
-            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</div>
+            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</div>
             <div className="text-sm font-semibold text-surface-900 mt-0.5">{value}</div>
         </div>
     );

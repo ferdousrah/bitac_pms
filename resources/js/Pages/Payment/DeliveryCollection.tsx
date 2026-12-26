@@ -65,23 +65,23 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                 <div className="card">
                     <div className="card-body flex flex-wrap items-end gap-3">
                         <div>
-                            <label className="form-label !text-[11px]">From</label>
+                            <label className="form-label !text-caption">From</label>
                             <input type="date" className="form-input !py-1.5 text-sm" value={f.from} onChange={(e) => apply({ from: e.target.value })} />
                         </div>
                         <div>
-                            <label className="form-label !text-[11px]">To</label>
+                            <label className="form-label !text-caption">To</label>
                             <input type="date" className="form-input !py-1.5 text-sm" value={f.to} onChange={(e) => apply({ to: e.target.value })} />
                         </div>
                         <div className="min-w-[14rem] flex-1 sm:flex-none">
-                            <label className="form-label !text-[11px]">Client</label>
+                            <label className="form-label !text-caption">Client</label>
                             <select className="form-select !py-1.5 text-sm w-full" value={f.customer_id} onChange={(e) => apply({ customer_id: e.target.value })}>
                                 <option value="">All clients</option>
                                 {customers.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
                             </select>
                         </div>
                         <div className="relative flex-1 min-w-[12rem]">
-                            <label className="form-label !text-[11px]">Search</label>
-                            <i className="fi fi-rr-search absolute left-3 bottom-[0.7rem] text-[11px] leading-none text-surface-400" />
+                            <label className="form-label !text-caption">Search</label>
+                            <i className="fi fi-rr-search absolute left-3 bottom-[0.7rem] text-caption leading-none text-surface-400" />
                             <input className="form-input !py-1.5 !pl-8 text-sm w-full" placeholder="Job no., WO no., client…  (Enter)"
                                 value={f.search} onChange={(e) => setF({ ...f, search: e.target.value })}
                                 onKeyDown={(e) => e.key === 'Enter' && apply()} />
@@ -98,7 +98,7 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                 <div className="rounded-2xl border border-surface-200 bg-white shadow-sm overflow-hidden">
                     <div className="grid grid-cols-1 lg:grid-cols-12">
                         <div className="lg:col-span-4 p-5 bg-gradient-to-br from-surface-50 via-white to-white lg:border-r border-surface-100">
-                            <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">Gap — delivered, not yet paid</p>
+                            <p className="text-caption uppercase tracking-wider font-bold text-surface-400">Gap — delivered, not yet paid</p>
                             <p className={`text-3xl font-bold tabular-nums mt-1 leading-none ${totals.gap < 0 ? 'text-sky-700' : 'text-surface-900'}`}>
                                 {money(totals.gap)}
                             </p>
@@ -109,7 +109,7 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                                 <div className="h-2 rounded-full bg-surface-100 overflow-hidden">
                                     <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${paidPct}%` }} />
                                 </div>
-                                <p className="text-[11px] text-surface-400 mt-1.5">
+                                <p className="text-caption text-surface-400 mt-1.5">
                                     {paidPct.toFixed(paidPct > 0 && paidPct < 1 ? 1 : 0)}% of the delivered value paid
                                     {totals.gap < 0 && ' · more received than delivered (advance)'}
                                 </p>
@@ -125,9 +125,9 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                                 { label: 'Not yet billed', value: totals.not_billed, tone: totals.not_billed > 0 ? 'text-rose-600' : 'text-surface-300', hint: 'delivered, no bill' },
                             ].map((c) => (
                                 <div key={c.label} className="bg-white p-4">
-                                    <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{c.label}</p>
+                                    <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">{c.label}</p>
                                     <p className={`text-lg font-bold tabular-nums mt-1 leading-tight ${c.tone}`}>{money(c.value)}</p>
-                                    <p className="text-[10px] text-surface-400 mt-0.5">{c.hint}</p>
+                                    <p className="text-2xs text-surface-400 mt-0.5">{c.hint}</p>
                                 </div>
                             ))}
                         </div>
@@ -145,7 +145,7 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                                 </button>
                             ))}
                         </div>
-                        <span className="text-[11px] text-surface-400">Largest gap first</span>
+                        <span className="text-caption text-surface-400">Largest gap first</span>
                     </div>
                     <div className="card-body p-0 overflow-x-auto">
                         {rows.length === 0 ? (
@@ -161,7 +161,7 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                         ) : (
                             <table className="w-full text-[13px]">
                                 <thead>
-                                    <tr className="border-b border-surface-200 text-[10px] uppercase tracking-wider text-surface-400 font-bold">
+                                    <tr className="border-b border-surface-200 text-2xs uppercase tracking-wider text-surface-400 font-bold">
                                         <th className="text-left px-4 py-2.5">{view === 'clients' ? 'Client' : 'Job'}</th>
                                         {view === 'jobs' && <th className="text-center px-3 py-2.5 w-24">Delivered<br />qty</th>}
                                         <th className="text-right px-3 py-2.5 w-28">Delivered<br />value</th>
@@ -182,14 +182,14 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                                                             className="font-semibold text-surface-900 hover:text-brand-600 transition-colors text-left line-clamp-2">
                                                             {r.customer}
                                                         </button>
-                                                        <div className="text-[11px] text-surface-400 mt-0.5">{r.jobs} job{r.jobs !== 1 ? 's' : ''}</div>
+                                                        <div className="text-caption text-surface-400 mt-0.5">{r.jobs} job{r.jobs !== 1 ? 's' : ''}</div>
                                                     </>
                                                 ) : (
                                                     <>
                                                         <Link href={`/work-orders/${r.id}`} className="font-semibold text-surface-900 hover:text-brand-600 transition-colors">{r.job}</Link>
-                                                        <div className="text-[11px] text-surface-500 truncate">{r.customer}</div>
+                                                        <div className="text-caption text-surface-500 truncate">{r.customer}</div>
                                                         {r.over_billed && (
-                                                            <span className="inline-block mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">Billed more than delivered</span>
+                                                            <span className="inline-block mt-1 text-2xs font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">Billed more than delivered</span>
                                                         )}
                                                     </>
                                                 )}
@@ -202,7 +202,7 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                                             <td className="px-3 py-3 text-right tabular-nums font-semibold text-surface-800">{money(r.delivered_value)}</td>
                                             <td className="px-3 py-3 text-right tabular-nums text-surface-500">
                                                 {money(r.billed)}
-                                                {r.not_billed > 0 && <div className="text-[10px] text-rose-600">{money(r.not_billed)} not billed</div>}
+                                                {r.not_billed > 0 && <div className="text-2xs text-rose-600">{money(r.not_billed)} not billed</div>}
                                             </td>
                                             <td className={`px-3 py-3 text-right tabular-nums ${r.received > 0 ? 'text-emerald-600' : 'text-surface-300'}`}>
                                                 {r.received > 0 ? money(r.received) : '—'}
@@ -236,7 +236,7 @@ export default function DeliveryCollection({ rows = [], clients = [], totals, fi
                     </div>
                 </div>
 
-                <p className="text-[11px] text-surface-400 leading-relaxed px-1">
+                <p className="text-caption text-surface-400 leading-relaxed px-1">
                     <span className="font-semibold text-surface-500">Delivered value</span> is each job's quotation total in proportion to the
                     quantity delivered. <span className="font-semibold text-surface-500">Received</span> is cash from the client — bill payments net
                     of deductions, security released and advances. <span className="font-semibold text-surface-500">At source</span> is income tax /

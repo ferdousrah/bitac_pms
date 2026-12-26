@@ -42,7 +42,7 @@ export default function MaterialCreateEdit({ material, categories = [] }: any) {
                                 <div className="form-group">
                                     <label className="form-label">
                                         Category
-                                        <Link href="/admin/material-categories" className="ml-2 text-[10px] text-brand-600 hover:text-brand-700 font-semibold">
+                                        <Link href="/admin/material-categories" className="ml-2 text-2xs text-brand-600 hover:text-brand-700 font-semibold">
                                             Manage →
                                         </Link>
                                     </label>
@@ -102,7 +102,7 @@ export default function MaterialCreateEdit({ material, categories = [] }: any) {
                                     {/* kg/In³ auto-derived from kg/m³ — kept in lockstep on save.
                                         Per BITAC master file: EN-24 @ 7850 kg/m³ → 0.1286 kg/In³. */}
                                     {Number(data.density_kg_m3) > 0 && (
-                                        <p className="text-[11px] text-surface-500 mt-1">
+                                        <p className="text-caption text-surface-500 mt-1">
                                             ≈ <span className="font-mono">{(Number(data.density_kg_m3) / 61023.7440947).toFixed(5)}</span> kg/In³ <span className="text-surface-400">(auto-computed)</span>
                                         </p>
                                     )}

@@ -77,7 +77,7 @@ function ToolIndicator({ tools }: { tools: string[] }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-semibold"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-caption font-semibold"
         >
             <Loader2 className="w-3 h-3 animate-spin shrink-0" />
             {tools.map(t => TOOL_DISPLAY[t] || t.replace(/_/g, ' ')).join(' → ')}
@@ -102,7 +102,7 @@ function DownloadCard({ url, filename, type }: { url: string; filename: string; 
             <span className="text-xl">{fi.icon}</span>
             <div className="flex-1 min-w-0">
                 <div className="text-xs font-bold truncate">{filename}</div>
-                <div className="text-[10px] opacity-70">{fi.label} · Click to download</div>
+                <div className="text-2xs opacity-70">{fi.label} · Click to download</div>
             </div>
             <svg className="w-4 h-4 shrink-0 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -210,7 +210,7 @@ function PresentationLaunchButton({ onClick }: { onClick: () => void }) {
                 </div>
                 <div className="flex-1 text-left">
                     <div className="font-bold">Start Live Presentation</div>
-                    <div className="text-[10px] text-white/60 font-normal">Voice narration · Interactive Q&A · Fullscreen</div>
+                    <div className="text-2xs text-white/60 font-normal">Voice narration · Interactive Q&A · Fullscreen</div>
                 </div>
                 <Play className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
             </div>
@@ -299,7 +299,7 @@ function MarkdownLite({ text, onQuickReply }: { text: string; onQuickReply?: (te
                 // Bold + inline code
                 let html = line
                     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                    .replace(/`(.+?)`/g, '<code class="px-1 py-0.5 bg-surface-100 rounded text-[11px] font-mono">$1</code>');
+                    .replace(/`(.+?)`/g, '<code class="px-1 py-0.5 bg-surface-100 rounded text-caption font-mono">$1</code>');
                 // Bullets
                 if (/^[-*]\s/.test(line)) {
                     return <div key={i} className="flex gap-2 pl-1">
@@ -320,7 +320,7 @@ function MarkdownLite({ text, onQuickReply }: { text: string; onQuickReply?: (te
                 if (line.includes('|') && !line.match(/^[\s|:-]+$/)) {
                     const cells = line.split('|').map(c => c.trim()).filter(Boolean);
                     return (
-                        <div key={i} className="flex gap-2 text-[11px]">
+                        <div key={i} className="flex gap-2 text-caption">
                             {cells.map((c, j) => (
                                 <span key={j} className="flex-1 truncate" dangerouslySetInnerHTML={{ __html: c.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') }} />
                             ))}
@@ -888,7 +888,7 @@ export default function ChatPanel() {
                         <span className="absolute inset-0 rounded-2xl animate-ping bg-brand-500 opacity-20" style={{ animationDuration: '3s' }} />
                         {/* Unread badge */}
                         {unread > 0 && (
-                            <span className="absolute -top-1 -right-1 min-w-5 h-5 flex items-center justify-center px-1 rounded-full bg-red-500 text-white text-[10px] font-bold border-2 border-white">
+                            <span className="absolute -top-1 -right-1 min-w-5 h-5 flex items-center justify-center px-1 rounded-full bg-red-500 text-white text-2xs font-bold border-2 border-white">
                                 {unread}
                             </span>
                         )}
@@ -917,7 +917,7 @@ export default function ChatPanel() {
                                         </div>
                                         <div>
                                             <h2 className="text-sm font-bold text-white leading-none">Oli</h2>
-                                            <p className="text-[10px] text-surface-400 mt-0.5">{botSubtitle}</p>
+                                            <p className="text-2xs text-surface-400 mt-0.5">{botSubtitle}</p>
                                         </div>
                                     </div>
                                     <button onClick={resetChat} title="New chat"
@@ -936,14 +936,14 @@ export default function ChatPanel() {
                                                     : 'text-surface-400 hover:bg-white/10 hover:text-white'
                                             }`}>
                                             <div className="flex items-center gap-2">
-                                                {c.pinned && <span className="text-[10px]">📌</span>}
+                                                {c.pinned && <span className="text-2xs">📌</span>}
                                                 <span className="font-medium truncate flex-1">{c.title}</span>
                                                 <button onClick={(e) => { e.stopPropagation(); deleteConversation(c.id); }}
                                                     className="hidden group-hover:block p-0.5 rounded text-surface-500 hover:text-red-400">
                                                     <X className="w-3 h-3" />
                                                 </button>
                                             </div>
-                                            <div className="text-[10px] text-surface-500 mt-0.5">{c.updated_at}</div>
+                                            <div className="text-2xs text-surface-500 mt-0.5">{c.updated_at}</div>
                                         </button>
                                     ))}
                                     {conversations.length === 0 && (
@@ -954,15 +954,15 @@ export default function ChatPanel() {
                                 {/* Sidebar footer */}
                                 <div className="p-3 border-t border-white/10 flex items-center gap-2">
                                     <button onClick={() => { setTtsEnabled(!ttsEnabled); window.speechSynthesis?.cancel(); }}
-                                        className={`flex-1 py-2 rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-colors ${ttsEnabled ? 'bg-white/20 text-white' : 'text-surface-500 hover:bg-white/10 hover:text-white'}`}>
+                                        className={`flex-1 py-2 rounded-lg text-2xs font-semibold uppercase tracking-wider transition-colors ${ttsEnabled ? 'bg-white/20 text-white' : 'text-surface-500 hover:bg-white/10 hover:text-white'}`}>
                                         {ttsEnabled ? '🔊 Voice On' : '🔇 Voice Off'}
                                     </button>
                                     <button onClick={() => { setFullscreen(false); }}
-                                        className="py-2 px-3 rounded-lg text-surface-500 hover:bg-white/10 hover:text-white text-[10px] font-semibold uppercase tracking-wider transition-colors">
+                                        className="py-2 px-3 rounded-lg text-surface-500 hover:bg-white/10 hover:text-white text-2xs font-semibold uppercase tracking-wider transition-colors">
                                         <Minimize2 className="w-3.5 h-3.5" />
                                     </button>
                                     <button onClick={() => { setOpen(false); setFullscreen(false); }}
-                                        className="py-2 px-3 rounded-lg text-surface-500 hover:bg-white/10 hover:text-white text-[10px] font-semibold uppercase tracking-wider transition-colors">
+                                        className="py-2 px-3 rounded-lg text-surface-500 hover:bg-white/10 hover:text-white text-2xs font-semibold uppercase tracking-wider transition-colors">
                                         <X className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
@@ -981,7 +981,7 @@ export default function ChatPanel() {
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-white leading-none">Oli</h3>
-                                    <p className="text-[10px] text-white/60 mt-0.5">
+                                    <p className="text-2xs text-white/60 mt-0.5">
                                         {loading ? 'Thinking...' : botSubtitle}
                                     </p>
                                 </div>
@@ -1047,7 +1047,7 @@ export default function ChatPanel() {
                                 >
                                     <div className="p-3 max-h-52 overflow-y-auto space-y-1">
                                         <div className="flex items-center justify-between mb-2">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-surface-400">Chat History</span>
+                                            <span className="text-2xs font-bold uppercase tracking-wider text-surface-400">Chat History</span>
                                             <button onClick={() => setShowHistory(false)} className="text-surface-400 hover:text-surface-600">
                                                 <X className="w-3.5 h-3.5" />
                                             </button>
@@ -1064,15 +1064,15 @@ export default function ChatPanel() {
                                             >
                                                 <button onClick={() => loadConversation(c.id)} className="flex-1 min-w-0 text-left">
                                                     <div className="flex items-center gap-1.5">
-                                                        {c.pinned && <span className="text-amber-500 text-[10px]">📌</span>}
+                                                        {c.pinned && <span className="text-amber-500 text-2xs">📌</span>}
                                                         <span className="font-medium truncate">{c.title}</span>
                                                     </div>
-                                                    <div className="text-[10px] text-surface-400 mt-0.5">{c.updated_at}</div>
+                                                    <div className="text-2xs text-surface-400 mt-0.5">{c.updated_at}</div>
                                                 </button>
                                                 <div className="hidden group-hover:flex items-center gap-0.5 shrink-0">
                                                     <button onClick={() => togglePin(c.id)} title={c.pinned ? 'Unpin' : 'Pin'}
                                                         className="p-1 rounded text-surface-400 hover:text-amber-500 hover:bg-amber-50">
-                                                        <span className="text-[10px]">{c.pinned ? '📌' : '📍'}</span>
+                                                        <span className="text-2xs">{c.pinned ? '📌' : '📍'}</span>
                                                     </button>
                                                     <button onClick={() => deleteConversation(c.id)} title="Delete"
                                                         className="p-1 rounded text-surface-400 hover:text-red-500 hover:bg-red-50">
@@ -1145,7 +1145,7 @@ export default function ChatPanel() {
                                         {showDateSep && (
                                             <div className="flex items-center gap-3 my-3">
                                                 <div className="flex-1 h-px bg-surface-200" />
-                                                <span className="text-[9px] font-bold uppercase tracking-wider text-surface-400">
+                                                <span className="text-2xs font-bold uppercase tracking-wider text-surface-400">
                                                     {ts.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
                                                 </span>
                                                 <div className="flex-1 h-px bg-surface-200" />
@@ -1160,7 +1160,7 @@ export default function ChatPanel() {
                                         >
                                             {/* Avatar */}
                                             {showAvatar && (
-                                            <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 text-white"
+                                            <div className="w-7 h-7 rounded-full flex items-center justify-center text-2xs font-bold shrink-0 mt-0.5 text-white"
                                                 style={{ background: isUser ? primaryColor : '#334155' }}>
                                                 {isUser ? userName.charAt(0).toUpperCase() : '✦'}
                                             </div>
@@ -1198,7 +1198,7 @@ export default function ChatPanel() {
                                                     {/* File attachment preview */}
                                                     {msg.attachment && (
                                                         <div className="mt-2 pt-2 border-t border-brand-200/50">
-                                                            <div className="flex items-center gap-2 text-[11px]">
+                                                            <div className="flex items-center gap-2 text-caption">
                                                                 <Paperclip className="w-3 h-3 shrink-0" />
                                                                 <span className="truncate">{msg.attachment.name}</span>
                                                             </div>
@@ -1211,7 +1211,7 @@ export default function ChatPanel() {
                                                     {/* Tool calls badge */}
                                                     {msg.toolCalls && msg.toolCalls.length > 0 && (
                                                         <div className="mt-2 pt-2 border-t border-surface-200/60">
-                                                            <div className="flex items-center gap-1 text-[10px] text-surface-400 font-semibold">
+                                                            <div className="flex items-center gap-1 text-2xs text-surface-400 font-semibold">
                                                                 <Zap className="w-3 h-3 text-brand-400" />
                                                                 {msg.toolCalls.map((t: any) => t.display_name || t.name.replace(/_/g, ' ')).join(' → ')}
                                                             </div>
@@ -1236,7 +1236,7 @@ export default function ChatPanel() {
                                                         <div className="mt-2 pt-2 border-t border-surface-200/60 flex flex-wrap gap-1.5">
                                                             {msg.options.map(opt => (
                                                                 <button key={opt.value} onClick={() => handleOption(opt)}
-                                                                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold
+                                                                    className="px-2.5 py-1 rounded-lg text-caption font-semibold
                                                                                bg-brand-50 text-brand-700 border border-brand-200
                                                                                hover:bg-brand-100 transition-colors">
                                                                     {opt.label}
@@ -1251,7 +1251,7 @@ export default function ChatPanel() {
                                                             {msg.checkboxes.map(cb => (
                                                                 <button key={cb.value}
                                                                     onClick={() => toggleCheckbox(msg.id, cb.value)}
-                                                                    className="flex items-center gap-2 text-[11px] w-full text-left hover:bg-surface-50 px-1 py-0.5 rounded">
+                                                                    className="flex items-center gap-2 text-caption w-full text-left hover:bg-surface-50 px-1 py-0.5 rounded">
                                                                     {cb.checked
                                                                         ? <CheckSquare className="w-3.5 h-3.5 text-brand-500 shrink-0" />
                                                                         : <Square className="w-3.5 h-3.5 text-surface-400 shrink-0" />}
@@ -1266,7 +1266,7 @@ export default function ChatPanel() {
                                                         <div className={`flex items-center gap-0.5 mt-2 -mb-1 opacity-0 group-hover:opacity-100 transition-opacity ${isUser ? 'justify-end' : 'justify-start'}`}>
                                                             <button type="button" title="Copy text"
                                                                 onClick={() => { navigator.clipboard.writeText(msg.content); setCopiedId(msg.id); setTimeout(() => setCopiedId(null), 1500); }}
-                                                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium text-surface-400 hover:text-surface-600 hover:bg-surface-100 transition-colors">
+                                                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-2xs font-medium text-surface-400 hover:text-surface-600 hover:bg-surface-100 transition-colors">
                                                                 {copiedId === msg.id ? <><i className="fi fi-rr-check leading-none text-emerald-500" /> Copied</> : <><i className="fi fi-rr-copy leading-none" /> Copy</>}
                                                             </button>
                                                             {msg.role === 'assistant' && (
@@ -1278,7 +1278,7 @@ export default function ChatPanel() {
                                                                         a.download = `oli-response-${msg.id}.txt`;
                                                                         a.click();
                                                                     }}
-                                                                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium text-surface-400 hover:text-surface-600 hover:bg-surface-100 transition-colors">
+                                                                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-2xs font-medium text-surface-400 hover:text-surface-600 hover:bg-surface-100 transition-colors">
                                                                     <i className="fi fi-rr-download leading-none" /> Save
                                                                 </button>
                                                             )}
@@ -1286,7 +1286,7 @@ export default function ChatPanel() {
                                                     )}
 
                                                     {/* Time — bottom right inside bubble */}
-                                                    <span className="absolute bottom-1.5 right-3 text-[9px] text-surface-400">{timeStr}</span>
+                                                    <span className="absolute bottom-1.5 right-3 text-2xs text-surface-400">{timeStr}</span>
                                                 </div>
                                             </div>
                                         </motion.div>
@@ -1326,7 +1326,7 @@ export default function ChatPanel() {
                                     <div className="text-xs font-semibold text-purple-700">
                                         {pendingImage?.type === 'application/pdf' ? '📄 PDF ready to process' : '📷 Image ready to send'}
                                     </div>
-                                    <div className="text-[10px] text-purple-500 truncate">{pendingImage?.name} · Type a message or press Enter to process</div>
+                                    <div className="text-2xs text-purple-500 truncate">{pendingImage?.name} · Type a message or press Enter to process</div>
                                 </div>
                                 <button type="button" onClick={clearPendingImage}
                                     className="p-1.5 rounded-lg text-purple-400 hover:text-purple-600 hover:bg-purple-100 transition-colors shrink-0">
@@ -1453,7 +1453,7 @@ export default function ChatPanel() {
                                         </button>
                                     </div>
                                 </div>
-                                <p className="text-[9px] text-surface-400 text-center mt-2">
+                                <p className="text-2xs text-surface-400 text-center mt-2">
                                     {botFooter} · Ctrl+Shift+A to toggle
                                 </p>
                             </div>

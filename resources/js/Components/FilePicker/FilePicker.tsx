@@ -339,7 +339,7 @@ export default function FilePicker({
                                         {/* Folders */}
                                         {subfolders.length > 0 && (
                                             <div>
-                                                <div className="text-[10px] font-bold text-surface-400 uppercase tracking-wider mb-2">
+                                                <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider mb-2">
                                                     Folders ({subfolders.length})
                                                 </div>
                                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
@@ -357,10 +357,10 @@ export default function FilePicker({
                                                                     <Folder className={`w-14 h-14 ${colors.icon} group-hover:scale-110 transition-transform`} fill="currentColor" />
                                                                 </div>
                                                                 <div className="p-2">
-                                                                    <div className="text-[11px] font-semibold text-surface-900 truncate" title={folder.name}>
+                                                                    <div className="text-caption font-semibold text-surface-900 truncate" title={folder.name}>
                                                                         {folder.name}
                                                                     </div>
-                                                                    <div className="text-[9px] text-surface-400 mt-0.5">Folder</div>
+                                                                    <div className="text-2xs text-surface-400 mt-0.5">Folder</div>
                                                                 </div>
                                                             </motion.div>
                                                         );
@@ -373,7 +373,7 @@ export default function FilePicker({
                                         {files.length > 0 && (
                                             <div>
                                                 {subfolders.length > 0 && (
-                                                    <div className="text-[10px] font-bold text-surface-400 uppercase tracking-wider mb-2">
+                                                    <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider mb-2">
                                                         Files ({files.length})
                                                     </div>
                                                 )}
@@ -400,19 +400,19 @@ export default function FilePicker({
                                                         ) : (
                                                             <div className={`flex flex-col items-center gap-1 ${colors.icon}`}>
                                                                 <FileText className="w-10 h-10" />
-                                                                <span className="text-[10px] font-bold uppercase">{file.extension}</span>
+                                                                <span className="text-2xs font-bold uppercase">{file.extension}</span>
                                                             </div>
                                                         )}
                                                     </div>
 
                                                     {/* Meta */}
                                                     <div className="p-2">
-                                                        <div className="text-[11px] font-semibold text-surface-900 truncate" title={file.original_name}>
+                                                        <div className="text-caption font-semibold text-surface-900 truncate" title={file.original_name}>
                                                             {file.original_name}
                                                         </div>
-                                                        <div className="text-[9px] text-surface-500 mt-0.5 flex items-center justify-between">
+                                                        <div className="text-2xs text-surface-500 mt-0.5 flex items-center justify-between">
                                                             <span>{file.human_size}</span>
-                                                            <span className={`px-1.5 py-0.5 rounded text-[8px] font-bold uppercase ${colors.bg} ${colors.text}`}>
+                                                            <span className={`px-1.5 py-0.5 rounded text-2xs font-bold uppercase ${colors.bg} ${colors.text}`}>
                                                                 {file.category.replace('_', ' ')}
                                                             </span>
                                                         </div>

@@ -66,11 +66,11 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                         <div className="leading-tight">
                             <div className="flex items-center gap-1.5">
                                 <p className="font-bold text-surface-900 text-[15px]">{brandName}</p>
-                                <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[9px] font-bold uppercase tracking-wider">
+                                <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-2xs font-bold uppercase tracking-wider">
                                     Customer Portal
                                 </span>
                             </div>
-                            <p className="text-[11px] text-surface-400 mt-0.5 hidden sm:block tracking-wide">
+                            <p className="text-caption text-surface-400 mt-0.5 hidden sm:block tracking-wide">
                                 Bangladesh Industrial Technical Assistance Centre
                             </p>
                         </div>
@@ -96,7 +96,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                 </div>
                                 <div className="leading-tight min-w-0 hidden md:block text-left">
                                     <p className="text-[13px] font-semibold text-surface-900 truncate max-w-[160px]">{displayName}</p>
-                                    <p className="text-[10px] text-surface-400 uppercase tracking-wider font-semibold">Customer</p>
+                                    <p className="text-2xs text-surface-400 uppercase tracking-wider font-semibold">Customer</p>
                                 </div>
                                 <i className={`fi fi-rr-angle-small-down text-xs leading-none text-surface-400 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
                             </button>
@@ -111,9 +111,9 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-bold text-surface-900 truncate">{displayName}</p>
-                                                <p className="text-[11px] text-surface-500 truncate">{customer?.name}</p>
+                                                <p className="text-caption text-surface-500 truncate">{customer?.name}</p>
                                                 {customer?.email && (
-                                                    <p className="text-[10px] text-surface-400 truncate mt-0.5">{customer.email}</p>
+                                                    <p className="text-2xs text-surface-400 truncate mt-0.5">{customer.email}</p>
                                                 )}
                                             </div>
                                         </div>
@@ -131,7 +131,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                             <i className="fi fi-rr-bell text-xs leading-none text-surface-400 w-4" />
                                             Notifications
                                             {(props.customerNotifications?.unread_count ?? 0) > 0 && (
-                                                <span className="ml-auto inline-flex min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold items-center justify-center">
+                                                <span className="ml-auto inline-flex min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-2xs font-bold items-center justify-center">
                                                     {props.customerNotifications.unread_count}
                                                 </span>
                                             )}
@@ -145,7 +145,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                             className="flex items-center gap-3 px-4 py-2 text-sm text-surface-700 hover:bg-surface-50 transition-colors">
                                             <i className="fi fi-rr-briefcase text-xs leading-none text-surface-400 w-4" />
                                             BITAC Portfolio
-                                            <i className="fi fi-rr-arrow-up-right-from-square text-[9px] leading-none text-surface-300 ml-auto" />
+                                            <i className="fi fi-rr-arrow-up-right-from-square text-2xs leading-none text-surface-300 ml-auto" />
                                         </a>
                                     </div>
 
@@ -187,7 +187,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                         <a key={item.href} href={item.href} target="_blank" rel="noreferrer noopener" className={className}>
                                             <i className={`fi ${item.icon} leading-none text-xs`} />
                                             {item.label}
-                                            <i className="fi fi-rr-arrow-up-right-from-square text-[9px] leading-none opacity-60" />
+                                            <i className="fi fi-rr-arrow-up-right-from-square text-2xs leading-none opacity-60" />
                                             {activeBar}
                                         </a>
                                     );
@@ -224,7 +224,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                         <div>
                             {backHref && (
                                 <Link href={backHref} className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1 mb-1">
-                                    <i className="fi fi-rr-arrow-left leading-none text-[10px]" /> {backLabel ?? 'Back'}
+                                    <i className="fi fi-rr-arrow-left leading-none text-2xs" /> {backLabel ?? 'Back'}
                                 </Link>
                             )}
                             {title && <h1 className="text-xl sm:text-2xl font-bold text-surface-900">{title}</h1>}
@@ -244,7 +244,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                 <img src={theme.logo_url} alt={brandName} className="w-7 h-7 object-contain shrink-0 opacity-80" />
                             ) : (
                                 <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 text-white flex items-center justify-center shrink-0">
-                                    <span className="font-bold text-[10px]">B</span>
+                                    <span className="font-bold text-2xs">B</span>
                                 </div>
                             )}
                             <span className="text-center sm:text-left">
@@ -259,7 +259,7 @@ export default function CustomerLayout({ title, backHref, backLabel, children, w
                                 rel="noreferrer noopener"
                                 className="font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
                             >
-                                Technocrats <i className="fi fi-rr-arrow-up-right-from-square text-[9px] leading-none" />
+                                Technocrats <i className="fi fi-rr-arrow-up-right-from-square text-2xs leading-none" />
                             </a>
                         </div>
                     </div>

@@ -95,7 +95,7 @@ export default function NotificationBell({ initialUnread }: Props) {
                 <i className="fi fi-rr-bell text-lg leading-none text-surface-700" />
                 {unread > 0 && (
                     <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full
-                                     bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center
+                                     bg-rose-600 text-white text-2xs font-bold flex items-center justify-center
                                      ring-2 ring-white shadow-sm">
                         {unread > 99 ? '99+' : unread}
                     </span>
@@ -107,13 +107,13 @@ export default function NotificationBell({ initialUnread }: Props) {
                     <div className="px-4 py-3 border-b border-surface-100 flex items-center justify-between">
                         <div>
                             <h3 className="text-sm font-bold text-surface-900">Notifications</h3>
-                            <p className="text-[10px] text-surface-400 mt-0.5">
+                            <p className="text-2xs text-surface-400 mt-0.5">
                                 {unread > 0 ? `${unread} unread` : 'You\'re all caught up'}
                             </p>
                         </div>
                         {unread > 0 && (
                             <button onClick={markAllRead} disabled={loading}
-                                className="text-[11px] font-semibold text-brand-600 hover:text-brand-700">
+                                className="text-caption font-semibold text-brand-600 hover:text-brand-700">
                                 Mark all read
                             </button>
                         )}
@@ -150,7 +150,7 @@ export default function NotificationBell({ initialUnread }: Props) {
                                                     )}
                                                 </div>
                                                 <p className="text-xs text-surface-500 mt-0.5 line-clamp-2">{n.message}</p>
-                                                <p className="text-[10px] text-surface-400 mt-1">{n.time_ago}</p>
+                                                <p className="text-2xs text-surface-400 mt-1">{n.time_ago}</p>
                                             </div>
                                         </li>
                                     );

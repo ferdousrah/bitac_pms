@@ -198,7 +198,7 @@ export default function InvoiceShow({
                             </div>
                             <div>
                                 <h3 className="text-sm font-bold text-emerald-900 leading-tight">Payments</h3>
-                                <p className="text-[11px] text-emerald-700/70 leading-tight mt-0.5">
+                                <p className="text-caption text-emerald-700/70 leading-tight mt-0.5">
                                     Advance, part payments and what the client deducted.
                                 </p>
                             </div>
@@ -206,7 +206,7 @@ export default function InvoiceShow({
                         {canPay.record && due > 0.01 && (
                             <button type="button" onClick={() => setShowPayment(true)}
                                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-white border border-emerald-200 hover:bg-emerald-50 transition-colors">
-                                <i className="fi fi-rr-plus text-[11px] leading-none" /> Record Payment
+                                <i className="fi fi-rr-plus text-caption leading-none" /> Record Payment
                             </button>
                         )}
                     </div>
@@ -214,27 +214,27 @@ export default function InvoiceShow({
                     <div className="p-4 space-y-4">
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <div className="rounded-xl border border-surface-200 p-3">
-                                <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Billed</p>
+                                <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">Billed</p>
                                 <p className="text-base font-bold font-mono text-surface-900 mt-1">{formatAmount(ledger?.billed ?? 0)}</p>
                             </div>
                             <div className="rounded-xl border border-surface-200 p-3">
-                                <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Settled</p>
+                                <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">Settled</p>
                                 <p className="text-base font-bold font-mono text-emerald-700 mt-1">{formatAmount(ledger?.settled ?? 0)}</p>
-                                <p className="text-[10px] text-surface-400 mt-0.5">cash {formatAmount(ledger?.received ?? 0)}</p>
+                                <p className="text-2xs text-surface-400 mt-0.5">cash {formatAmount(ledger?.received ?? 0)}</p>
                             </div>
                             <div className={`rounded-xl border p-3 ${(ledger?.security_held ?? 0) > 0 ? 'border-amber-200 bg-amber-50/60' : 'border-surface-200'}`}>
-                                <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Security held</p>
+                                <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">Security held</p>
                                 <p className={`text-base font-bold font-mono mt-1 ${(ledger?.security_held ?? 0) > 0 ? 'text-amber-700' : 'text-surface-400'}`}>
                                     {formatAmount(ledger?.security_held ?? 0)}
                                 </p>
-                                <p className="text-[10px] text-surface-400 mt-0.5">still owed to BITAC</p>
+                                <p className="text-2xs text-surface-400 mt-0.5">still owed to BITAC</p>
                             </div>
                             <div className={`rounded-xl border p-3 ${due > 0.01 ? (invoice.is_overdue ? 'border-rose-200 bg-rose-50/60' : 'border-surface-200') : 'border-emerald-200 bg-emerald-50/60'}`}>
-                                <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Due</p>
+                                <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">Due</p>
                                 <p className={`text-base font-bold font-mono mt-1 ${due > 0.01 ? (invoice.is_overdue ? 'text-rose-700' : 'text-surface-900') : 'text-emerald-700'}`}>
                                     {formatAmount(due)}
                                 </p>
-                                <p className="text-[10px] text-surface-400 mt-0.5">
+                                <p className="text-2xs text-surface-400 mt-0.5">
                                     {due <= 0.01 ? 'fully settled' : invoice.due_date ? `by ${invoice.due_date}` : ''}
                                     {due > 0.01 && invoice.is_overdue ? ' · overdue' : ''}
                                 </p>
@@ -249,7 +249,7 @@ export default function InvoiceShow({
                                         <p className="text-xs font-bold text-sky-900">
                                             {formatAmount(advance.available)} advance in hand on this job
                                         </p>
-                                        <p className="text-[11px] text-sky-700/80 mt-0.5">
+                                        <p className="text-caption text-sky-700/80 mt-0.5">
                                             Applying it settles this bill without any new money arriving.
                                         </p>
                                     </div>
@@ -274,7 +274,7 @@ export default function InvoiceShow({
                             <div className="rounded-xl border border-amber-200 overflow-hidden">
                                 <div className="px-3 py-2 bg-amber-50 border-b border-amber-100">
                                     <p className="text-xs font-bold text-amber-900">Security held against this bill</p>
-                                    <p className="text-[10px] text-amber-700/80 leading-tight">
+                                    <p className="text-2xs text-amber-700/80 leading-tight">
                                         Recorded as deducted, not yet returned — it keeps the bill part-unsettled.
                                     </p>
                                 </div>
@@ -283,7 +283,7 @@ export default function InvoiceShow({
                                         <div key={d.id} className="px-3 py-2 flex items-center justify-between gap-3 text-sm">
                                             <span className="min-w-0 truncate">
                                                 <span className="font-semibold text-surface-800">{d.type}</span>
-                                                <span className="text-[11px] text-surface-400"> · {d.payment_no}</span>
+                                                <span className="text-caption text-surface-400"> · {d.payment_no}</span>
                                             </span>
                                             <span className="font-mono font-bold text-amber-700 shrink-0">{formatAmount(d.amount)}</span>
                                             {canPay.record && (
@@ -311,7 +311,7 @@ export default function InvoiceShow({
                         <div className="overflow-x-auto border-b border-surface-100">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-[11px] uppercase tracking-wide text-surface-500 bg-surface-50">
+                                    <tr className="text-caption uppercase tracking-wide text-surface-500 bg-surface-50">
                                         <th className="px-5 py-2 text-left font-semibold">Item</th>
                                         <th className="px-3 py-2 text-right font-semibold">Qty</th>
                                         <th className="px-3 py-2 text-right font-semibold">Unit price</th>
@@ -331,7 +331,7 @@ export default function InvoiceShow({
                                     ))}
                                 </tbody>
                             </table>
-                            <p className="px-5 py-2 text-[11px] text-surface-400">Quotation prices, VAT included.</p>
+                            <p className="px-5 py-2 text-caption text-surface-400">Quotation prices, VAT included.</p>
                         </div>
                     )}
                     <div className="card-body">
@@ -459,7 +459,7 @@ export default function InvoiceShow({
                                 <p className="text-sm font-bold text-emerald-900">
                                     Signed by {invoice.signed_by ?? 'the accounts desk'}
                                 </p>
-                                <p className="text-[11px] text-emerald-700/80 mt-0.5">
+                                <p className="text-caption text-emerald-700/80 mt-0.5">
                                     {invoice.signed_at ?? ''} · this signature prints on the bill.
                                 </p>
                                 {invoice.signature_url && (
@@ -487,7 +487,7 @@ export default function InvoiceShow({
                         <h3 className="text-sm font-bold text-surface-900">Documents that travel together</h3>
                         {/* One PDF of everything below, in order, to view and print at once. */}
                         <div className="flex items-center gap-1.5">
-                            <span className="text-[11px] text-surface-500">All together:</span>
+                            <span className="text-caption text-surface-500">All together:</span>
                             <button type="button"
                                 onClick={() => setPdf(`/invoices/${invoice.id}/documents/pdf?preview=base64&lang=bn`)}
                                 className="btn-primary btn-sm">
@@ -496,7 +496,7 @@ export default function InvoiceShow({
                             <button type="button"
                                 onClick={() => setPdf(`/invoices/${invoice.id}/documents/pdf?preview=base64&lang=en`)}
                                 title="Forwarding letter in English"
-                                className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">EN letter</button>
+                                className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">EN letter</button>
                         </div>
                     </div>
                     <div className="card-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
@@ -511,10 +511,10 @@ export default function InvoiceShow({
                                     <div className="flex gap-1.5 mt-2">
                                         <button type="button"
                                             onClick={() => setPdf(`/invoices/${invoice.id}/letter/pdf?preview=base64&lang=bn`)}
-                                            className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">বাংলা</button>
+                                            className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">বাংলা</button>
                                         <button type="button"
                                             onClick={() => setPdf(`/invoices/${invoice.id}/letter/pdf?preview=base64&lang=en`)}
-                                            className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">EN</button>
+                                            className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">EN</button>
                                     </div>
                                 </>
                             ) : (
@@ -526,7 +526,7 @@ export default function InvoiceShow({
                             <p className="text-xs text-surface-500 mt-0.5">{invoice.invoice_number}</p>
                             <button type="button"
                                 onClick={() => setPdf(`/invoices/${invoice.id}/pdf?preview=base64`)}
-                                className="mt-2 px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">PDF</button>
+                                className="mt-2 px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">PDF</button>
                         </div>
                         <div className="p-3 rounded-xl border border-surface-200">
                             <p className="font-semibold text-surface-900">মূসক ৬.৩</p>
@@ -535,7 +535,7 @@ export default function InvoiceShow({
                                     <p className="text-xs text-surface-500 mt-0.5">নং {invoice.musak_challan.challan_no}</p>
                                     <button type="button"
                                         onClick={() => setPdf(`/musak-challans/${invoice.musak_challan.id}/pdf?preview=base64&copy=1`)}
-                                        className="mt-2 px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">প্রথম কপি</button>
+                                        className="mt-2 px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">প্রথম কপি</button>
                                 </>
                             ) : (
                                 <p className="text-xs text-surface-400 mt-0.5">Not raised yet.</p>
@@ -551,8 +551,8 @@ export default function InvoiceShow({
                                         <button key={c.id} type="button"
                                             title={`${Number(c.quantity).toLocaleString('en-IN')} pcs${c.type === 'partial' ? ' · partial' : ''}`}
                                             onClick={() => setPdf(`/billing/delivery-challans/${c.id}/pdf?preview=base64`)}
-                                            className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
-                                            <i className="fi fi-rr-file-pdf text-[10px] mr-1" />{c.challan_number}
+                                            className="px-2 py-1 rounded-lg text-caption font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+                                            <i className="fi fi-rr-file-pdf text-2xs mr-1" />{c.challan_number}
                                             <span className="font-normal text-indigo-500"> · {Number(c.quantity).toLocaleString('en-IN')} pcs</span>
                                         </button>
                                     ))}
@@ -568,8 +568,8 @@ export default function InvoiceShow({
                                     {invoice.gate_passes.map((g: any) => (
                                         <button key={g.id} type="button" title={g.pass_date}
                                             onClick={() => setPdf(`/billing/gate-pass-out/${g.id}/pdf?preview=base64`)}
-                                            className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
-                                            <i className="fi fi-rr-file-pdf text-[10px] mr-1" />{g.pass_no}
+                                            className="px-2 py-1 rounded-lg text-caption font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                                            <i className="fi fi-rr-file-pdf text-2xs mr-1" />{g.pass_no}
                                         </button>
                                     ))}
                                 </div>
@@ -629,7 +629,7 @@ export default function InvoiceShow({
                             </div>
 
                             <div className="rounded-xl border border-surface-200 p-3 space-y-2">
-                                <p className="text-[11px] uppercase tracking-wider font-bold text-surface-400">Attachments</p>
+                                <p className="text-caption uppercase tracking-wider font-bold text-surface-400">Attachments</p>
                                 <label className={`flex items-center gap-2 text-sm ${invoice.has_letter ? 'text-surface-700 cursor-pointer' : 'text-surface-400'}`}>
                                     <input type="checkbox" disabled={!invoice.has_letter}
                                         checked={invoice.has_letter && mail.data.include_letter}
@@ -709,7 +709,7 @@ export default function InvoiceShow({
                                 <h3 className="text-sm font-bold text-surface-900">
                                     Sign {invoice.invoice_number}
                                 </h3>
-                                <p className="text-[11px] text-surface-500 leading-tight mt-0.5">
+                                <p className="text-caption text-surface-500 leading-tight mt-0.5">
                                     Your signature prints over the Accounts Officer line on the bill.
                                 </p>
                             </div>
@@ -752,7 +752,7 @@ export default function InvoiceShow({
                             <h3 className="text-sm font-bold text-surface-900">
                                 Release {formatAmount(releasing.amount)} — {releasing.type}
                             </h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">
+                            <p className="text-caption text-surface-500 mt-0.5">
                                 Deducted on {releasing.payment_no}. Releasing it settles that much of this bill.
                             </p>
                         </div>

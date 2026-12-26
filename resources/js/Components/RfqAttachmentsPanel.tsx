@@ -93,15 +93,15 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                     <div className="flex items-center gap-2 min-w-0">
                         <i className="fi fi-rr-paperclip text-surface-400 text-xs leading-none" />
                         <h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">{title}</h3>
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-100 text-[10px] font-bold text-indigo-700">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-100 text-2xs font-bold text-indigo-700">
                             {totalDrawings + totalPhotos + (letter ? 1 : 0)} file{(totalDrawings + totalPhotos + (letter ? 1 : 0)) === 1 ? '' : 's'}
                         </span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] text-surface-400 italic">
+                        <span className="text-2xs text-surface-400 italic">
                             Inherited from {inheritedFrom === 'rfq' ? 'RFQ' : 'source estimate'}
                         </span>
-                        <i className={`fi fi-rr-angle-down text-[10px] leading-none text-surface-400 transition-transform ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
+                        <i className={`fi fi-rr-angle-down text-2xs leading-none text-surface-400 transition-transform ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
                     </div>
                 </button>
 
@@ -111,9 +111,9 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                     <div>
                         <div className="px-5 pt-4 pb-2 flex items-center gap-2">
                             <div className="w-6 h-6 rounded-md bg-blue-50 ring-1 ring-blue-100 flex items-center justify-center">
-                                <i className="fi fi-rr-drafting-compass text-blue-600 text-[11px] leading-none" />
+                                <i className="fi fi-rr-drafting-compass text-blue-600 text-caption leading-none" />
                             </div>
-                            <h4 className="text-[11px] font-bold text-surface-800 uppercase tracking-wider">Sample &amp; Drawing</h4>
+                            <h4 className="text-caption font-bold text-surface-800 uppercase tracking-wider">Sample &amp; Drawing</h4>
                         </div>
                         <div className="divide-y divide-surface-100">
                             {(attachments ?? []).map((item) => {
@@ -123,8 +123,8 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                                     <div key={item.item_id} className="px-5 py-3 space-y-3">
                                         {/* Item context header */}
                                         {item.job_description && attachments.length > 1 && (
-                                            <div className="text-[11px] uppercase tracking-wider font-bold text-surface-500 flex items-center gap-1.5">
-                                                <i className="fi fi-rr-box text-[10px] leading-none" />
+                                            <div className="text-caption uppercase tracking-wider font-bold text-surface-500 flex items-center gap-1.5">
+                                                <i className="fi fi-rr-box text-2xs leading-none" />
                                                 {item.job_description}
                                             </div>
                                         )}
@@ -145,13 +145,13 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                                                                     <img src={d.url} alt="" className="w-full h-full object-cover" />
                                                                 </button>
                                                             ) : (
-                                                                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-[9px] font-bold shrink-0">
+                                                                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xs font-bold shrink-0">
                                                                     {ext}
                                                                 </div>
                                                             )}
                                                             <div className="flex-1 min-w-0">
                                                                 <div className="text-xs font-semibold text-surface-900 truncate">{d.filename}</div>
-                                                                <div className="text-[10px] text-surface-400">Technical drawing</div>
+                                                                <div className="text-2xs text-surface-400">Technical drawing</div>
                                                             </div>
                                                             <button
                                                                 onClick={() => openLightbox(item.drawings, idx)}
@@ -173,9 +173,9 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                                                         <span className="font-bold text-amber-900">Sample:</span>{' '}
                                                         {item.sample_description}
                                                         {item.sample_received ? (
-                                                            <span className="ml-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-green-100 text-green-700 text-[9px] font-bold">✓ Received</span>
+                                                            <span className="ml-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-green-100 text-green-700 text-2xs font-bold">✓ Received</span>
                                                         ) : (
-                                                            <span className="ml-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-[9px] font-bold">⏳ Pending</span>
+                                                            <span className="ml-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-2xs font-bold">⏳ Pending</span>
                                                         )}
                                                     </p>
                                                 )}
@@ -211,9 +211,9 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                     <div className={hasSampleOrDrawing ? 'border-t border-surface-100' : ''}>
                         <div className="px-5 pt-4 pb-2 flex items-center gap-2">
                             <div className="w-6 h-6 rounded-md bg-rose-50 ring-1 ring-rose-100 flex items-center justify-center">
-                                <i className="fi fi-rr-document text-rose-600 text-[11px] leading-none" />
+                                <i className="fi fi-rr-document text-rose-600 text-caption leading-none" />
                             </div>
-                            <h4 className="text-[11px] font-bold text-surface-800 uppercase tracking-wider">Customer RFQ Letter</h4>
+                            <h4 className="text-caption font-bold text-surface-800 uppercase tracking-wider">Customer RFQ Letter</h4>
                         </div>
                         <div className="px-5 pb-4">
                             <button
@@ -233,11 +233,11 @@ export default function RfqAttachmentsPanel({ attachments, title = 'RFQ Attachme
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <div className="text-xs font-semibold text-surface-900 truncate">{letter.title}</div>
-                                    <div className="text-[10px] text-surface-400 uppercase tracking-wider mt-0.5">
+                                    <div className="text-2xs text-surface-400 uppercase tracking-wider mt-0.5">
                                         {letter.extension}{letter.rfq_id ? ` · RFQ #${letter.rfq_id}` : ''}
                                     </div>
                                 </div>
-                                <i className="fi fi-rr-arrow-up-right-from-square text-[10px] text-surface-400 group-hover:text-rose-600 leading-none shrink-0" />
+                                <i className="fi fi-rr-arrow-up-right-from-square text-2xs text-surface-400 group-hover:text-rose-600 leading-none shrink-0" />
                             </button>
                         </div>
                     </div>

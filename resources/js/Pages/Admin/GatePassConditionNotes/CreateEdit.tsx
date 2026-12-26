@@ -19,7 +19,7 @@ export default function GatePassConditionNoteCreateEdit({ note }: any) {
         <AppLayout header={isEdit ? 'Edit Condition Note' : 'New Condition Note'}>
             <div className="max-w-xl mx-auto space-y-4 animate-fade-in">
                 <Link href="/admin/gate-pass-condition-notes" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back to list
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back to list
                 </Link>
 
                 <form onSubmit={submit} className="card">

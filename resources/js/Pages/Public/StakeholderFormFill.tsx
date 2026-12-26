@@ -80,7 +80,7 @@ export default function StakeholderFormFill({ form, sections, questions, token, 
                     )}
                     <div className="leading-tight">
                         <p className="font-bold text-surface-900 text-[15px]">{brandName}</p>
-                        <p className="text-[11px] text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
+                        <p className="text-caption text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
                     </div>
                 </div>
             </div>
@@ -116,7 +116,7 @@ export default function StakeholderFormFill({ form, sections, questions, token, 
                         <div className="card bg-amber-50/40 border-amber-200">
                             <div className="card-body">
                                 <h3 className="text-sm font-bold text-amber-900">Optional: Identify yourself</h3>
-                                <p className="text-[11px] text-amber-700/80 mt-0.5 mb-3">Leave blank to submit anonymously.</p>
+                                <p className="text-caption text-amber-700/80 mt-0.5 mb-3">Leave blank to submit anonymously.</p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <input type="text" value={anonName} onChange={e => setAnonName(e.target.value)}
                                         placeholder="Your name (optional)" className="form-input" />
@@ -133,7 +133,7 @@ export default function StakeholderFormFill({ form, sections, questions, token, 
                             {group.section && (
                                 <div className="card-header bg-indigo-50/40">
                                     <h3 className="text-sm font-bold text-indigo-900">{group.section.title}</h3>
-                                    {group.section.description && <p className="text-[11px] text-indigo-700/80 mt-0.5">{group.section.description}</p>}
+                                    {group.section.description && <p className="text-caption text-indigo-700/80 mt-0.5">{group.section.description}</p>}
                                 </div>
                             )}
                             <div className="card-body space-y-5">
@@ -182,7 +182,7 @@ function QuestionField({ question, index, value, onTextChange, onOptionToggle }:
                     {q.is_required && <span className="text-rose-500 ml-1">*</span>}
                 </span>
             </label>
-            {q.help_text && <p className="text-[11px] text-surface-500 ml-5 mb-2 italic">{q.help_text}</p>}
+            {q.help_text && <p className="text-caption text-surface-500 ml-5 mb-2 italic">{q.help_text}</p>}
 
             <div className="ml-5">
                 {q.question_type === 'text' && (

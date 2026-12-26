@@ -78,8 +78,8 @@ export default function Reroute({ work_order, sections }: Props) {
                                     <i className="fi fi-rr-lock text-surface-400 text-sm" />
                                     <span className="font-mono text-xs text-surface-500 w-6">{s.sequence}</span>
                                     <span className="font-semibold text-surface-800">{s.section.name}</span>
-                                    <span className={`badge ${STATUS_BADGE[s.status] ?? 'badge-slate'} text-[10px]`}>{s.status.replace(/_/g, ' ')}</span>
-                                    {s.weight_pct > 0 && <span className="text-[11px] text-surface-400">{s.weight_pct.toFixed(2)}%</span>}
+                                    <span className={`badge ${STATUS_BADGE[s.status] ?? 'badge-slate'} text-2xs`}>{s.status.replace(/_/g, ' ')}</span>
+                                    {s.weight_pct > 0 && <span className="text-caption text-surface-400">{s.weight_pct.toFixed(2)}%</span>}
                                 </div>
                             ))}
                         </div>
@@ -105,11 +105,11 @@ export default function Reroute({ work_order, sections }: Props) {
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 <span className="font-semibold text-surface-900">{s.section.name}</span>
-                                                <span className={`badge ${STATUS_BADGE[s.status] ?? 'badge-slate'} text-[10px]`}>{s.status.replace(/_/g, ' ')}</span>
-                                                {s.weight_pct > 0 && <span className="text-[11px] text-surface-400">{s.weight_pct.toFixed(2)}% of job</span>}
-                                                {s.bottleneck && <span className="badge badge-amber text-[10px]"><i className="fi fi-rr-traffic-cone text-[9px]" /> bottleneck</span>}
+                                                <span className={`badge ${STATUS_BADGE[s.status] ?? 'badge-slate'} text-2xs`}>{s.status.replace(/_/g, ' ')}</span>
+                                                {s.weight_pct > 0 && <span className="text-caption text-surface-400">{s.weight_pct.toFixed(2)}% of job</span>}
+                                                {s.bottleneck && <span className="badge badge-amber text-2xs"><i className="fi fi-rr-traffic-cone text-2xs" /> bottleneck</span>}
                                             </div>
-                                            {s.bottleneck && <div className="text-[11px] text-orange-700 mt-0.5">{s.bottleneck.reason}</div>}
+                                            {s.bottleneck && <div className="text-caption text-orange-700 mt-0.5">{s.bottleneck.reason}</div>}
                                         </div>
                                         <div className="flex flex-col gap-0.5 shrink-0">
                                             <button type="button" onClick={() => move(idx, -1)} disabled={idx === 0}

@@ -227,11 +227,11 @@ export default function HeroSlider({ slides, fallbackTitle, fallbackSubtitle, ch
                 <div className="absolute top-4 right-4 z-10 max-w-[60%] text-right">
                     {current.credit_url ? (
                         <a href={current.credit_url} target="_blank" rel="noopener noreferrer"
-                           className="inline-block px-2.5 py-1 rounded-md bg-black/35 backdrop-blur text-[10px] text-white/60 hover:text-white transition-colors">
+                           className="inline-block px-2.5 py-1 rounded-md bg-black/35 backdrop-blur text-2xs text-white/60 hover:text-white transition-colors">
                             {current.credit}
                         </a>
                     ) : (
-                        <span className="inline-block px-2.5 py-1 rounded-md bg-black/35 backdrop-blur text-[10px] text-white/60">
+                        <span className="inline-block px-2.5 py-1 rounded-md bg-black/35 backdrop-blur text-2xs text-white/60">
                             {current.credit}
                         </span>
                     )}
@@ -241,8 +241,8 @@ export default function HeroSlider({ slides, fallbackTitle, fallbackSubtitle, ch
             {/* ── The words ───────────────────────────────────────────── */}
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
                 <div className="max-w-3xl" key={index}>
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-amber-200 text-[11px] font-bold uppercase tracking-[0.15em] mb-6 backdrop-blur animate-fade-in">
-                        <i className="fi fi-rr-industry-windows text-[11px] leading-none" />
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-amber-200 text-caption font-bold uppercase tracking-[0.15em] mb-6 backdrop-blur animate-fade-in">
+                        <i className="fi fi-rr-industry-windows text-caption leading-none" />
                         Since 1962 · Government of Bangladesh
                     </div>
                     {title && (
@@ -306,7 +306,7 @@ export default function HeroSlider({ slides, fallbackTitle, fallbackSubtitle, ch
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="text-[11px] text-white/50 tabular-nums mr-1">
+                        <span className="text-caption text-white/50 tabular-nums mr-1">
                             {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
                         </span>
                         <Arrow label="Previous slide" icon="fi-rr-angle-small-left" onClick={() => go(index - 1)} />

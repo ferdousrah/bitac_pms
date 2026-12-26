@@ -74,7 +74,7 @@ export default function ChatDock() {
                     className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 w-14 h-14 rounded-full bg-brand-500 hover:bg-brand-600 text-white shadow-lg shadow-glow grid place-items-center transition hover:scale-105 active:scale-95">
                     <MessagesSquare className="w-6 h-6" />
                     {unread > 0 && (
-                        <span className="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-amber-500 text-white text-[11px] font-bold leading-[22px] text-center ring-2 ring-white tabular-nums">
+                        <span className="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-amber-500 text-white text-caption font-bold leading-[22px] text-center ring-2 ring-white tabular-nums">
                             {unread > 99 ? '99+' : unread}
                         </span>
                     )}

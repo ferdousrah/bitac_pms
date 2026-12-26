@@ -134,7 +134,7 @@ export default function PublicLayout({ title, bitac, links, transparentHeader = 
             <Head title={title} />
 
             {/* ── Utility strip: whose office this is, and the two ways in ── */}
-            <div className="bg-ink-950 text-white text-[11px]">
+            <div className="bg-ink-950 text-white text-caption">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
                     <div className="truncate">
                         {bitac?.ministry_bn || 'শিল্প মন্ত্রণালয়'} · {bitac?.government_bn || 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার'}
@@ -142,7 +142,7 @@ export default function PublicLayout({ title, bitac, links, transparentHeader = 
                     <div className="flex items-center gap-4 shrink-0">
                         {bitac?.phone_bn && (
                             <span className="hidden md:inline">
-                                <i className="fi fi-rr-phone-call text-[10px] mr-1" />{bitac.phone_bn}
+                                <i className="fi fi-rr-phone-call text-2xs mr-1" />{bitac.phone_bn}
                             </span>
                         )}
                         {/* Two different doors, and the difference matters to a
@@ -153,10 +153,10 @@ export default function PublicLayout({ title, bitac, links, transparentHeader = 
                             separate "Customer Login" link beside it was removed. */}
                         <a href="/customer/login"
                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-colors">
-                            <i className="fi fi-rr-handshake text-[10px] leading-none" />Stakeholder Login
+                            <i className="fi fi-rr-handshake text-2xs leading-none" />Stakeholder Login
                         </a>
                         <a href="/login" className="hover:text-brand-300 transition-colors whitespace-nowrap">
-                            <i className="fi fi-rr-user text-[10px] mr-1" />Organization Login
+                            <i className="fi fi-rr-user text-2xs mr-1" />Organization Login
                         </a>
                     </div>
                 </div>
@@ -174,7 +174,7 @@ export default function PublicLayout({ title, bitac, links, transparentHeader = 
                                      className={`object-contain shrink-0 transition-all duration-300 ${scrolled ? 'h-10 w-10' : 'h-12 w-12'}`} />
                             )}
                             <div className="min-w-0">
-                                <div className={`text-[9px] uppercase tracking-[0.18em] text-brand-600 font-bold transition-all duration-300 ${
+                                <div className={`text-2xs uppercase tracking-[0.18em] text-brand-600 font-bold transition-all duration-300 ${
                                     scrolled ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-4 opacity-100'
                                 }`}>
                                     {bitac?.caption || 'BITAC — A Centre of Excellence'}
@@ -277,7 +277,7 @@ export default function PublicLayout({ title, bitac, links, transparentHeader = 
                         <nav className="max-w-7xl mx-auto px-4 py-3 grid grid-cols-1 gap-0.5">
                             {NAV.map(n => n.children ? (
                                 <div key={n.label} className="pt-2">
-                                    <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-surface-500">
+                                    <div className="px-3 pb-2 text-caption font-bold uppercase tracking-[0.16em] text-surface-500">
                                         {n.label}
                                     </div>
                                     <div className="grid grid-cols-2 gap-2 px-1 pb-1">
@@ -421,7 +421,7 @@ function SiteFooter({ bitac, important, ministry }: {
                                     <span className="block text-[15px] font-bold text-white leading-snug">
                                         {bitac?.name_bn || 'বাংলাদেশ শিল্প কারিগরি সহায়তা কেন্দ্র'}
                                     </span>
-                                    <span className="block text-[11px] text-white/45 mt-0.5">
+                                    <span className="block text-caption text-white/60 mt-0.5">
                                         {bitac?.name_en || 'Bangladesh Industrial Technical Assistance Centre'}
                                     </span>
                                 </span>
@@ -438,7 +438,7 @@ function SiteFooter({ bitac, important, ministry }: {
                                             {phones.map((n, i) => (
                                                 <span key={n}>
                                                     <a href={telHref(n)} className="text-white/80 hover:text-white transition-colors">{n}</a>
-                                                    {i < phones.length - 1 && <span className="text-white/40">,</span>}
+                                                    {i < phones.length - 1 && <span className="text-white/60">,</span>}
                                                 </span>
                                             ))}
                                         </span>
@@ -454,11 +454,11 @@ function SiteFooter({ bitac, important, ministry }: {
                             <div className="flex flex-wrap items-center gap-2.5 mt-6">
                                 <a href="/customer/login"
                                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-white text-xs font-bold shadow-lg shadow-black/20 transition-all">
-                                    <i className="fi fi-rr-handshake text-[11px] leading-none" />Stakeholder Login
+                                    <i className="fi fi-rr-handshake text-caption leading-none" />Stakeholder Login
                                 </a>
                                 <a href="/login"
                                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs font-bold transition-colors">
-                                    <i className="fi fi-rr-user text-[11px] leading-none" />Organization Login
+                                    <i className="fi fi-rr-user text-caption leading-none" />Organization Login
                                 </a>
                             </div>
                         </div>
@@ -487,7 +487,7 @@ function SiteFooter({ bitac, important, ministry }: {
                     </div>
 
                     {/* ── Bottom bar ── */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-white/10 text-[12px] text-white/40">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-white/10 text-[12px] text-white/60">
                         <span className="text-center sm:text-left">
                             © {new Date().getFullYear()} BITAC · {bitac?.ministry_bn || 'শিল্প মন্ত্রণালয়'}, {bitac?.government_bn || 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার'}
                         </span>
@@ -519,7 +519,7 @@ function telHref(n: string): string {
 function FooterIcon({ icon }: { icon: string }) {
     return (
         <span className="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/10 text-amber-300 flex items-center justify-center shrink-0">
-            <i className={`fi ${icon} text-[11px] leading-none`} />
+            <i className={`fi ${icon} text-caption leading-none`} />
         </span>
     );
 }
@@ -542,7 +542,7 @@ function FooterLink({ href, internal = false, children }: { href: string; intern
         <>
             <i className="fi fi-rr-angle-small-right text-xs leading-none text-brand-400 w-0 overflow-hidden opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all" />
             <span>{children}</span>
-            {!internal && <i className="fi fi-rr-arrow-up-right text-[8px] leading-none opacity-40 ml-0.5" />}
+            {!internal && <i className="fi fi-rr-arrow-up-right text-2xs leading-none opacity-40 ml-0.5" />}
         </>
     );
     const className = 'group inline-flex items-center gap-1 hover:text-white transition-colors';

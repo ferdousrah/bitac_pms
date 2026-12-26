@@ -197,7 +197,7 @@ export default function RoleCreateEdit({ role, grouped_permissions, assigned }: 
                                             className="w-full flex items-center justify-between px-3.5 py-2.5 hover:bg-white/60 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5 min-w-0">
-                                                <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                                                <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-2xs font-bold shrink-0 ${
                                                     allSelected ? 'bg-brand-500 text-white' :
                                                     someSelected ? 'bg-brand-100 text-brand-700' : 'bg-surface-200 text-surface-600'
                                                 }`}>
@@ -214,7 +214,7 @@ export default function RoleCreateEdit({ role, grouped_permissions, assigned }: 
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleGroupAll(group)}
-                                                    className="w-full text-[10px] font-bold uppercase tracking-wider py-1.5 mt-1 mb-2 rounded text-brand-600 hover:bg-brand-50"
+                                                    className="w-full text-2xs font-bold uppercase tracking-wider py-1.5 mt-1 mb-2 rounded text-brand-600 hover:bg-brand-50"
                                                 >
                                                     {allSelected ? '✕ Deselect all' : '✓ Select all in group'}
                                                 </button>
@@ -238,12 +238,12 @@ export default function RoleCreateEdit({ role, grouped_permissions, assigned }: 
                                                                     ) : (
                                                                         <>
                                                                             <span className="block">{perm.label}</span>
-                                                                            <span className="block truncate text-[10px] font-mono text-surface-400">{perm.name}</span>
+                                                                            <span className="block truncate text-2xs font-mono text-surface-400">{perm.name}</span>
                                                                         </>
                                                                     )}
                                                                 </span>
                                                                 {checked && (
-                                                                    <i className="fi fi-rr-check text-brand-500 text-[10px] leading-none" />
+                                                                    <i className="fi fi-rr-check text-brand-500 text-2xs leading-none" />
                                                                 )}
                                                             </label>
                                                         );

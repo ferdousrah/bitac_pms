@@ -90,7 +90,7 @@ export default function TargetAchievementPanel({
                 ].map((t) => (
                     <div key={t.label} className="card">
                         <div className="card-body">
-                            <p className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">{t.label}</p>
+                            <p className="text-2xs uppercase tracking-wider text-surface-400 font-bold">{t.label}</p>
                             <p className={`text-xl font-bold mt-1 tabular-nums ${t.tone}`}>{t.value}</p>
                         </div>
                     </div>
@@ -117,7 +117,7 @@ export default function TargetAchievementPanel({
                     </div>
                     <div>
                         <p className="text-sm font-bold text-amber-900">No target set for {year}</p>
-                        <p className="text-[11px] text-amber-700/80 mt-0.5">
+                        <p className="text-caption text-amber-700/80 mt-0.5">
                             {canSetFor.length > 0
                                 ? 'Achievement is still counted — set the figure below and the progress appears.'
                                 : 'Achievement is still counted. Someone in IED has to set the figure.'}
@@ -140,7 +140,7 @@ export default function TargetAchievementPanel({
                 <div className="card-body p-0 overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                            <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                 <th className="text-left px-4 py-2">Centre</th>
                                 <th className="text-right px-3 py-2">Target</th>
                                 <th className="text-right px-3 py-2">Achieved</th>
@@ -231,7 +231,7 @@ export default function TargetAchievementPanel({
                             <div className="p-5 border-b border-surface-100 flex items-center justify-between">
                                 <div>
                                     <h3 className="text-base font-bold text-surface-900">{openFor.center} — {year}</h3>
-                                    <p className="text-[11px] text-surface-500">
+                                    <p className="text-caption text-surface-500">
                                         {openFor.work_orders} work order(s) · {taka(openFor.achieved)}
                                     </p>
                                 </div>
@@ -249,7 +249,7 @@ export default function TargetAchievementPanel({
                                 ) : (
                                     <table className="w-full text-sm">
                                         <thead>
-                                            <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                            <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                                 <th className="text-left px-2 py-2">WO</th>
                                                 <th className="text-left px-2 py-2">Customer</th>
                                                 <th className="text-left px-2 py-2">WO date</th>
@@ -266,7 +266,7 @@ export default function TargetAchievementPanel({
                                                         {w.wo_date}
                                                         {/* Flag rows dated by when they were keyed in. */}
                                                         {Number(w.date_is_fallback) === 1 && (
-                                                            <span className="ml-1 text-[9px] px-1 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200"
+                                                            <span className="ml-1 text-2xs px-1 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200"
                                                                 title="No customer WO date recorded — using the date it was entered">
                                                                 entered
                                                             </span>

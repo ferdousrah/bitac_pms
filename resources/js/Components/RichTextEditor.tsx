@@ -29,8 +29,8 @@ const TOOLS: Tool[] = [
     { cmd: 'italic',              label: 'I', labelClass: 'italic font-serif', title: 'Italic (Ctrl+I)' },
     { cmd: 'underline',           label: 'U', labelClass: 'underline',         title: 'Underline (Ctrl+U)' },
     { cmd: 'strikeThrough',       label: 'S', labelClass: 'line-through',      title: 'Strikethrough' },
-    { cmd: 'superscript',         label: 'x²', labelClass: 'text-[10px]',      title: 'Superscript' },
-    { cmd: 'subscript',           label: 'x₂', labelClass: 'text-[10px]',      title: 'Subscript' },
+    { cmd: 'superscript',         label: 'x²', labelClass: 'text-2xs',      title: 'Superscript' },
+    { cmd: 'subscript',           label: 'x₂', labelClass: 'text-2xs',      title: 'Subscript' },
     { cmd: '__divider__', divider: true, title: '' },
     { cmd: 'insertUnorderedList', icon: 'fi-rr-list',          title: 'Bullet list' },
     { cmd: 'insertOrderedList',   icon: 'fi-rr-list-check',    title: 'Numbered list' },
@@ -227,13 +227,13 @@ export default function RichTextEditor({
                     onMouseDown={(e) => e.stopPropagation()}
                     onChange={(e) => { exec('formatBlock', `<${e.target.value}>`); e.target.selectedIndex = 0; }}
                     title="Paragraph style"
-                    className="h-7 text-[11px] rounded-md border border-surface-200 bg-white px-1.5 text-surface-600">
+                    className="h-7 text-caption rounded-md border border-surface-200 bg-white px-1.5 text-surface-600">
                     {BLOCKS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
                 </select>
                 <select
                     onChange={(e) => { exec('fontSize', e.target.value); e.target.selectedIndex = 0; }}
                     title="Text size"
-                    className="h-7 text-[11px] rounded-md border border-surface-200 bg-white px-1.5 text-surface-600 ml-0.5">
+                    className="h-7 text-caption rounded-md border border-surface-200 bg-white px-1.5 text-surface-600 ml-0.5">
                     <option value="">Size</option>
                     {SIZES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                 </select>
@@ -273,7 +273,7 @@ export default function RichTextEditor({
 
                 {tableMenu && (
                     <div className="absolute z-20 top-full left-0 mt-1 w-60 rounded-xl border border-surface-200 bg-white shadow-xl p-2 space-y-1">
-                        <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400 px-1">Insert</p>
+                        <p className="text-2xs uppercase tracking-wider font-bold text-surface-400 px-1">Insert</p>
                         <div className="grid grid-cols-2 gap-1">
                             <button type="button" onMouseDown={(e) => { e.preventDefault(); insertTable(3, 3, true); }}
                                 className="btn-outline btn-xs justify-center">3 × 3 + head</button>
@@ -289,7 +289,7 @@ export default function RichTextEditor({
                             }}
                             className="btn-ghost btn-xs w-full justify-center">Custom size…</button>
 
-                        <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400 px-1 pt-1">In this table</p>
+                        <p className="text-2xs uppercase tracking-wider font-bold text-surface-400 px-1 pt-1">In this table</p>
                         <div className="grid grid-cols-2 gap-1">
                             <button type="button" onMouseDown={(e) => { e.preventDefault(); addRow(true); }}
                                 className="btn-ghost btn-xs justify-center">+ Row below</button>

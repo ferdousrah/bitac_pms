@@ -79,7 +79,7 @@ export default function Services({ services, stats, bitac, links }: Props) {
                             ].map(([v, l]) => (
                                 <div key={String(l)}>
                                     <div className="text-3xl font-extrabold text-surface-900 tabular-nums">{v}</div>
-                                    <div className="text-[11px] text-surface-500 mt-1 uppercase tracking-wider font-semibold">{l}</div>
+                                    <div className="text-caption text-surface-500 mt-1 uppercase tracking-wider font-semibold">{l}</div>
                                 </div>
                             ))}
                         </div>

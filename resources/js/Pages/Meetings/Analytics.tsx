@@ -154,7 +154,7 @@ export default function MeetingAnalytics({ meetings, stats, myActionItems }: Pro
                                                             </span>
                                                         )}
                                                         {item.priority === 'high' && (
-                                                            <span className="px-1.5 py-0.5 rounded-full bg-red-100 text-red-700 text-[9px] font-bold">HIGH</span>
+                                                            <span className="px-1.5 py-0.5 rounded-full bg-red-100 text-red-700 text-2xs font-bold">HIGH</span>
                                                         )}
                                                     </div>
                                                 </div>
@@ -211,7 +211,7 @@ export default function MeetingAnalytics({ meetings, stats, myActionItems }: Pro
                                             </td>
                                             <td className="py-2.5 px-4 text-xs text-surface-600">{m.host?.name || '—'}</td>
                                             <td className="py-2.5 px-4 text-center">
-                                                <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.bg} ${badge.text}`}>
+                                                <span className={`inline-flex px-2 py-0.5 rounded-full text-2xs font-bold ${badge.bg} ${badge.text}`}>
                                                     {badge.label}
                                                 </span>
                                             </td>

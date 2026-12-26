@@ -61,9 +61,9 @@ export default function ShopHandover({ wosId, assignment }: { wosId: number; ass
                     <div className="text-xs font-bold text-surface-700">
                         No shop in-charge — this job is not held by a person
                     </div>
-                    <p className="text-[11px] text-surface-500 leading-relaxed">{assignment.setup_hint.fact}</p>
+                    <p className="text-caption text-surface-500 leading-relaxed">{assignment.setup_hint.fact}</p>
                     {assignment.setup_hint.fix && (
-                        <p className="text-[11px] text-brand-700 leading-relaxed">{assignment.setup_hint.fix}</p>
+                        <p className="text-caption text-brand-700 leading-relaxed">{assignment.setup_hint.fix}</p>
                     )}
                 </div>
             </div>
@@ -107,11 +107,11 @@ export default function ShopHandover({ wosId, assignment }: { wosId: number; ass
                                 {held
                                     ? `With ${assignment.assigned_to}`
                                     : 'With the নির্বাহী প্রকৌশলী'}
-                                {waiting && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded border font-bold bg-amber-100 text-amber-800 border-amber-200">
+                                {waiting && <span className="ml-2 text-2xs px-1.5 py-0.5 rounded border font-bold bg-amber-100 text-amber-800 border-amber-200">
                                     not received yet
                                 </span>}
                             </p>
-                            <p className="text-[11px] text-surface-500 mt-0.5">
+                            <p className="text-caption text-surface-500 mt-0.5">
                                 {held
                                     ? [
                                         assignment.assigned_by ? `forwarded by ${assignment.assigned_by}` : null,
@@ -121,7 +121,7 @@ export default function ShopHandover({ wosId, assignment }: { wosId: number; ass
                                     : 'He reads the job and forwards it to an assistant engineer, or straight to a sub-section.'}
                             </p>
                             {assignment.note && (
-                                <p className="text-[11px] text-surface-600 mt-1.5 bg-white/70 border border-surface-100 rounded-lg px-2.5 py-1.5">
+                                <p className="text-caption text-surface-600 mt-1.5 bg-white/70 border border-surface-100 rounded-lg px-2.5 py-1.5">
                                     “{assignment.note}”
                                 </p>
                             )}
@@ -153,8 +153,8 @@ export default function ShopHandover({ wosId, assignment }: { wosId: number; ass
                 {/* Why this viewer cannot work on it yet, in plain words. */}
                 {assignment.blocker && (
                     <div className="px-4 py-2.5 bg-white/70 border-t border-surface-100">
-                        <p className="text-[11px] text-surface-600">
-                            <i className="fi fi-rr-lock text-[10px] leading-none mr-1" />
+                        <p className="text-caption text-surface-600">
+                            <i className="fi fi-rr-lock text-2xs leading-none mr-1" />
                             {assignment.blocker}
                         </p>
                     </div>
@@ -168,7 +168,7 @@ export default function ShopHandover({ wosId, assignment }: { wosId: number; ass
                     <form onSubmit={submitForward} className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg">
                         <div className="px-5 py-3 border-b border-surface-100">
                             <h3 className="text-sm font-bold text-surface-900">Forward this job</h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">
+                            <p className="text-caption text-surface-500 mt-0.5">
                                 To one of your engineers, or straight to a sub-section.
                             </p>
                         </div>
@@ -188,7 +188,7 @@ export default function ShopHandover({ wosId, assignment }: { wosId: number; ass
                                         <input type="radio" className="sr-only" checked={forward.data.mode === opt.key}
                                             onChange={() => forward.setData('mode', opt.key)} />
                                         <span className="text-sm font-bold text-surface-900 block">{opt.label}</span>
-                                        <span className="text-[11px] text-surface-500 leading-tight block mt-0.5">{opt.hint}</span>
+                                        <span className="text-caption text-surface-500 leading-tight block mt-0.5">{opt.hint}</span>
                                     </label>
                                 ))}
                             </div>

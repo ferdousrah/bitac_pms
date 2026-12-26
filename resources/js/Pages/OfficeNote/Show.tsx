@@ -35,7 +35,7 @@ export default function OfficeNoteShow({ note, steps, can, currentStepLabel, cur
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                         <Link href="/office-notes" className="btn-ghost btn-sm shrink-0"><i className="fi fi-rr-arrow-left text-xs leading-none" /> Notes</Link>
-                        <span className={`text-[11px] px-2 py-0.5 rounded border font-bold uppercase ${NOTE_BADGE[note.status]}`}>{note.status_label}</span>
+                        <span className={`text-caption px-2 py-0.5 rounded border font-bold uppercase ${NOTE_BADGE[note.status]}`}>{note.status_label}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         <button onClick={() => setPdf(`/office-notes/${note.id}/pdf?preview=base64&lang=bn`)} className={note.status === 'approved' ? 'btn-primary btn-sm' : 'btn-outline btn-sm'}>
@@ -99,9 +99,9 @@ export default function OfficeNoteShow({ note, steps, can, currentStepLabel, cur
                                             who={s.actor} when={s.acted_at} current={s.is_current}
                                             extra={
                                                 <>
-                                                    {s.status === 'skipped' && <p className="text-[11px] text-surface-500 mt-0.5">Skipped — {s.skip_reason}</p>}
+                                                    {s.status === 'skipped' && <p className="text-caption text-surface-500 mt-0.5">Skipped — {s.skip_reason}</p>}
                                                     {s.is_current && s.waiting_on.length > 0 && (
-                                                        <p className="text-[11px] text-amber-700 mt-0.5">Waiting on {s.waiting_on.join(', ')}</p>
+                                                        <p className="text-caption text-amber-700 mt-0.5">Waiting on {s.waiting_on.join(', ')}</p>
                                                     )}
                                                     {s.remarks && (
                                                         <p className={`text-xs mt-1.5 rounded-lg px-2.5 py-1.5 ${s.status === 'returned' ? 'bg-rose-50 text-rose-800' : 'bg-surface-50 text-surface-700'}`}>
@@ -113,7 +113,7 @@ export default function OfficeNoteShow({ note, steps, can, currentStepLabel, cur
                                     ))}
                                 </ol>
                                 {note.head_stand_in && note.status !== 'approved' && (
-                                    <p className="text-[11px] text-surface-500 mt-4">
+                                    <p className="text-caption text-surface-500 mt-4">
                                         Nobody holds the <b>Centre Head</b> role yet, so management signs for the centre head. Assign it under Admin → Users.
                                     </p>
                                 )}
@@ -160,11 +160,11 @@ function Step({ tone, n, label, sub, who, when, current = false, extra }: any) {
     return (
         <li className={`flex gap-3 ${current ? 'rounded-xl bg-amber-50 -mx-2 px-2 py-1.5' : ''}`}>
             <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${STEP_TONE[tone] ?? STEP_TONE.pending}`}>
-                {tone === 'approved' ? <i className="fi fi-rr-check text-[11px] leading-none" /> : tone === 'returned' ? <i className="fi fi-rr-undo text-[11px] leading-none" /> : n + 1}
+                {tone === 'approved' ? <i className="fi fi-rr-check text-caption leading-none" /> : tone === 'returned' ? <i className="fi fi-rr-undo text-caption leading-none" /> : n + 1}
             </span>
             <div className="min-w-0">
                 <div className="text-sm font-semibold text-surface-900" style={{ fontFamily: 'Nikosh, sans-serif', fontSize: 15 }}>{label}</div>
-                <div className="text-[11px] text-surface-400">{sub}</div>
+                <div className="text-caption text-surface-400">{sub}</div>
                 {who && <div className="text-xs text-surface-700 mt-0.5">{who}{when ? ` · ${when}` : ''}</div>}
                 {extra}
             </div>

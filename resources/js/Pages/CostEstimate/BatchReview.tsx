@@ -70,7 +70,7 @@ export default function BatchReview({ batch, estimates, decideOn }: any) {
                     <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                                <span className="text-[10px] uppercase tracking-[0.18em] text-surface-400 font-bold">
+                                <span className="text-2xs uppercase tracking-[0.18em] text-surface-400 font-bold">
                                     Cost estimates sent together
                                 </span>
                                 <span className={`badge ${status.cls}`}>{status.label}</span>
@@ -90,7 +90,7 @@ export default function BatchReview({ batch, estimates, decideOn }: any) {
                             )}
                         </div>
                         <div className="lg:text-right">
-                            <div className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Total of all estimates</div>
+                            <div className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Total of all estimates</div>
                             <div className="text-3xl font-bold font-mono text-surface-900 tabular-nums">৳ {fmt(batch.total)}</div>
                         </div>
                     </div>
@@ -138,7 +138,7 @@ export default function BatchReview({ batch, estimates, decideOn }: any) {
                                             {SECTIONS.filter(sec => linesOf(sec.key).length > 0).map(sec => (
                                                 <div key={sec.key}>
                                                     <div className="flex items-center justify-between mb-1.5">
-                                                        <span className="text-[11px] font-bold uppercase tracking-wider text-surface-500">{sec.title}</span>
+                                                        <span className="text-caption font-bold uppercase tracking-wider text-surface-500">{sec.title}</span>
                                                         <span className="font-mono text-sm font-semibold text-surface-800 tabular-nums">{fmt(e[sec.total])}</span>
                                                     </div>
                                                     <div className="overflow-x-auto">
@@ -196,14 +196,14 @@ export default function BatchReview({ batch, estimates, decideOn }: any) {
                                     : a.status === 'rejected' ? 'bg-red-50 border-red-100'
                                     : 'bg-amber-50 border-amber-100'}`}>
                                     <div className="min-w-0">
-                                        <div className="text-[10px] uppercase tracking-wider text-surface-500 font-bold">{a.label}</div>
+                                        <div className="text-2xs uppercase tracking-wider text-surface-500 font-bold">{a.label}</div>
                                         <div className="text-sm font-semibold text-surface-900 truncate">{a.approver ?? '—'}</div>
                                         {a.remarks && <div className="text-xs text-surface-500 italic mt-0.5">"{a.remarks}"</div>}
                                     </div>
                                     <div className="text-right shrink-0">
                                         <div className={`text-xs font-semibold capitalize ${
                                             a.status === 'approved' ? 'text-emerald-700' : a.status === 'rejected' ? 'text-red-700' : 'text-amber-700'}`}>{a.status}</div>
-                                        {a.acted_at && <div className="text-[10px] text-surface-400">{a.acted_at}</div>}
+                                        {a.acted_at && <div className="text-2xs text-surface-400">{a.acted_at}</div>}
                                     </div>
                                 </div>
                             ))}

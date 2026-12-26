@@ -75,7 +75,7 @@ export default function CompletionCertificateModal({ open, onClose, workOrder, e
                         </div>
                         <div className="min-w-0">
                             <h3 className="text-sm font-bold text-surface-900">Completion Certificate</h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5 truncate">
+                            <p className="text-caption text-surface-500 mt-0.5 truncate">
                                 {workOrder.wo_number} · {workOrder.product}
                             </p>
                         </div>
@@ -163,11 +163,11 @@ export default function CompletionCertificateModal({ open, onClose, workOrder, e
                             <div className="relative">
                                 <SignaturePad ref={padRef} height={140} />
                                 <button type="button" onClick={() => padRef.current?.clear()}
-                                    className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/90 backdrop-blur text-[10px] font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 shadow-sm border border-surface-200">
-                                    <i className="fi fi-rr-eraser text-[10px] leading-none" /> Clear
+                                    className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/90 backdrop-blur text-2xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 shadow-sm border border-surface-200">
+                                    <i className="fi fi-rr-eraser text-2xs leading-none" /> Clear
                                 </button>
                             </div>
-                            <p className="text-[10px] text-surface-400 mt-1">
+                            <p className="text-2xs text-surface-400 mt-1">
                                 Your signature will be embedded on the BITAC-formatted certificate PDF that is auto-generated on submit.
                             </p>
                         </div>
@@ -181,10 +181,10 @@ export default function CompletionCertificateModal({ open, onClose, workOrder, e
                                     file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0
                                     file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700
                                     hover:file:bg-emerald-100 file:cursor-pointer" />
-                            <p className="text-[10px] text-surface-400 mt-1">PDF / JPG / PNG. Max 10 MB. Upload the cert signed on your organisation's letterhead.</p>
+                            <p className="text-2xs text-surface-400 mt-1">PDF / JPG / PNG. Max 10 MB. Upload the cert signed on your organisation's letterhead.</p>
                             {data.file && (
-                                <p className="text-[11px] text-emerald-700 mt-1 inline-flex items-center gap-1">
-                                    <i className="fi fi-rr-check leading-none text-[10px]" /> {data.file.name}
+                                <p className="text-caption text-emerald-700 mt-1 inline-flex items-center gap-1">
+                                    <i className="fi fi-rr-check leading-none text-2xs" /> {data.file.name}
                                 </p>
                             )}
                             {errors.file && <p className="form-error">{errors.file as any}</p>}
@@ -193,7 +193,7 @@ export default function CompletionCertificateModal({ open, onClose, workOrder, e
 
                     {existing && (
                         <div className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
-                            <i className="fi fi-rr-info leading-none text-[10px] mr-1" />
+                            <i className="fi fi-rr-info leading-none text-2xs mr-1" />
                             You have already issued certificate <span className="font-mono font-bold">{existing.certificate_number}</span>. Submitting again will replace it.
                         </div>
                     )}

@@ -15,7 +15,7 @@ const appName = (window as any).__BRAND_NAME__
     || 'BITAC PMS';
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => (!title ? appName : title.includes(appName) ? title : `${title} - ${appName}`),
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.tsx`,

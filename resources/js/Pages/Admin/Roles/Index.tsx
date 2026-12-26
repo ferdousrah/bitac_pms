@@ -52,7 +52,7 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                             </div>
                             <div>
                                 <div className="text-2xl font-bold text-surface-900 tabular-nums leading-none">{roles.length}</div>
-                                <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mt-1">Total Roles</div>
+                                <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mt-1">Total Roles</div>
                             </div>
                         </div>
                     </div>
@@ -63,7 +63,7 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                             </div>
                             <div>
                                 <div className="text-2xl font-bold text-surface-900 tabular-nums leading-none">{total_permissions}</div>
-                                <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mt-1">Permissions</div>
+                                <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mt-1">Permissions</div>
                             </div>
                         </div>
                     </div>
@@ -76,7 +76,7 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                                 <div className="text-2xl font-bold text-surface-900 tabular-nums leading-none">
                                     {roles.reduce((s, r) => s + r.users_count, 0)}
                                 </div>
-                                <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mt-1">Users Assigned</div>
+                                <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mt-1">Users Assigned</div>
                             </div>
                         </div>
                     </div>
@@ -89,7 +89,7 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                                 <div className="text-2xl font-bold text-surface-900 tabular-nums leading-none">
                                     {roles.filter(r => r.is_protected).length}
                                 </div>
-                                <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mt-1">Protected</div>
+                                <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mt-1">Protected</div>
                             </div>
                         </div>
                     </div>
@@ -136,7 +136,7 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                                                 <div>
                                                     <div className="font-semibold text-surface-800">{role.name}</div>
                                                     {role.is_protected && (
-                                                        <div className="text-[10px] text-amber-600 font-semibold uppercase tracking-wider">Built-in</div>
+                                                        <div className="text-2xs text-amber-600 font-semibold uppercase tracking-wider">Built-in</div>
                                                     )}
                                                 </div>
                                             </div>
@@ -154,18 +154,18 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                                         </td>
                                         <td>
                                             <span className="badge badge-blue">
-                                                <i className="fi fi-rr-user text-[9px] leading-none" />
+                                                <i className="fi fi-rr-user text-2xs leading-none" />
                                                 {role.users_count}
                                             </span>
                                         </td>
                                         <td>
                                             {role.is_protected ? (
                                                 <span className="badge badge-amber">
-                                                    <i className="fi fi-rr-lock text-[9px] leading-none" /> Protected
+                                                    <i className="fi fi-rr-lock text-2xs leading-none" /> Protected
                                                 </span>
                                             ) : (
                                                 <span className="badge badge-green">
-                                                    <i className="fi fi-rr-check text-[9px] leading-none" /> Editable
+                                                    <i className="fi fi-rr-check text-2xs leading-none" /> Editable
                                                 </span>
                                             )}
                                         </td>
@@ -221,13 +221,13 @@ export default function RolesIndex({ roles, total_permissions }: Props) {
                                         </div>
                                         <div>
                                             <div className="font-semibold text-surface-800 text-sm">{role.name}</div>
-                                            <div className="text-[10px] text-surface-500">
+                                            <div className="text-2xs text-surface-500">
                                                 {role.permissions_count} permissions · {role.users_count} users
                                             </div>
                                         </div>
                                     </div>
                                     {role.is_protected && (
-                                        <span className="badge badge-amber text-[9px]">
+                                        <span className="badge badge-amber text-2xs">
                                             <i className="fi fi-rr-lock leading-none" />
                                         </span>
                                     )}

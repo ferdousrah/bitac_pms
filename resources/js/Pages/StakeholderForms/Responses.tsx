@@ -29,7 +29,7 @@ export default function Responses({ form, questions, sections, aggregates, respo
             <div className="space-y-4 animate-fade-in">
 
                 <Link href="/ied/stakeholder-forms" className="text-xs text-surface-500 hover:text-brand-600 inline-flex items-center gap-1">
-                    <i className="fi fi-rr-arrow-left text-[10px] leading-none" /> Back to forms
+                    <i className="fi fi-rr-arrow-left text-2xs leading-none" /> Back to forms
                 </Link>
 
                 {/* Response rate header */}
@@ -89,7 +89,7 @@ export default function Responses({ form, questions, sections, aggregates, respo
                                         </div>
                                         <div>
                                             <h3 className="text-sm font-bold text-violet-900">AI Theme Summary</h3>
-                                            <p className="text-[11px] text-violet-700/80 mt-0.5">Gemini extracts themes from open-text answers</p>
+                                            <p className="text-caption text-violet-700/80 mt-0.5">Gemini extracts themes from open-text answers</p>
                                         </div>
                                     </div>
                                     <button onClick={generateAiSummary} disabled={aiLoading}
@@ -120,7 +120,7 @@ export default function Responses({ form, questions, sections, aggregates, respo
                                             <span className="font-mono text-xs font-bold text-surface-400 mt-0.5">Q{qi + 1}</span>
                                             <div className="flex-1">
                                                 <h4 className="text-sm font-bold text-surface-900">{q.question_text}</h4>
-                                                <p className="text-[10px] text-surface-400 mt-0.5 inline-flex items-center gap-1">
+                                                <p className="text-2xs text-surface-400 mt-0.5 inline-flex items-center gap-1">
                                                     <span className="px-1.5 py-0.5 rounded bg-surface-100 font-bold uppercase tracking-wider">{q.question_type}</span>
                                                     <span>{agg.count} responses</span>
                                                 </p>
@@ -202,8 +202,8 @@ export default function Responses({ form, questions, sections, aggregates, respo
                                         <button onClick={() => setSelectedResponse(r)}
                                             className={`w-full text-left px-4 py-3 hover:bg-surface-50 transition-colors ${selectedResponse?.id === r.id ? 'bg-indigo-50' : ''}`}>
                                             <div className="text-sm font-semibold text-surface-900 truncate">{r.display_name}</div>
-                                            {r.organization && <div className="text-[10px] text-surface-400 mt-0.5 truncate">{r.organization}</div>}
-                                            <div className="text-[10px] text-surface-400 mt-1">{r.submitted_at}</div>
+                                            {r.organization && <div className="text-2xs text-surface-400 mt-0.5 truncate">{r.organization}</div>}
+                                            <div className="text-2xs text-surface-400 mt-1">{r.submitted_at}</div>
                                         </button>
                                     </li>
                                 ))}
@@ -216,7 +216,7 @@ export default function Responses({ form, questions, sections, aggregates, respo
                                 <>
                                     <div className="card-header">
                                         <h3 className="text-sm font-bold text-surface-900">{selectedResponse.display_name}</h3>
-                                        <p className="text-[11px] text-surface-400 mt-0.5">
+                                        <p className="text-caption text-surface-400 mt-0.5">
                                             {selectedResponse.organization && `${selectedResponse.organization} · `}
                                             Submitted {selectedResponse.submitted_at}
                                         </p>
@@ -261,7 +261,7 @@ function SmallStat({ label, value, color = 'slate' }: any) {
     };
     return (
         <div>
-            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</div>
+            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</div>
             <div className={`font-bold text-xl ${colors[color]} mt-0.5 font-mono`}>{value}</div>
         </div>
     );
@@ -270,7 +270,7 @@ function SmallStat({ label, value, color = 'slate' }: any) {
 function NumStat({ label, value }: any) {
     return (
         <div className="bg-surface-50 rounded-lg p-3 text-center">
-            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</div>
+            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</div>
             <div className="font-bold text-lg text-surface-900 mt-0.5 font-mono">{value}</div>
         </div>
     );

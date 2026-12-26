@@ -198,7 +198,7 @@ export default function QuotationCreate({
                             <i className="fi fi-rr-comment-alt text-indigo-600 text-sm leading-none" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-indigo-600">
+                            <div className="text-2xs uppercase tracking-wider font-bold text-indigo-600">
                                 Handoff note from the estimator
                             </div>
                             <p className="text-sm text-indigo-900 mt-1 whitespace-pre-wrap leading-relaxed">
@@ -216,7 +216,7 @@ export default function QuotationCreate({
                             <i className="fi fi-rr-triangle-warning text-amber-600 text-sm leading-none" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-amber-700">
+                            <div className="text-2xs uppercase tracking-wider font-bold text-amber-700">
                                 Some parts have not been cost-estimated
                             </div>
                             <p className="text-sm text-amber-900 mt-1 leading-relaxed">
@@ -299,7 +299,7 @@ export default function QuotationCreate({
                                     <label className="form-label">
                                         <i className="fi fi-rr-calendar text-xs leading-none mr-1.5" />
                                         Memo Date
-                                        <span className="ml-1 text-[9px] font-normal text-surface-400">(prints as Date)</span>
+                                        <span className="ml-1 text-2xs font-normal text-surface-400">(prints as Date)</span>
                                     </label>
                                     <input
                                         type="date"
@@ -308,7 +308,7 @@ export default function QuotationCreate({
                                         className="form-input"
                                     />
                                     {data.memo_date && (
-                                        <p className="text-[10px] text-surface-500 mt-1 font-mono">
+                                        <p className="text-2xs text-surface-500 mt-1 font-mono">
                                             Prints as: {(() => {
                                                 const [y, m, d] = String(data.memo_date).split('-');
                                                 return `${d}/${m}/${y}`;
@@ -321,7 +321,7 @@ export default function QuotationCreate({
                                     <label className="form-label">
                                         <i className="fi fi-rr-link text-xs leading-none mr-1.5" />
                                         Customer Ref
-                                        {defaultCustomerRefNo && <span className="ml-1 text-[9px] font-normal text-emerald-600">(from RFQ)</span>}
+                                        {defaultCustomerRefNo && <span className="ml-1 text-2xs font-normal text-emerald-600">(from RFQ)</span>}
                                     </label>
                                     <input
                                         type="text"
@@ -336,7 +336,7 @@ export default function QuotationCreate({
                                     <label className="form-label">
                                         <i className="fi fi-rr-calendar text-xs leading-none mr-1.5" />
                                         Ref Date
-                                        {defaultCustomerRefDate && <span className="ml-1 text-[9px] font-normal text-emerald-600">(RFQ date)</span>}
+                                        {defaultCustomerRefDate && <span className="ml-1 text-2xs font-normal text-emerald-600">(RFQ date)</span>}
                                     </label>
                                     <input
                                         type="date"
@@ -345,7 +345,7 @@ export default function QuotationCreate({
                                         className="form-input"
                                     />
                                     {data.customer_ref_date && (
-                                        <p className="text-[10px] text-surface-500 mt-1 font-mono">
+                                        <p className="text-2xs text-surface-500 mt-1 font-mono">
                                             Prints as: {(() => {
                                                 const [y, m, d] = String(data.customer_ref_date).split('-');
                                                 return `${d}/${m}/${y}`;
@@ -355,8 +355,8 @@ export default function QuotationCreate({
                                     {errors.customer_ref_date && <p className="form-error">{errors.customer_ref_date as any}</p>}
                                 </div>
                             </div>
-                            <p className="text-[11px] text-surface-400 flex items-center gap-1.5">
-                                <i className="fi fi-rr-info text-[10px] leading-none" />
+                            <p className="text-caption text-surface-400 flex items-center gap-1.5">
+                                <i className="fi fi-rr-info text-2xs leading-none" />
                                 Unit prices are VAT-inclusive. Subtotal, VAT and Tax are shown separately on the quotation.
                             </p>
                         </div>
@@ -412,7 +412,7 @@ export default function QuotationCreate({
                                 <div className="overflow-x-auto -mx-5">
                                     <table className="w-full text-sm">
                                         <thead>
-                                            <tr className="text-[10px] uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100">
+                                            <tr className="text-2xs uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100">
                                                 <th className="text-left px-5 py-2 w-10">#</th>
                                                 <th className="text-left px-3 py-2">Description</th>
                                                 <th className="text-right px-3 py-2 w-32">Qty</th>
@@ -439,8 +439,8 @@ export default function QuotationCreate({
                                                             <p className="form-error">{(errors as any)[`items.${idx}.description`]}</p>
                                                         )}
                                                         {item.estimate_no && (
-                                                            <div className="text-[10px] text-emerald-600 mt-0.5 font-mono flex items-center gap-1">
-                                                                <i className="fi fi-rr-link text-[9px] leading-none" />
+                                                            <div className="text-2xs text-emerald-600 mt-0.5 font-mono flex items-center gap-1">
+                                                                <i className="fi fi-rr-link text-2xs leading-none" />
                                                                 Linked to {item.estimate_no}
                                                             </div>
                                                         )}
@@ -524,7 +524,7 @@ export default function QuotationCreate({
                                         <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${data.show_tax_breakdown ? 'translate-x-5' : 'translate-x-0.5'}`} />
                                     </button>
                                 </div>
-                                <p className="text-[11px] text-surface-400 mt-2">
+                                <p className="text-caption text-surface-400 mt-2">
                                     Rates are inherited from the cost estimate and already included in the unit prices.
                                 </p>
                             </div>
@@ -607,7 +607,7 @@ export default function QuotationCreate({
                                             <span className="text-sm font-semibold text-surface-100">
                                                 Grand Total{!data.show_tax_breakdown && (embeddedVat > 0 || taxAmount > 0) ? ' (incl. VAT & Tax)' : ''}
                                             </span>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">
+                                            <div className="text-2xs text-surface-400 mt-0.5">
                                                 {(data.items as LineItem[]).length} item{(data.items as LineItem[]).length === 1 ? '' : 's'}
                                             </div>
                                         </div>
@@ -647,7 +647,7 @@ export default function QuotationCreate({
                                 </div>
                                 <div className="text-center">
                                     <p className="text-sm font-semibold text-surface-700">Drag & drop files here, or click to pick</p>
-                                    <p className="text-[11px] text-surface-400 mt-0.5">Max 20 MB per file · PDF, images, DWG, DXF, Excel, Word, etc.</p>
+                                    <p className="text-caption text-surface-400 mt-0.5">Max 20 MB per file · PDF, images, DWG, DXF, Excel, Word, etc.</p>
                                 </div>
                                 <input
                                     id="quotation-file-input"
@@ -668,17 +668,17 @@ export default function QuotationCreate({
                                         const ext = f.name.split('.').pop()?.toUpperCase() ?? 'FILE';
                                         return (
                                             <div key={idx} className="flex items-center gap-3 p-2.5 bg-white rounded-lg border border-surface-100">
-                                                <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 text-[10px] font-bold shrink-0">
+                                                <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 text-2xs font-bold shrink-0">
                                                     {ext}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <div className="text-xs font-semibold text-surface-900 truncate">{f.name}</div>
-                                                    <div className="text-[10px] text-surface-400">{humanSize(f.size)}</div>
+                                                    <div className="text-2xs text-surface-400">{humanSize(f.size)}</div>
                                                 </div>
                                                 <select
                                                     value={(data.attachment_kinds as string[])[idx] ?? 'supporting'}
                                                     onChange={e => setFileKind(idx, e.target.value)}
-                                                    className="text-[11px] border border-surface-200 rounded-md px-2 py-1 bg-white"
+                                                    className="text-caption border border-surface-200 rounded-md px-2 py-1 bg-white"
                                                 >
                                                     <option value="supporting">Supporting</option>
                                                     <option value="annexure">Annexure</option>
@@ -720,7 +720,7 @@ export default function QuotationCreate({
                                     onClick={addTerm}
                                     className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1"
                                 >
-                                    <i className="fi fi-rr-plus text-[10px] leading-none" />
+                                    <i className="fi fi-rr-plus text-2xs leading-none" />
                                     Add term
                                 </button>
                             </div>
@@ -746,7 +746,7 @@ export default function QuotationCreate({
                                             className="w-7 h-7 rounded-lg flex items-center justify-center text-surface-400 hover:bg-surface-50 hover:text-surface-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                             title="Move up"
                                         >
-                                            <i className="fi fi-rr-angle-up text-[10px] leading-none" />
+                                            <i className="fi fi-rr-angle-up text-2xs leading-none" />
                                         </button>
                                         <button
                                             type="button"
@@ -755,7 +755,7 @@ export default function QuotationCreate({
                                             className="w-7 h-7 rounded-lg flex items-center justify-center text-surface-400 hover:bg-surface-50 hover:text-surface-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                             title="Move down"
                                         >
-                                            <i className="fi fi-rr-angle-down text-[10px] leading-none" />
+                                            <i className="fi fi-rr-angle-down text-2xs leading-none" />
                                         </button>
                                     </div>
                                     <button
@@ -794,7 +794,7 @@ export default function QuotationCreate({
                                     className="form-textarea"
                                     placeholder="Special conditions, exceptions, or remarks not covered by the standard terms above…"
                                 />
-                                <div className="text-[10px] text-surface-400 mt-1 text-right">
+                                <div className="text-2xs text-surface-400 mt-1 text-right">
                                     {data.notes.length > 0 && `${data.notes.length} character${data.notes.length === 1 ? '' : 's'}`}
                                 </div>
                             </div>
@@ -806,7 +806,7 @@ export default function QuotationCreate({
                                         <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
                                             ✨ Oli AI Assist
                                         </span>
-                                        <span className="text-[10px] text-indigo-500">— generate or polish customer-facing terms</span>
+                                        <span className="text-2xs text-indigo-500">— generate or polish customer-facing terms</span>
                                     </div>
                                     <QuotationTermsAI
                                         currentText={data.notes}
@@ -831,7 +831,7 @@ export default function QuotationCreate({
                                     <i className="fi fi-rr-envelope text-indigo-500 text-sm leading-none" />
                                 </div>
                                 <div>
-                                    <h3 className="text-sm font-bold text-surface-900">Forwarding Letter <span className="text-[10px] font-normal text-surface-400">(optional)</span></h3>
+                                    <h3 className="text-sm font-bold text-surface-900">Forwarding Letter <span className="text-2xs font-normal text-surface-400">(optional)</span></h3>
                                     <p className="text-xs text-surface-400">A separate cover letter that ships with the quotation PDF.</p>
                                 </div>
                             </div>
@@ -854,7 +854,7 @@ export default function QuotationCreate({
                                     minHeight="220px"
                                 />
                                 <p className="form-hint flex items-center gap-1 mt-2">
-                                    <i className="fi fi-rr-info text-[10px] leading-none" />
+                                    <i className="fi fi-rr-info text-2xs leading-none" />
                                     Letterhead, ref no, date and your signature are added automatically by the PDF generator.
                                 </p>
 

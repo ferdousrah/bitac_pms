@@ -98,7 +98,7 @@ export default function CustomerInvoicesIndex({ invoices, filters, totals }: any
                                         <td>
                                             <div className="font-bold text-surface-900">{inv.job_number ?? '—'}</div>
                                             {inv.wo_number && (
-                                                <div className="text-[11px] text-surface-400 font-mono mt-0.5">{inv.wo_number}</div>
+                                                <div className="text-caption text-surface-400 font-mono mt-0.5">{inv.wo_number}</div>
                                             )}
                                         </td>
                                         <td className="text-surface-700 text-sm">{inv.product || '—'}</td>
@@ -154,7 +154,7 @@ function StatTile({ label, value, icon, gradient, sub, small }: any) {
             <div className="min-w-0">
                 <div className={`${small ? 'text-base font-bold' : 'stat-value'} tabular-nums truncate`} title={String(value)}>{value}</div>
                 <p className="stat-label">{label}</p>
-                {sub && <p className="text-[10px] text-surface-500 mt-0.5 truncate">{sub}</p>}
+                {sub && <p className="text-2xs text-surface-500 mt-0.5 truncate">{sub}</p>}
             </div>
         </div>
     );

@@ -228,13 +228,13 @@ export default function PortfolioCreateEdit({ project }: Props) {
                                     <img src={coverPreview} alt="Cover" className="h-32 w-44 object-cover rounded-lg bg-white border border-surface-100" />
                                     <div className="flex flex-col gap-2">
                                         <label className="btn-outline cursor-pointer text-xs self-start">
-                                            <i className="fi fi-rr-refresh text-[10px] leading-none" /> Replace
+                                            <i className="fi fi-rr-refresh text-2xs leading-none" /> Replace
                                             <input type="file" accept="image/*" className="hidden"
                                                    onChange={e => onCoverPicked(e.target.files?.[0] ?? null)} />
                                         </label>
                                         <button type="button" onClick={clearCover}
                                                 className="text-xs text-red-600 hover:text-red-700 self-start flex items-center gap-1">
-                                            <i className="fi fi-rr-trash text-[10px] leading-none" /> Remove
+                                            <i className="fi fi-rr-trash text-2xs leading-none" /> Remove
                                         </button>
                                     </div>
                                 </div>
@@ -258,7 +258,7 @@ export default function PortfolioCreateEdit({ project }: Props) {
                                 <p className="text-xs text-surface-400 mt-0.5">Label/value pairs shown in the sidebar of the public detail page.</p>
                             </div>
                             <button type="button" onClick={addSpec} className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
-                                <i className="fi fi-rr-plus text-[10px] leading-none" /> Add Spec
+                                <i className="fi fi-rr-plus text-2xs leading-none" /> Add Spec
                             </button>
                         </div>
                         <div className="card-body space-y-2">
@@ -297,7 +297,7 @@ export default function PortfolioCreateEdit({ project }: Props) {
                             {/* Existing photos in edit mode */}
                             {project && project.photos.length > 0 && (
                                 <div>
-                                    <div className="text-[11px] uppercase tracking-wider font-bold text-surface-500 mb-2">Existing photos ({project.photos.length})</div>
+                                    <div className="text-caption uppercase tracking-wider font-bold text-surface-500 mb-2">Existing photos ({project.photos.length})</div>
                                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                                         {project.photos.map(p => (
                                             <div key={p.id} className="relative group">
@@ -311,7 +311,7 @@ export default function PortfolioCreateEdit({ project }: Props) {
                                                     <i className="fi fi-rr-trash text-xs leading-none" />
                                                 </button>
                                                 {p.caption && (
-                                                    <div className="text-[10px] text-surface-500 mt-1 truncate">{p.caption}</div>
+                                                    <div className="text-2xs text-surface-500 mt-1 truncate">{p.caption}</div>
                                                 )}
                                             </div>
                                         ))}
@@ -329,10 +329,10 @@ export default function PortfolioCreateEdit({ project }: Props) {
 
                             {(data.photos as File[]).length > 0 && (
                                 <div className="space-y-2">
-                                    <div className="text-[11px] uppercase tracking-wider font-bold text-surface-500">New uploads ({(data.photos as File[]).length})</div>
+                                    <div className="text-caption uppercase tracking-wider font-bold text-surface-500">New uploads ({(data.photos as File[]).length})</div>
                                     {(data.photos as File[]).map((f, i) => (
                                         <div key={i} className="flex items-center gap-2 p-2 bg-white rounded-lg border border-surface-100">
-                                            <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 text-[10px] font-bold flex items-center justify-center shrink-0">IMG</div>
+                                            <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 text-2xs font-bold flex items-center justify-center shrink-0">IMG</div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="text-xs font-semibold truncate">{f.name}</div>
                                                 <input
@@ -366,7 +366,7 @@ export default function PortfolioCreateEdit({ project }: Props) {
                                 />
                                 <div>
                                     <div className="text-sm font-semibold text-surface-900">Publish on public portfolio</div>
-                                    <div className="text-[11px] text-surface-500">When checked, this project appears at /portfolio for anyone visiting.</div>
+                                    <div className="text-caption text-surface-500">When checked, this project appears at /portfolio for anyone visiting.</div>
                                 </div>
                             </label>
                             <div className="flex items-center gap-2">

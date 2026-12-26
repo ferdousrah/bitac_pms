@@ -124,7 +124,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                     : 'bg-white border-surface-200 text-surface-600 hover:border-surface-300'}`}>
                             <i className={`fi ${cfg.icon} text-sm leading-none`} />
                             {cfg.label}
-                            <span className={`ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${tab === key ? 'bg-white/80 text-inherit' : 'bg-surface-100 text-surface-500'}`}>
+                            <span className={`ml-1 px-1.5 py-0.5 rounded-md text-2xs font-bold ${tab === key ? 'bg-white/80 text-inherit' : 'bg-surface-100 text-surface-500'}`}>
                                 {counts[key] ?? 0}
                             </span>
                         </button>
@@ -171,7 +171,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                                     <span className="font-mono text-sm font-bold text-brand-600 group-hover:underline">{a.ref_label}</span>
                                                 </Link>
                                                 <div className="mt-0.5">
-                                                    <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-semibold border ${
+                                                    <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-2xs font-semibold border ${
                                                         a.type === 'estimate' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-purple-50 text-purple-700 border-purple-200'
                                                     }`}>
                                                         {a.type === 'estimate' ? (a.batch_count > 1 ? `📐 ${a.batch_count} estimates together` : '📐 Estimate') : '💰 Quotation'}
@@ -186,7 +186,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                                 <span className="font-mono text-sm font-bold text-surface-900">{fmt(a.amount)}</span>
                                             </td>
                                             <td className="text-center">
-                                                <span className="inline-flex items-center justify-center px-2 py-1 rounded-md bg-surface-100 text-surface-600 text-[10px] font-bold">
+                                                <span className="inline-flex items-center justify-center px-2 py-1 rounded-md bg-surface-100 text-surface-600 text-2xs font-bold">
                                                     {a.label}
                                                 </span>
                                             </td>
@@ -213,13 +213,13 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                             {tab !== 'pending' && (
                                                 <td>
                                                     <div>
-                                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold border ${
                                                             a.status === 'approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
                                                         }`}>
                                                             <i className={`fi ${a.status === 'approved' ? 'fi-rr-check-circle' : 'fi-rr-cross-circle'} leading-none`} />
                                                             {a.status === 'approved' ? 'Approved' : 'Rejected'}
                                                         </span>
-                                                        {a.remarks && <div className="text-[10px] text-surface-400 mt-1 truncate max-w-[140px]" title={a.remarks}>{a.remarks}</div>}
+                                                        {a.remarks && <div className="text-2xs text-surface-400 mt-1 truncate max-w-[140px]" title={a.remarks}>{a.remarks}</div>}
                                                     </div>
                                                 </td>
                                             )}
@@ -248,7 +248,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                     <Link href={a.ref_url} className="min-w-0">
                                         <div className="flex items-center gap-2">
                                             <span className="font-mono text-sm font-bold text-brand-600">{a.ref_label}</span>
-                                            <span className={`px-1.5 py-0.5 rounded text-[8px] font-bold border ${
+                                            <span className={`px-1.5 py-0.5 rounded text-2xs font-bold border ${
                                                 a.type === 'estimate' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-purple-50 text-purple-700 border-purple-200'
                                             }`}>{a.type === 'estimate' ? 'EST' : 'QTN'}</span>
                                         </div>
@@ -269,7 +269,7 @@ export default function ApprovalsIndex({ approvals, counts, filters }: any) {
                                         </button>
                                     </div>
                                 ) : (
-                                    <div className="flex items-center justify-between pt-2 border-t border-surface-100 text-[10px]">
+                                    <div className="flex items-center justify-between pt-2 border-t border-surface-100 text-2xs">
                                         <span className={a.status === 'approved' ? 'text-emerald-600 font-semibold' : 'text-red-600 font-semibold'}>
                                             {a.status === 'approved' ? '✅ Approved' : '❌ Rejected'} · {a.approved_at}
                                         </span>

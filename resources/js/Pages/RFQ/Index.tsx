@@ -90,7 +90,7 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                 <i className="fi fi-rr-document text-brand-600 text-sm leading-none" />
                             </div>
                             <div className="min-w-0">
-                                <div className="text-[10px] text-surface-500 uppercase tracking-wider font-semibold">Total RFQs</div>
+                                <div className="text-2xs text-surface-500 uppercase tracking-wider font-semibold">Total RFQs</div>
                                 <div className="text-xl font-bold text-surface-900 leading-tight tabular-nums">{total}</div>
                             </div>
                         </div>
@@ -99,7 +99,7 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                 <i className="fi fi-rr-clock text-amber-600 text-sm leading-none" />
                             </div>
                             <div className="min-w-0">
-                                <div className="text-[10px] text-amber-700 uppercase tracking-wider font-semibold">Pending Review</div>
+                                <div className="text-2xs text-amber-700 uppercase tracking-wider font-semibold">Pending Review</div>
                                 <div className="text-xl font-bold text-surface-900 leading-tight tabular-nums">{pendingCount}</div>
                             </div>
                         </div>
@@ -108,7 +108,7 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                 <i className="fi fi-rr-check text-blue-600 text-sm leading-none" />
                             </div>
                             <div className="min-w-0">
-                                <div className="text-[10px] text-blue-700 uppercase tracking-wider font-semibold">Quoted</div>
+                                <div className="text-2xs text-blue-700 uppercase tracking-wider font-semibold">Quoted</div>
                                 <div className="text-xl font-bold text-surface-900 leading-tight tabular-nums">{quotedCount}</div>
                             </div>
                         </div>
@@ -174,14 +174,14 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                                     <Link href={`/rfqs/${rfq.id}`} className="font-mono text-sm font-bold text-brand-600 hover:underline">#{rfq.id}</Link>
                                                     {/* Where it came from, when nobody keyed it in. */}
                                                     {(rfq.source === 'direct_quotation' || rfq.source === 'website' || rfq.job_type === 'rnd') && (
-                                                        <div className="text-[10px] font-semibold uppercase tracking-wide text-surface-400 mt-0.5">
+                                                        <div className="text-2xs font-semibold uppercase tracking-wide text-surface-400 mt-0.5">
                                                             {[rfq.source === 'direct_quotation' && 'Direct', rfq.source === 'website' && 'Website', rfq.job_type === 'rnd' && 'R&D'].filter(Boolean).join(' · ')}
                                                         </div>
                                                     )}
                                                 </td>
                                                 <td>
                                                     {rfq.customer_ref_no ? (
-                                                        <span className="block max-w-[160px] break-words font-mono text-[11px] leading-snug text-surface-600" title={rfq.customer_ref_no}>{rfq.customer_ref_no}</span>
+                                                        <span className="block max-w-[160px] break-words font-mono text-caption leading-snug text-surface-600" title={rfq.customer_ref_no}>{rfq.customer_ref_no}</span>
                                                     ) : (
                                                         <span className="text-xs text-surface-300">—</span>
                                                     )}
@@ -281,10 +281,10 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                             </div>
                                             <div className="min-w-0">
                                                 <div className="font-bold text-surface-900 text-sm truncate">{rfq.customer}</div>
-                                                {rfq.customer_ref_no && <div className="text-[10px] text-surface-400 font-mono">{rfq.customer_ref_no}</div>}
+                                                {rfq.customer_ref_no && <div className="text-2xs text-surface-400 font-mono">{rfq.customer_ref_no}</div>}
                                             </div>
                                         </div>
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border shrink-0 ${st.badge}`}>
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold border shrink-0 ${st.badge}`}>
                                             <i className={`fi ${st.icon} leading-none`} /> {st.label}
                                         </span>
                                     </div>
@@ -296,9 +296,9 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                                 <span className="text-surface-400 shrink-0 ml-auto">×{item.quantity} {item.unit}</span>
                                             </div>
                                         ))}
-                                        {rfq.item_count > 2 && <div className="text-[10px] text-brand-600 font-semibold pl-2.5">+{rfq.item_count - 2} more</div>}
+                                        {rfq.item_count > 2 && <div className="text-2xs text-brand-600 font-semibold pl-2.5">+{rfq.item_count - 2} more</div>}
                                     </div>
-                                    <div className="flex items-center justify-between text-[10px] text-surface-400 pt-2 border-t border-surface-100">
+                                    <div className="flex items-center justify-between text-2xs text-surface-400 pt-2 border-t border-surface-100">
                                         <span>Prepared by <span className="font-semibold text-surface-600">{rfq.created_by}</span> · {rfq.created_at}</span>
                                         {rfq.required_by && <span className="flex items-center gap-1"><i className="fi fi-rr-calendar leading-none" /> Due: {rfq.required_by}</span>}
                                     </div>

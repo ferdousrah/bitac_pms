@@ -49,7 +49,7 @@ export default function CustomerLedger({
                         ['Advance in hand', money(totals.advance_available), totals.advance_available > 0 ? 'text-sky-600' : 'text-surface-400'],
                     ].map(([label, value, tone]) => (
                         <div key={label} className="card"><div className="card-body !p-3">
-                            <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</p>
+                            <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</p>
                             <p className={`text-base font-bold mt-1 tabular-nums ${tone}`}>{value}</p>
                         </div></div>
                     ))}
@@ -61,7 +61,7 @@ export default function CustomerLedger({
                     <div className="rounded-2xl border border-amber-200 bg-white shadow-sm overflow-hidden">
                         <div className="px-4 py-3 bg-amber-50 border-b border-amber-100">
                             <h3 className="text-sm font-bold text-amber-900">Security held by this client</h3>
-                            <p className="text-[11px] text-amber-700/80 leading-tight mt-0.5">
+                            <p className="text-caption text-amber-700/80 leading-tight mt-0.5">
                                 Deducted from payments and not yet returned. Release it from the bill it was cut from.
                             </p>
                         </div>
@@ -70,12 +70,12 @@ export default function CustomerLedger({
                                 <div key={s.id} className="px-4 py-2.5 flex items-center justify-between gap-3 text-sm">
                                     <span className="min-w-0">
                                         <span className="font-semibold text-surface-800">{s.type}</span>
-                                        <span className="text-[11px] text-surface-400">
+                                        <span className="text-caption text-surface-400">
                                             {' '}· {s.payment_no}{s.deducted_on ? ` · ${s.deducted_on}` : ''}
                                         </span>
                                     </span>
                                     {s.invoice_id && (
-                                        <Link href={`/invoices/${s.invoice_id}`} className="text-[11px] font-semibold text-brand-600 hover:underline shrink-0">
+                                        <Link href={`/invoices/${s.invoice_id}`} className="text-caption font-semibold text-brand-600 hover:underline shrink-0">
                                             {s.invoice}
                                         </Link>
                                     )}
@@ -117,16 +117,16 @@ export default function CustomerLedger({
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex items-center gap-2 flex-wrap">
                                                     <span className="font-mono text-xs font-bold text-surface-900">{inv.invoice_number}</span>
-                                                    <span className={`text-[10px] px-1.5 py-0.5 rounded border font-bold uppercase ${statusTone[inv.status] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
+                                                    <span className={`text-2xs px-1.5 py-0.5 rounded border font-bold uppercase ${statusTone[inv.status] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
                                                         {String(inv.status).replace('_', ' ')}
                                                     </span>
                                                     {inv.bucket && inv.bucket !== 'current' && (
-                                                        <span className="text-[10px] px-1.5 py-0.5 rounded border font-bold bg-rose-50 text-rose-700 border-rose-200">
+                                                        <span className="text-2xs px-1.5 py-0.5 rounded border font-bold bg-rose-50 text-rose-700 border-rose-200">
                                                             {bucketLabels[inv.bucket]}
                                                         </span>
                                                     )}
                                                 </div>
-                                                <p className="text-[11px] text-surface-400 mt-0.5">
+                                                <p className="text-caption text-surface-400 mt-0.5">
                                                     {inv.wo_number ?? '—'}{inv.job_number ? ` · Job #${inv.job_number}` : ''}
                                                     {inv.issued ? ` · issued ${inv.issued}` : ''}
                                                     {inv.due_date ? ` · due ${inv.due_date}` : ''}
@@ -134,12 +134,12 @@ export default function CustomerLedger({
                                             </div>
                                             <div className="text-right shrink-0">
                                                 <p className="tabular-nums text-sm font-bold text-surface-900">{money(inv.billed)}</p>
-                                                <p className="text-[11px]">
+                                                <p className="text-caption">
                                                     <span className="text-emerald-700">{money(inv.settled)} settled</span>
                                                     {inv.due > 0.01 && <span className="text-surface-500"> · {money(inv.due)} due</span>}
                                                 </p>
                                                 {inv.security_held > 0 && (
-                                                    <p className="text-[11px] text-amber-700">{money(inv.security_held)} security held</p>
+                                                    <p className="text-caption text-amber-700">{money(inv.security_held)} security held</p>
                                                 )}
                                             </div>
                                         </button>

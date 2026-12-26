@@ -155,11 +155,11 @@ export default function CostEstimateIndex({ estimates, filters }: any) {
                                                     <div className="text-xs text-surface-400 mt-0.5 truncate max-w-[280px]" title={e.customer ?? e.company_name ?? ''}>{e.customer ?? e.company_name ?? '—'}</div>
                                                     {e.rfq_id && (
                                                         <div className="mt-1 flex items-center gap-1.5">
-                                                            <Link href={`/rfqs/${e.rfq_id}`} className="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-1">
-                                                                <i className="fi fi-rr-link text-[9px] leading-none" /> RFQ #{e.rfq_id}
+                                                            <Link href={`/rfqs/${e.rfq_id}`} className="text-2xs text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-1">
+                                                                <i className="fi fi-rr-link text-2xs leading-none" /> RFQ #{e.rfq_id}
                                                             </Link>
                                                             {e.rfq_item_desc && (
-                                                                <span className="text-[10px] text-surface-400 truncate max-w-[200px]" title={e.rfq_item_desc}>
+                                                                <span className="text-2xs text-surface-400 truncate max-w-[200px]" title={e.rfq_item_desc}>
                                                                     · {e.rfq_item_desc}
                                                                 </span>
                                                             )}
@@ -167,7 +167,7 @@ export default function CostEstimateIndex({ estimates, filters }: any) {
                                                     )}
                                                 </td>
                                                 <td className="text-center">
-                                                    <span className={`inline-flex items-center justify-center min-w-[2rem] h-8 px-1.5 rounded-lg text-[10px] font-bold border ${gc}`}
+                                                    <span className={`inline-flex items-center justify-center min-w-[2rem] h-8 px-1.5 rounded-lg text-2xs font-bold border ${gc}`}
                                                         title={e.pricing_group}>
                                                         {GROUP_SHORT[e.pricing_group] ?? e.pricing_group}
                                                     </span>
@@ -177,13 +177,13 @@ export default function CostEstimateIndex({ estimates, filters }: any) {
                                                 </td>
                                                 <td>
                                                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${st.badge}`}>
-                                                        <i className={`fi ${st.icon} text-[10px] leading-none`} /> {st.label}
+                                                        <i className={`fi ${st.icon} text-2xs leading-none`} /> {st.label}
                                                     </span>
                                                 </td>
                                                 <td>
                                                     <div className="text-xs">
                                                         <div className="text-surface-700 font-medium">{e.created_by}</div>
-                                                        <div className="text-[10px] text-surface-400 mt-0.5">{e.created_at}</div>
+                                                        <div className="text-2xs text-surface-400 mt-0.5">{e.created_at}</div>
                                                     </div>
                                                 </td>
                                                 <td>
@@ -246,17 +246,17 @@ export default function CostEstimateIndex({ estimates, filters }: any) {
                                             <div className="text-xs text-surface-400">{e.customer ?? e.company_name ?? '—'}</div>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
-                                            <span className={`min-w-[1.75rem] h-7 px-1.5 rounded-md inline-flex items-center justify-center text-[10px] font-bold border ${gc}`}
+                                            <span className={`min-w-[1.75rem] h-7 px-1.5 rounded-md inline-flex items-center justify-center text-2xs font-bold border ${gc}`}
                                                 title={e.pricing_group}>
                                                 {GROUP_SHORT[e.pricing_group] ?? e.pricing_group}
                                             </span>
-                                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${st.badge}`}>
+                                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold border ${st.badge}`}>
                                                 <i className={`fi ${st.icon} leading-none`} /> {st.label}
                                             </span>
                                         </div>
                                     </div>
                                     <div className="flex items-center justify-between pt-2 border-t border-surface-100">
-                                        <span className="text-[10px] text-surface-400">{e.created_at} · {e.created_by}</span>
+                                        <span className="text-2xs text-surface-400">{e.created_at} · {e.created_by}</span>
                                         <span className="font-mono font-bold text-surface-900">{fmt(e.grand_total)}</span>
                                     </div>
                                 </Link>

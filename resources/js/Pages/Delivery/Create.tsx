@@ -81,7 +81,7 @@ export default function DeliveryCreate({ workOrders, workOrder }: any) {
                 </span>
                 <span className="min-w-0">
                     <span className="block text-sm font-bold text-surface-900">{title}</span>
-                    <span className="block text-[11px] text-surface-500 mt-0.5">{hint}</span>
+                    <span className="block text-caption text-surface-500 mt-0.5">{hint}</span>
                 </span>
             </button>
         );
@@ -110,7 +110,7 @@ export default function DeliveryCreate({ workOrders, workOrder }: any) {
                                 {errors.work_order_id && <p className="form-error">{errors.work_order_id}</p>}
                                 {(!workOrders || workOrders.length === 0) && (
                                     <p className="form-hint text-amber-600">
-                                        <i className="fi fi-rr-info text-[10px]" /> No jobs have QC-passed qty ready to deliver. A job appears here once some quantity passes QC (partial QC is supported — only the passed qty is deliverable).
+                                        <i className="fi fi-rr-info text-2xs" /> No jobs have QC-passed qty ready to deliver. A job appears here once some quantity passes QC (partial QC is supported — only the passed qty is deliverable).
                                     </p>
                                 )}
                             </div>
@@ -135,7 +135,7 @@ export default function DeliveryCreate({ workOrders, workOrder }: any) {
                                     <div className="rounded-xl border border-surface-200 overflow-x-auto">
                                         <table className="w-full text-sm">
                                             <thead>
-                                                <tr className="bg-surface-50 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                                <tr className="bg-surface-50 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                                     <th className="text-left px-3 py-2 w-16">Part</th>
                                                     <th className="text-left px-3 py-2">Item</th>
                                                     <th className="text-right px-3 py-2 w-20">Ordered</th>
@@ -154,7 +154,7 @@ export default function DeliveryCreate({ workOrders, workOrder }: any) {
                                                                 <div className="line-clamp-2">{l.description}</div>
                                                                 {err && <p className="form-error">{err}</p>}
                                                             </td>
-                                                            <td className="px-3 py-2 text-right tabular-nums text-surface-600">{num(l.ordered)} <span className="text-[10px] text-surface-400">{l.unit}</span></td>
+                                                            <td className="px-3 py-2 text-right tabular-nums text-surface-600">{num(l.ordered)} <span className="text-2xs text-surface-400">{l.unit}</span></td>
                                                             <td className="px-3 py-2 text-right tabular-nums text-surface-500">{l.earlier > 0 ? num(l.earlier) : '—'}</td>
                                                             <td className="px-3 py-2 text-right tabular-nums font-semibold text-surface-700">{num(l.remaining)}</td>
                                                             <td className="px-3 py-2 text-right">

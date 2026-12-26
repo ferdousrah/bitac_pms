@@ -58,7 +58,7 @@ export default function MaterialReceipt({ wosId, material, readOnly = false }: {
             <div className="card-header flex items-center justify-between gap-2">
                 <div>
                     <h3 className="text-sm font-bold text-surface-900">Material</h3>
-                    <p className="text-[11px] text-surface-500 mt-0.5">Has the material for this job reached the shop?</p>
+                    <p className="text-caption text-surface-500 mt-0.5">Has the material for this job reached the shop?</p>
                 </div>
             </div>
             <div className="card-body space-y-4">
@@ -67,7 +67,7 @@ export default function MaterialReceipt({ wosId, material, readOnly = false }: {
                         <i className={`fi ${icon} text-sm leading-none`} /> {material.label}
                     </div>
                     {material.marked_by && (
-                        <div className="text-[11px] opacity-80 mt-0.5">{material.marked_by} · {material.marked_at}</div>
+                        <div className="text-caption opacity-80 mt-0.5">{material.marked_by} · {material.marked_at}</div>
                     )}
                     {material.note && <div className="text-xs mt-1.5 whitespace-pre-line">{material.note}</div>}
                 </div>

@@ -20,7 +20,7 @@ export default function MRPShow({ workOrder, mrpItems, imsAvailable, canRunMrp, 
                             <div className="flex-1 min-w-0">
                                 <h3 className="text-sm font-bold text-amber-900">MRP cannot run yet</h3>
                                 <p className="text-xs text-amber-700/90 mt-1">{bomError}</p>
-                                <p className="text-[11px] text-amber-700/70 mt-2">
+                                <p className="text-caption text-amber-700/70 mt-2">
                                     Create a Bill of Materials (BOM) for this product to enable MRP. Until then, requisitions can still be created manually from PCD.
                                 </p>
                             </div>

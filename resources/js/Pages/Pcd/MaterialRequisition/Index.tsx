@@ -45,7 +45,7 @@ export default function MaterialRequisitionIndex({ requisitions, filters, waitin
                                 (filters?.tab ?? 'all') === k ? 'bg-white shadow-sm text-surface-900' : 'text-surface-500 hover:text-surface-800'}`}>
                             {l}
                             {k === 'mine' && waitingCount > 0 && (
-                                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white text-[11px] font-bold grid place-items-center">{waitingCount}</span>
+                                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white text-caption font-bold grid place-items-center">{waitingCount}</span>
                             )}
                         </button>
                     ))}
@@ -59,7 +59,7 @@ export default function MaterialRequisitionIndex({ requisitions, filters, waitin
                         </div>
                         <div>
                             <div className="text-lg font-bold text-surface-900 leading-none tabular-nums">{total}</div>
-                            <div className="text-[10px] text-surface-500 uppercase tracking-wider font-semibold">Total</div>
+                            <div className="text-2xs text-surface-500 uppercase tracking-wider font-semibold">Total</div>
                         </div>
                     </div>
                 </div>
@@ -125,7 +125,7 @@ export default function MaterialRequisitionIndex({ requisitions, filters, waitin
                                                     <span className="text-surface-500 text-xs">No job{r.shop ? ` · ${r.shop}` : ''}</span>
                                                 )}
                                                 {r.work_order?.wo_number && (
-                                                    <div className="text-[11px] text-surface-400 mt-0.5 font-mono">
+                                                    <div className="text-caption text-surface-400 mt-0.5 font-mono">
                                                         {r.work_order.wo_number}
                                                     </div>
                                                 )}
@@ -141,7 +141,7 @@ export default function MaterialRequisitionIndex({ requisitions, filters, waitin
                                                 <span className={`badge ${statusBadge[r.status] ?? 'badge-slate'}`}>
                                                     {statusLabel[r.status] ?? r.status}
                                                 </span>
-                                                {r.mine && <div className="text-[11px] font-semibold text-amber-600 mt-1">Your signature</div>}
+                                                {r.mine && <div className="text-caption font-semibold text-amber-600 mt-1">Your signature</div>}
                                             </td>
                                             <td className="text-surface-600 text-xs">{r.request_date}</td>
                                             <td>
@@ -201,7 +201,7 @@ export default function MaterialRequisitionIndex({ requisitions, filters, waitin
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between text-[10px] text-surface-400 pt-2 border-t border-surface-100">
+                                <div className="flex items-center justify-between text-2xs text-surface-400 pt-2 border-t border-surface-100">
                                     <span>
                                         <i className="fi fi-rr-box text-xs leading-none mr-1" />
                                         {r.item_count} items

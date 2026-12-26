@@ -36,7 +36,7 @@ export default function OperationSheetIndex({ sheets, filters }: any) {
                         </div>
                         <div>
                             <div className="text-lg font-bold text-surface-900 leading-none tabular-nums">{total}</div>
-                            <div className="text-[10px] text-surface-500 uppercase tracking-wider font-semibold">Total</div>
+                            <div className="text-2xs text-surface-500 uppercase tracking-wider font-semibold">Total</div>
                         </div>
                     </div>
                 </div>
@@ -141,7 +141,7 @@ export default function OperationSheetIndex({ sheets, filters }: any) {
                                             )}
                                         </div>
                                     </div>
-                                    <span className="badge badge-slate text-[10px]">{s.step_count} steps</span>
+                                    <span className="badge badge-slate text-2xs">{s.step_count} steps</span>
                                 </div>
                                 {s.work_order?.customer && (
                                     <div className="text-sm text-surface-700">{s.work_order.customer}</div>

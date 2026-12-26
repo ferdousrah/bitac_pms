@@ -51,7 +51,7 @@ export default function PcdRelease({ job, documents }: any) {
                                     </div>
                                     <div>
                                         <h3 className="text-sm font-bold text-indigo-900 leading-tight">Work Order</h3>
-                                        <p className="text-[11px] text-indigo-700/70 leading-tight mt-0.5">
+                                        <p className="text-caption text-indigo-700/70 leading-tight mt-0.5">
                                             The shops this job will pass through, in sequence.
                                         </p>
                                     </div>
@@ -59,7 +59,7 @@ export default function PcdRelease({ job, documents }: any) {
                                 <button type="button"
                                     onClick={() => setPdf({ url: job.pdf_url, title: `Work Order ${job.wo_number}` })}
                                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-50 transition-colors">
-                                    <i className="fi fi-rr-file-pdf text-[11px] leading-none" /> PDF
+                                    <i className="fi fi-rr-file-pdf text-caption leading-none" /> PDF
                                 </button>
                             </div>
                             <div className="p-4 space-y-2">
@@ -74,7 +74,7 @@ export default function PcdRelease({ job, documents }: any) {
                                             {s.name ?? '—'}
                                         </span>
                                         {s.weight_pct > 0 && (
-                                            <span className="text-[10px] px-1.5 py-0.5 rounded border font-bold bg-violet-50 text-violet-700 border-violet-200">
+                                            <span className="text-2xs px-1.5 py-0.5 rounded border font-bold bg-violet-50 text-violet-700 border-violet-200">
                                                 {s.weight_pct}% of job
                                             </span>
                                         )}
@@ -91,7 +91,7 @@ export default function PcdRelease({ job, documents }: any) {
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-indigo-900 leading-tight">Operation Sheets</h3>
-                                    <p className="text-[11px] text-indigo-700/70 leading-tight mt-0.5">
+                                    <p className="text-caption text-indigo-700/70 leading-tight mt-0.5">
                                         Every step the shops will work to.
                                     </p>
                                 </div>
@@ -102,7 +102,7 @@ export default function PcdRelease({ job, documents }: any) {
                                         <div className="px-3 py-2 bg-surface-50 flex items-center justify-between gap-2">
                                             <div className="min-w-0">
                                                 <p className="text-sm font-bold text-surface-900 truncate">{item.description ?? '—'}</p>
-                                                <p className="text-[11px] text-surface-500">
+                                                <p className="text-caption text-surface-500">
                                                     {item.quantity} {item.unit ?? 'pcs'}
                                                     {item.sheet_number ? ` · ${item.sheet_number} · ${item.step_count} step${item.step_count !== 1 ? 's' : ''}` : ''}
                                                 </p>
@@ -110,7 +110,7 @@ export default function PcdRelease({ job, documents }: any) {
                                             {item.sheet_pdf_url && (
                                                 <button type="button"
                                                     onClick={() => setPdf({ url: item.sheet_pdf_url, title: item.sheet_number })}
-                                                    className="shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50">
+                                                    className="shrink-0 px-2 py-1 rounded-lg text-caption font-bold bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50">
                                                     PDF
                                                 </button>
                                             )}
@@ -119,12 +119,12 @@ export default function PcdRelease({ job, documents }: any) {
                                             <div className="divide-y divide-surface-100">
                                                 {item.steps.map((st: any, i: number) => (
                                                     <div key={i} className="flex items-center gap-3 px-3 py-2 text-sm">
-                                                        <span className="w-5 text-[11px] text-surface-400 font-mono">{st.sequence}</span>
+                                                        <span className="w-5 text-caption text-surface-400 font-mono">{st.sequence}</span>
                                                         <span className="flex-1 min-w-0 truncate text-surface-800">{st.operation ?? '—'}</span>
-                                                        <span className="text-[11px] text-surface-500 truncate max-w-[9rem]">{st.section ?? '—'}</span>
-                                                        <span className="text-[11px] text-surface-400 truncate max-w-[8rem]">{st.machine ?? ''}</span>
+                                                        <span className="text-caption text-surface-500 truncate max-w-[9rem]">{st.section ?? '—'}</span>
+                                                        <span className="text-caption text-surface-400 truncate max-w-[8rem]">{st.machine ?? ''}</span>
                                                         {st.target_qty > 0 && (
-                                                            <span className="text-[11px] font-semibold text-surface-600 tabular-nums">{st.target_qty}</span>
+                                                            <span className="text-caption font-semibold text-surface-600 tabular-nums">{st.target_qty}</span>
                                                         )}
                                                     </div>
                                                 ))}

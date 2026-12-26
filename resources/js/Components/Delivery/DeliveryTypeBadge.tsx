@@ -6,9 +6,9 @@ export default function DeliveryTypeBadge({ type, className = '' }: { type?: str
     if (!type) return null;
     const full = type === 'full';
     return (
-        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[10px] font-bold whitespace-nowrap ${
+        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-2xs font-bold whitespace-nowrap ${
             full ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-orange-50 text-orange-700 border-orange-200'} ${className}`}>
-            <i className={`fi ${full ? 'fi-rr-boxes' : 'fi-rr-box-open'} text-[9px] leading-none`} />
+            <i className={`fi ${full ? 'fi-rr-boxes' : 'fi-rr-box-open'} text-2xs leading-none`} />
             {full ? 'Full' : 'Partial'}
         </span>
     );

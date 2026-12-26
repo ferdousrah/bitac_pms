@@ -102,12 +102,12 @@ export default function MaintenanceShow({ request: r, can }: any) {
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <h1 className="text-xl font-bold text-surface-900">Request #{r.id}</h1>
                                     {CATEGORY_STYLE[r.category] && (
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-bold ${CATEGORY_STYLE[r.category].chip}`}>
-                                            <i className={`fi ${CATEGORY_STYLE[r.category].icon} text-[9px] leading-none`} /> {r.category_label}
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-2xs font-bold ${CATEGORY_STYLE[r.category].chip}`}>
+                                            <i className={`fi ${CATEGORY_STYLE[r.category].icon} text-2xs leading-none`} /> {r.category_label}
                                         </span>
                                     )}
                                     <span className={`badge ${STATUS_BADGE[r.status]}`}>{r.status_label}</span>
-                                    <span className={`inline-flex items-center px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider ${URGENCY_BADGE[r.urgency]}`}>
+                                    <span className={`inline-flex items-center px-2 py-0.5 rounded border text-2xs font-bold uppercase tracking-wider ${URGENCY_BADGE[r.urgency]}`}>
                                         {r.urgency}
                                     </span>
                                 </div>
@@ -135,7 +135,7 @@ export default function MaintenanceShow({ request: r, can }: any) {
                                 <p className="text-sm text-surface-800 whitespace-pre-line leading-relaxed">{r.reported_problem}</p>
                                 {r.expected_downtime_hours && (
                                     <p className="text-xs text-surface-500 mt-3 pt-3 border-t border-surface-100">
-                                        <i className="fi fi-rr-clock text-[10px] leading-none mr-1" />
+                                        <i className="fi fi-rr-clock text-2xs leading-none mr-1" />
                                         Expected downtime: <strong>{r.expected_downtime_hours} hours</strong>
                                     </p>
                                 )}
@@ -417,7 +417,7 @@ export default function MaintenanceShow({ request: r, can }: any) {
                                 <i className="fi fi-rr-check-circle text-base leading-none" />
                                 <div>
                                     <p className="font-semibold text-sm">Logged to maintenance history.</p>
-                                    <p className="text-[11px] mt-0.5">Machine health metrics have been updated.</p>
+                                    <p className="text-caption mt-0.5">Machine health metrics have been updated.</p>
                                 </div>
                             </div>
                         )}
@@ -442,7 +442,7 @@ function TimelineStep({ done, title, subtitle, time, note, color }: any) {
             <div className={`w-3 h-3 mt-1 rounded-full shrink-0 ${done ? dotColor[color] ?? 'bg-surface-300' : 'bg-surface-200'}`} />
             <div className="flex-1 min-w-0">
                 <div className="text-sm font-semibold text-surface-800">{title}</div>
-                <div className="text-[11px] text-surface-500">{subtitle}{time && <> · {time}</>}</div>
+                <div className="text-caption text-surface-500">{subtitle}{time && <> · {time}</>}</div>
                 {note && <div className="text-xs text-surface-600 mt-1 italic">"{note}"</div>}
             </div>
         </li>

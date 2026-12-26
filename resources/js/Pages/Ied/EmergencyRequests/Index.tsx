@@ -52,7 +52,7 @@ export default function EmergencyRequestsIndex({ requests, filter, counts }: any
                                 }`}>
                                 {t.label}
                                 {t.count !== null && t.count > 0 && (
-                                    <span className={`ml-1.5 inline-flex items-center justify-center min-w-[18px] px-1 rounded-full text-[10px] font-bold ${
+                                    <span className={`ml-1.5 inline-flex items-center justify-center min-w-[18px] px-1 rounded-full text-2xs font-bold ${
                                         filter.status === t.key ? 'bg-white/20' : `bg-${t.color}-100 text-${t.color}-700`
                                     }`}>
                                         {t.count}
@@ -83,15 +83,15 @@ export default function EmergencyRequestsIndex({ requests, filter, counts }: any
                                             <Link href={`/ied/emergency-requests/${r.id}`} className="font-mono text-sm font-bold text-brand-600 hover:underline">
                                                 {r.wo_number}
                                             </Link>
-                                            {r.product && <div className="text-[11px] text-surface-500 mt-0.5 truncate max-w-[180px]">{r.product}</div>}
+                                            {r.product && <div className="text-caption text-surface-500 mt-0.5 truncate max-w-[180px]">{r.product}</div>}
                                             <div className="mt-1 flex items-center gap-1.5">
                                                 {r.item_scope === 'item' ? (
-                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-[9px] font-bold uppercase tracking-wide">
-                                                        <i className="fi fi-rr-box text-[8px] leading-none mr-1" />
+                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-2xs font-bold uppercase tracking-wide">
+                                                        <i className="fi fi-rr-box text-2xs leading-none mr-1" />
                                                         Job #{r.job_number}
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-100 text-surface-600 text-[9px] font-semibold uppercase tracking-wide">
+                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-100 text-surface-600 text-2xs font-semibold uppercase tracking-wide">
                                                         Whole job
                                                     </span>
                                                 )}
@@ -108,7 +108,7 @@ export default function EmergencyRequestsIndex({ requests, filter, counts }: any
                                         <td className="text-xs text-surface-400">{r.created_at}</td>
                                         <td className="text-right">
                                             <Link href={`/ied/emergency-requests/${r.id}`} className="btn-outline btn-xs">
-                                                {r.status === 'pending' ? 'Review' : 'View'} <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                                {r.status === 'pending' ? 'Review' : 'View'} <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                             </Link>
                                         </td>
                                     </tr>

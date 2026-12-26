@@ -43,11 +43,11 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                 <h2 className="text-xl font-bold font-mono text-rose-600 mt-1">{complaint.reference_number}</h2>
                                 <p className="text-surface-800 text-base font-semibold mt-2">{complaint.subject}</p>
                                 <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-surface-500">
-                                    <span><i className="fi fi-rr-tag-alt text-[10px]" /> {CATEGORY_LABEL[complaint.category] ?? complaint.category}</span>
-                                    <span><i className="fi fi-rr-calendar text-[10px]" /> {complaint.created_at}</span>
+                                    <span><i className="fi fi-rr-tag-alt text-2xs" /> {CATEGORY_LABEL[complaint.category] ?? complaint.category}</span>
+                                    <span><i className="fi fi-rr-calendar text-2xs" /> {complaint.created_at}</span>
                                     {complaint.affected_qty != null && complaint.total_qty != null && (
                                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 border border-rose-100 text-rose-700 font-semibold">
-                                            <i className="fi fi-rr-triangle-warning text-[10px]" />
+                                            <i className="fi fi-rr-triangle-warning text-2xs" />
                                             {complaint.affected_qty} of {complaint.total_qty} defective
                                         </span>
                                     )}
@@ -64,7 +64,7 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                         className="btn-outline btn-xs"
                                         title="Acknowledge the complaint and mark it for review (no response sent yet)"
                                     >
-                                        <i className="fi fi-rr-time-check text-[10px]" /> Mark In Review
+                                        <i className="fi fi-rr-time-check text-2xs" /> Mark In Review
                                     </button>
                                 )}
                             </div>
@@ -95,7 +95,7 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                         <i className="fi fi-rr-refresh text-base leading-none" />
                                         <span className="text-sm font-bold uppercase tracking-wider">Approved for Rework</span>
                                     </div>
-                                    <span className="text-[11px] text-white/90">{complaint.accepted_at}</span>
+                                    <span className="text-caption text-white/90">{complaint.accepted_at}</span>
                                 </div>
                                 <div className="card-body space-y-3">
                                     <div className="text-sm">
@@ -107,7 +107,7 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                         <Link href={`/ncrs/${complaint.ncr.id}`} className="font-mono font-semibold text-rose-600 hover:underline">
                                             {complaint.ncr.ncr_number}
                                         </Link>
-                                        <span className={`badge ${complaint.ncr.status === 'closed' ? 'badge-green' : 'badge-amber'} text-[10px]`}>
+                                        <span className={`badge ${complaint.ncr.status === 'closed' ? 'badge-green' : 'badge-amber'} text-2xs`}>
                                             {String(complaint.ncr.status).replace(/_/g, ' ')}
                                         </span>
                                     </div>
@@ -123,7 +123,7 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                                                 {r.section && (
                                                                     <span className="text-surface-700">{r.section.name} ({r.section.code})</span>
                                                                 )}
-                                                                <span className={`badge ${REWORK_STATUS_BADGE[r.status] ?? 'badge-slate'} text-[9px]`}>
+                                                                <span className={`badge ${REWORK_STATUS_BADGE[r.status] ?? 'badge-slate'} text-2xs`}>
                                                                     {String(r.status).replace(/_/g, ' ')}
                                                                 </span>
                                                             </div>
@@ -138,19 +138,19 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                         <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs">
                                             <div className="flex items-center justify-between gap-2">
                                                 <div className="flex items-center gap-2">
-                                                    <i className="fi fi-rr-shield-check text-amber-700 text-[11px]" />
+                                                    <i className="fi fi-rr-shield-check text-amber-700 text-caption" />
                                                     <span className="text-amber-900">Gate Pass In auto-issued for sample return:</span>
                                                     <Link href={`/ied/gate-passes/${complaint.gate_pass.id}`} className="font-mono font-semibold text-amber-800 hover:underline">
                                                         {complaint.gate_pass.pass_no}
                                                     </Link>
                                                 </div>
-                                                <span className="text-[10px] text-amber-700">{complaint.gate_pass.pass_date}</span>
+                                                <span className="text-2xs text-amber-700">{complaint.gate_pass.pass_date}</span>
                                             </div>
                                         </div>
                                     )}
                                     {complaint.rework_hours > 0 && (
                                         <div className="text-xs text-surface-600">
-                                            <i className="fi fi-rr-clock text-[10px]" /> Actual rework hours logged: <b>{complaint.rework_hours}h</b>
+                                            <i className="fi fi-rr-clock text-2xs" /> Actual rework hours logged: <b>{complaint.rework_hours}h</b>
                                         </div>
                                     )}
                                 </div>
@@ -165,15 +165,15 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                         <i className="fi fi-rr-comment-check text-base leading-none" />
                                         <span className="text-sm font-bold uppercase tracking-wider">Sent Response</span>
                                     </div>
-                                    <span className="text-[11px] text-white/90">{complaint.responded_at}</span>
+                                    <span className="text-caption text-white/90">{complaint.responded_at}</span>
                                 </div>
                                 <div className="card-body">
                                     <div className="text-sm text-surface-800 whitespace-pre-line leading-relaxed">{complaint.response}</div>
                                     {complaint.responded_by && (
-                                        <div className="text-[11px] text-surface-500 italic mt-2">— {complaint.responded_by}</div>
+                                        <div className="text-caption text-surface-500 italic mt-2">— {complaint.responded_by}</div>
                                     )}
                                     {complaint.decision_emailed_at && (
-                                        <div className="mt-3 pt-3 border-t border-emerald-100 text-[11px] text-emerald-700 inline-flex items-center gap-1">
+                                        <div className="mt-3 pt-3 border-t border-emerald-100 text-caption text-emerald-700 inline-flex items-center gap-1">
                                             <i className="fi fi-rr-envelope-circle-check text-xs leading-none" />
                                             Emailed to customer on {complaint.decision_emailed_at}
                                         </div>
@@ -243,11 +243,11 @@ export default function IedComplaintShow({ complaint, candidateSections = [], as
                                 <div className="card-body space-y-2 text-sm">
                                     <Link href={`/work-orders/${complaint.work_order.id}`} className="block">
                                         <div className="font-bold text-brand-600 hover:underline text-base">Job #{complaint.work_order.job_number ?? '—'}</div>
-                                        <div className="text-[11px] text-surface-400 font-mono mt-0.5">{complaint.work_order.wo_number}</div>
+                                        <div className="text-caption text-surface-400 font-mono mt-0.5">{complaint.work_order.wo_number}</div>
                                     </Link>
                                     {complaint.work_order.product && <div className="text-surface-700 text-xs">{complaint.work_order.product}</div>}
                                     <div>
-                                        <span className="badge badge-slate text-[10px]">{String(complaint.work_order.status).replace(/_/g, ' ')}</span>
+                                        <span className="badge badge-slate text-2xs">{String(complaint.work_order.status).replace(/_/g, ' ')}</span>
                                     </div>
                                 </div>
                             </div>
@@ -297,7 +297,7 @@ function ApproveReworkCard({ complaintId, candidateSections, hasWorkOrder }: any
         return (
             <div className="card border-amber-200 bg-amber-50/40">
                 <div className="card-body text-sm text-amber-900">
-                    <div className="font-semibold mb-1"><i className="fi fi-rr-triangle-warning text-amber-700 text-[11px]" /> Cannot route to rework</div>
+                    <div className="font-semibold mb-1"><i className="fi fi-rr-triangle-warning text-amber-700 text-caption" /> Cannot route to rework</div>
                     <div className="text-xs text-amber-800">This complaint isn't linked to a work order, so it can't be sent to production. Resolve it via the "Resolve without rework" panel instead.</div>
                 </div>
             </div>
@@ -345,7 +345,7 @@ function ApproveReworkCard({ complaintId, candidateSections, hasWorkOrder }: any
                                                 className="w-4 h-4 rounded border-surface-300 text-rose-600 focus:ring-rose-500" />
                                             <div className="flex-1 min-w-0">
                                                 <div className="text-sm font-semibold text-surface-900">{s.sequence}. {s.name}</div>
-                                                <div className="text-[11px] text-surface-500 font-mono">{s.code}</div>
+                                                <div className="text-caption text-surface-500 font-mono">{s.code}</div>
                                             </div>
                                         </label>
                                         {checked && (
@@ -492,7 +492,7 @@ function DecisionMakersCard({ complaintId, decisionMakers, assignableUsers }: an
                                     </div>
                                     <div className="min-w-0">
                                         <div className="text-sm font-medium text-surface-800 truncate">{dm.name}</div>
-                                        <div className="text-[11px] text-surface-400 truncate">{dm.email}</div>
+                                        <div className="text-caption text-surface-400 truncate">{dm.email}</div>
                                     </div>
                                 </div>
                                 <button onClick={() => remove(dm.id, dm.name)}
@@ -615,10 +615,10 @@ function DiscussionStream({ complaintId, initialMessages, currentUserId }: any) 
                                         : 'bg-white border border-surface-200 text-surface-800 rounded-bl-md'
                                 }`}>
                                     {!m.is_mine && (
-                                        <div className="text-[11px] font-semibold text-blue-700 mb-0.5">{m.user_name}</div>
+                                        <div className="text-caption font-semibold text-blue-700 mb-0.5">{m.user_name}</div>
                                     )}
                                     <div className="text-sm whitespace-pre-line leading-relaxed">{m.message}</div>
-                                    <div className={`text-[10px] mt-1 ${m.is_mine ? 'text-blue-100/80' : 'text-surface-400'}`}>{m.created_at}</div>
+                                    <div className={`text-2xs mt-1 ${m.is_mine ? 'text-blue-100/80' : 'text-surface-400'}`}>{m.created_at}</div>
                                 </div>
                             </div>
                         ))}
@@ -704,13 +704,13 @@ function FinalDecisionCard({ complaintId, initialResponse }: any) {
             </div>
             <div className="card-body space-y-4">
                 {draftSource === 'ai' && (
-                    <div className="rounded-lg bg-purple-50 border border-purple-100 px-3 py-2 text-[11px] text-purple-800 inline-flex items-center gap-1.5">
+                    <div className="rounded-lg bg-purple-50 border border-purple-100 px-3 py-2 text-caption text-purple-800 inline-flex items-center gap-1.5">
                         <i className="fi fi-rr-sparkles text-xs leading-none" />
                         Draft generated by AI based on the panel discussion — review carefully before sending.
                     </div>
                 )}
                 {draftSource === 'fallback' && (
-                    <div className="rounded-lg bg-amber-50 border border-amber-100 px-3 py-2 text-[11px] text-amber-800 inline-flex items-center gap-1.5">
+                    <div className="rounded-lg bg-amber-50 border border-amber-100 px-3 py-2 text-caption text-amber-800 inline-flex items-center gap-1.5">
                         <i className="fi fi-rr-info text-xs leading-none" />
                         Used a template fallback — AI service was unavailable. Please tailor the text before sending.
                     </div>

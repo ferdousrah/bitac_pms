@@ -149,7 +149,7 @@ export default function RfqLetterCreate({
                             />
                             {errors.body && <p className="form-error">{errors.body as any}</p>}
                             <p className="form-hint flex items-center gap-1 mt-2">
-                                <i className="fi fi-rr-info text-[10px] leading-none" />
+                                <i className="fi fi-rr-info text-2xs leading-none" />
                                 Letterhead, memo no, date, recipient and the signatory block are added automatically.
                             </p>
                         </div>

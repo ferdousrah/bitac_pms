@@ -54,8 +54,8 @@ export default function CustomerResetPassword({ token, email }: { token: string;
                     <div className="w-full max-w-[380px]">
 
                         <div className="mb-8">
-                            <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 bg-brand-50 text-brand-700 rounded-full text-[11px] font-medium border border-brand-100">
-                                <i className="fi fi-rr-key text-[10px] leading-none" />
+                            <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 bg-brand-50 text-brand-700 rounded-full text-caption font-medium border border-brand-100">
+                                <i className="fi fi-rr-key text-2xs leading-none" />
                                 Customer Portal
                             </div>
                             <h1 className="text-[28px] leading-tight font-semibold text-surface-900 tracking-tight">
@@ -76,7 +76,7 @@ export default function CustomerResetPassword({ token, email }: { token: string;
                                     className="w-full px-3.5 py-2.5 rounded-lg border border-surface-200 bg-surface-50 text-sm text-surface-700"
                                     readOnly
                                 />
-                                {errors.email && <p className="mt-1.5 text-[11px] text-red-600">{errors.email}</p>}
+                                {errors.email && <p className="mt-1.5 text-caption text-red-600">{errors.email}</p>}
                             </div>
 
                             <div>
@@ -100,7 +100,7 @@ export default function CustomerResetPassword({ token, email }: { token: string;
                                         <i className={`fi ${showNew ? 'fi-rr-eye-crossed' : 'fi-rr-eye'} text-xs leading-none`} />
                                     </button>
                                 </div>
-                                {errors.password && <p className="mt-1.5 text-[11px] text-red-600">{errors.password}</p>}
+                                {errors.password && <p className="mt-1.5 text-caption text-red-600">{errors.password}</p>}
                             </div>
 
                             <div>
@@ -136,13 +136,13 @@ export default function CustomerResetPassword({ token, email }: { token: string;
                             </button>
                         </form>
 
-                        <p className="mt-6 text-[11px] text-surface-400 leading-relaxed">
+                        <p className="mt-6 text-caption text-surface-400 leading-relaxed">
                             Use at least 8 characters with a mix of letters and numbers.
                         </p>
                     </div>
                 </main>
 
-                <footer className="px-6 sm:px-10 py-5 flex items-center justify-between text-[11px] text-surface-400">
+                <footer className="px-6 sm:px-10 py-5 flex items-center justify-between text-caption text-surface-400">
                     <a href="https://technocratsbd.com" target="_blank" rel="noopener noreferrer"
                         className="hover:text-surface-700 transition-colors">
                         Developed by <span className="font-semibold">Technocrats</span>

@@ -18,7 +18,7 @@ export default function ConsultancyRequestSuccess({ requestNumber }: any) {
                     )}
                     <div className="leading-tight">
                         <p className="font-bold text-surface-900 text-[15px]">{brandName}</p>
-                        <p className="text-[11px] text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
+                        <p className="text-caption text-surface-400">Bangladesh Industrial Technical Assistance Centre</p>
                     </div>
                 </div>
             </div>
@@ -35,9 +35,9 @@ export default function ConsultancyRequestSuccess({ requestNumber }: any) {
 
                     {requestNumber && requestNumber !== '—' && (
                         <div className="mt-5 inline-flex flex-col items-center px-5 py-3 rounded-xl bg-white border border-surface-200 shadow-sm">
-                            <div className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Your Reference Number</div>
+                            <div className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Your Reference Number</div>
                             <div className="font-mono font-bold text-xl text-indigo-600 mt-1">{requestNumber}</div>
-                            <div className="text-[10px] text-surface-400 mt-1">Please keep this for follow-up</div>
+                            <div className="text-2xs text-surface-400 mt-1">Please keep this for follow-up</div>
                         </div>
                     )}
 
@@ -46,7 +46,7 @@ export default function ConsultancyRequestSuccess({ requestNumber }: any) {
                             <i className="fi fi-rr-plus text-xs leading-none" /> Submit Another
                         </Link>
                         <Link href="/" target="_blank" className="btn-ghost btn-sm">
-                            See BITAC's Portfolio <i className="fi fi-rr-arrow-up-right-from-square text-[10px] leading-none" />
+                            See BITAC's Portfolio <i className="fi fi-rr-arrow-up-right-from-square text-2xs leading-none" />
                         </Link>
                     </div>
                 </div>

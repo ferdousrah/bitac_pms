@@ -85,10 +85,10 @@ function DeskCard({ desk, d }: { desk: string; d: Desk }) {
                                         {a.user.name}
                                         {a.inactive && <span className="ml-2 badge badge-red">Inactive</span>}
                                     </div>
-                                    <div className="text-[11px] text-surface-500">{a.user.email} · added {a.added}</div>
+                                    <div className="text-caption text-surface-500">{a.user.email} · added {a.added}</div>
                                     {/* Told a pass is waiting, then refused at the door — say so here. */}
                                     {!a.can_open && (
-                                        <div className="text-[11px] text-amber-700 mt-1">
+                                        <div className="text-caption text-amber-700 mt-1">
                                             Cannot open {d.label} gate passes — give their role <b>{about.needs}</b> in Admin → Roles.
                                         </div>
                                     )}

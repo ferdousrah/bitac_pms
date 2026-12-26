@@ -81,7 +81,7 @@ function channelIcon(c: { key: string; code: string | null }, cls = 'w-4 h-4') {
     }
 }
 
-function Avatar({ u, size = 'w-8 h-8 text-[11px]' }: { u: { avatar_url: string | null; initials: string; name: string }; size?: string }) {
+function Avatar({ u, size = 'w-8 h-8 text-caption' }: { u: { avatar_url: string | null; initials: string; name: string }; size?: string }) {
     return u.avatar_url
         ? <img src={u.avatar_url} alt={u.name} className={`${size} rounded-full object-cover shrink-0`} />
         : <span className={`${size} rounded-full bg-brand-100 text-brand-700 font-bold grid place-items-center shrink-0`}>{u.initials || '?'}</span>;
@@ -304,7 +304,7 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                             <span className="w-9 h-9 rounded-xl bg-brand-500 text-white grid place-items-center"><MessagesSquare className="w-5 h-5" /></span>
                             <div className="flex-1 min-w-0">
                                 <h2 className="font-bold text-surface-900 leading-tight">Chat</h2>
-                                <p className="text-[11px] text-surface-500">Your section, and everyone</p>
+                                <p className="text-caption text-surface-500">Your section, and everyone</p>
                             </div>
                             {headerActions}
                         </div>
@@ -312,7 +312,7 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                     <nav className="flex-1 overflow-y-auto p-2 space-y-0.5">
                         {channels.map((c, i) => (
                             <div key={c.key}>
-                                {i === 1 && <p className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-surface-400">My section</p>}
+                                {i === 1 && <p className="px-3 pt-3 pb-1 text-2xs font-bold uppercase tracking-wider text-surface-400">My section</p>}
                                 <ChannelRow c={c} active={c.key === props.channel && (!compact || mobileThread)} loading={switching === c.key} onClick={() => open(c.key)} />
                             </div>
                         ))}
@@ -339,7 +339,7 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                             <h3 className="font-bold text-surface-900 truncate">
                                 {active?.name}
                             </h3>
-                            <p className="text-[11px] text-surface-500 flex items-center gap-1">
+                            <p className="text-caption text-surface-500 flex items-center gap-1">
                                 {isCommon
                                     ? <><Globe2 className="w-3 h-3" /> {compact ? "Everyone at the centre" : "Everyone at the centre can read and reply"}</>
                                     : <><Lock className="w-3 h-3" /> {compact ? "Section members only" : "Only this section’s people can see this chat"}</>}
@@ -366,15 +366,15 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                                     <ul className="py-1">
                                         {props.members.list.map(m => (
                                             <li key={m.id} className="flex items-center gap-2.5 px-4 py-2">
-                                                <Avatar u={m} size="w-7 h-7 text-[10px]" />
+                                                <Avatar u={m} size="w-7 h-7 text-2xs" />
                                                 <div className="min-w-0">
                                                     <p className="text-sm text-surface-900 truncate">{m.name}</p>
-                                                    {m.designation && <p className="text-[11px] text-surface-500 truncate">{m.designation}</p>}
+                                                    {m.designation && <p className="text-caption text-surface-500 truncate">{m.designation}</p>}
                                                 </div>
                                             </li>
                                         ))}
                                     </ul>
-                                    <p className="px-4 py-2.5 border-t border-surface-100 text-[11px] text-surface-500 leading-relaxed">
+                                    <p className="px-4 py-2.5 border-t border-surface-100 text-caption text-surface-500 leading-relaxed">
                                         People posted to this section or holding its role. The system administrator can also open it.
                                     </p>
                                 </>
@@ -389,7 +389,7 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                                 <div key={p.id} className="flex items-start gap-2.5 px-4 py-2.5 group">
                                     <Megaphone className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                                     <button onClick={() => jumpTo(p.id)} className="min-w-0 flex-1 text-left">
-                                        <p className="text-[11px] font-bold text-amber-800">
+                                        <p className="text-caption font-bold text-amber-800">
                                             Instruction · {p.user.name} <span className="font-normal text-amber-700">· {dayLabel(p.created_at)} {time(p.created_at)}</span>
                                         </p>
                                         <p className="text-sm text-surface-900 line-clamp-2 whitespace-pre-wrap">{p.body || (p.files.length ? `📎 ${p.files[0].name}` : '')}</p>
@@ -402,7 +402,7 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                                 </div>
                             ))}
                             {pinned.length > 1 && (
-                                <button onClick={() => setShowAllPinned(s => !s)} className="w-full px-4 pb-2 text-left text-[11px] font-semibold text-amber-700 hover:text-amber-900">
+                                <button onClick={() => setShowAllPinned(s => !s)} className="w-full px-4 pb-2 text-left text-caption font-semibold text-amber-700 hover:text-amber-900">
                                     {showAllPinned ? 'Show only the latest' : `+ ${pinned.length - 1} more ${pinned.length === 2 ? 'instruction' : 'instructions'}`}
                                 </button>
                             )}
@@ -484,7 +484,7 @@ function ChatView({ compact, thread: mobileThread, setThread: setMobileThread, o
                                 {sending ? <Loader2 className="w-[18px] h-[18px] animate-spin" /> : <SendHorizontal className="w-[18px] h-[18px]" />}
                             </button>
                         </div>
-                        <p className={`mt-1.5 px-1 text-[10px] text-surface-400 ${compact ? 'hidden' : 'hidden sm:block'}`}>
+                        <p className={`mt-1.5 px-1 text-2xs text-surface-400 ${compact ? 'hidden' : 'hidden sm:block'}`}>
                             Enter to send · Shift + Enter for a new line
                             {props.canInstruct && <> · <Megaphone className="inline w-3 h-3 -mt-0.5" /> posts an instruction</>}
                         </p>
@@ -509,14 +509,14 @@ function ChannelRow({ c, active, loading, onClick }: { c: Channel; active: boole
                         {common ? 'Common' : c.name}
                     </span>
                     {!common && <Lock className="w-3 h-3 text-surface-300 shrink-0" />}
-                    <span className="ml-auto text-[10px] text-surface-400 shrink-0">{shortWhen(c.last?.at ?? null)}</span>
+                    <span className="ml-auto text-2xs text-surface-400 shrink-0">{shortWhen(c.last?.at ?? null)}</span>
                 </span>
                 <span className="flex items-center gap-2 mt-0.5">
                     <span className={`truncate text-xs ${c.unread ? 'text-surface-800' : 'text-surface-500'}`}>
                         {c.last ? <>{c.last.who && <b className="font-semibold">{shortName(c.last.who)}: </b>}{c.last.text}</> : (common ? 'Everyone at the centre' : 'No messages yet')}
                     </span>
                     {c.unread > 0 && (
-                        <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white text-[10px] font-bold leading-5 text-center shrink-0">
+                        <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white text-2xs font-bold leading-5 text-center shrink-0">
                             {c.unread > 99 ? '99+' : c.unread}
                         </span>
                     )}
@@ -558,7 +558,7 @@ function MessageList({ messages, flash, onReply, onDelete, onPin, onJump }: {
                 out.push(
                     <div key={`d-${m.id}`} className="flex items-center gap-3 my-4 first:mt-0">
                         <span className="flex-1 h-px bg-surface-200" />
-                        <span className="text-[11px] font-semibold text-surface-500">{dayLabel(m.created_at)}</span>
+                        <span className="text-caption font-semibold text-surface-500">{dayLabel(m.created_at)}</span>
                         <span className="flex-1 h-px bg-surface-200" />
                     </div>,
                 );
@@ -597,7 +597,7 @@ function Bubble({ m, grouped, flash, onReply, onDelete, onPin, onJump }: {
             <div className="w-8 shrink-0">{!mine && !grouped && <Avatar u={m.user} />}</div>
             <div className={`min-w-0 max-w-[85%] sm:max-w-[78%] flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
                 {!grouped && (
-                    <p className={`mb-1 text-[11px] text-surface-500 ${mine ? 'text-right' : ''}`}>
+                    <p className={`mb-1 text-caption text-surface-500 ${mine ? 'text-right' : ''}`}>
                         {!mine && <b className="font-semibold text-surface-800">{m.user.name}</b>}
                         {!mine && m.user.designation && <span> · {m.user.designation}</span>}
                         <span className="ml-1.5">{time(m.created_at)}</span>
@@ -620,7 +620,7 @@ function Bubble({ m, grouped, flash, onReply, onDelete, onPin, onJump }: {
                         ) : (
                             <>
                                 {m.is_instruction && (
-                                    <p className="mb-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                                    <p className="mb-1 flex items-center gap-1 text-2xs font-bold uppercase tracking-wide text-amber-700">
                                         <Megaphone className="w-3 h-3" /> Instruction
                                     </p>
                                 )}

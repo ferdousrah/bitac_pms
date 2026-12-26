@@ -81,7 +81,7 @@ export default function CentersIndex({ centers, canCreate }: { centers: Center[]
                                             {c.logo_left_url ? (
                                                 <img src={c.logo_left_url} alt="" className="w-9 h-9 rounded object-contain bg-surface-50 p-1" />
                                             ) : (
-                                                <div className="w-9 h-9 rounded bg-surface-100 flex items-center justify-center text-[10px] font-bold text-surface-400">
+                                                <div className="w-9 h-9 rounded bg-surface-100 flex items-center justify-center text-2xs font-bold text-surface-400">
                                                     {c.code}
                                                 </div>
                                             )}
@@ -95,7 +95,7 @@ export default function CentersIndex({ centers, canCreate }: { centers: Center[]
                                             )}
                                         </td>
                                         <td>
-                                            <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-100 text-surface-700 text-[11px] font-mono font-bold">
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-100 text-surface-700 text-caption font-mono font-bold">
                                                 {c.code}
                                             </span>
                                         </td>
@@ -114,7 +114,7 @@ export default function CentersIndex({ centers, canCreate }: { centers: Center[]
                                             )}
                                         </td>
                                         <td className="text-center">
-                                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${c.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+                                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-2xs font-bold ${c.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
                                                 {c.is_active ? 'Active' : 'Inactive'}
                                             </span>
                                         </td>

@@ -69,7 +69,7 @@ export default function CustomerRfqIndex({ rfqs }: any) {
                                                 {r.items_summary?.join(', ')}
                                                 {r.item_count > 3 && <span className="text-surface-400"> · +{r.item_count - 3} more</span>}
                                             </div>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">{r.item_count} item{r.item_count > 1 ? 's' : ''}</div>
+                                            <div className="text-2xs text-surface-400 mt-0.5">{r.item_count} item{r.item_count > 1 ? 's' : ''}</div>
                                         </td>
                                         <td className="font-mono text-xs text-surface-500">{r.customer_ref_no ?? '—'}</td>
                                         <td className="text-xs text-surface-500">{r.required_by ?? '—'}</td>
@@ -81,7 +81,7 @@ export default function CustomerRfqIndex({ rfqs }: any) {
                                         <td className="text-xs text-surface-400">{r.created_at}</td>
                                         <td className="text-right">
                                             <Link href={`/customer/rfqs/${r.id}`} className="btn-outline btn-xs">
-                                                View <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                                View <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                             </Link>
                                         </td>
                                     </tr>

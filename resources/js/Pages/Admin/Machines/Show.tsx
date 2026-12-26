@@ -54,7 +54,7 @@ function HealthGauge({ score, color }: { score: number; color: string }) {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <div className="text-4xl font-bold tabular-nums" style={{ color: stroke }}>{score}</div>
-                <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Health Score</div>
+                <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider">Health Score</div>
             </div>
         </div>
     );
@@ -107,8 +107,8 @@ export default function MachineShow({ machine }: any) {
                                 <h2 className="text-base font-bold text-surface-900">{machine.name}</h2>
                                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                                     <span className="font-mono text-xs bg-surface-100 text-surface-700 px-2 py-0.5 rounded">{machine.machine_code}</span>
-                                    {machine.section && <span className="text-xs text-surface-500"><i className="fi fi-rr-building text-[10px]" /> {machine.section.name}</span>}
-                                    {machine.location && <span className="text-xs text-surface-500"><i className="fi fi-rr-marker text-[10px]" /> {machine.location}</span>}
+                                    {machine.section && <span className="text-xs text-surface-500"><i className="fi fi-rr-building text-2xs" /> {machine.section.name}</span>}
+                                    {machine.location && <span className="text-xs text-surface-500"><i className="fi fi-rr-marker text-2xs" /> {machine.location}</span>}
                                 </div>
                             </div>
                         </div>
@@ -122,7 +122,7 @@ export default function MachineShow({ machine }: any) {
                                         <span className="relative inline-flex rounded-full h-2 w-2 bg-current" />
                                     </span>
                                     {machine.current_state}
-                                    <i className="fi fi-rr-angle-small-down text-[10px] leading-none" />
+                                    <i className="fi fi-rr-angle-small-down text-2xs leading-none" />
                                 </button>
                                 {showStateMenu && (
                                     <div className="absolute right-0 mt-2 w-44 bg-white rounded-2xl shadow-premium-lg border border-surface-100 z-50 py-1 animate-scale-in origin-top-right">
@@ -245,7 +245,7 @@ export default function MachineShow({ machine }: any) {
                                                         {log.parts_replaced?.length > 0 && (
                                                             <div className="mt-2 flex flex-wrap gap-1">
                                                                 {log.parts_replaced.map((p: any, i: number) => (
-                                                                    <span key={i} className="chip chip-default text-[10px]">
+                                                                    <span key={i} className="chip chip-default text-2xs">
                                                                         {p.name} {p.qty && `× ${p.qty}`}
                                                                     </span>
                                                                 ))}
@@ -378,9 +378,9 @@ function StatTile({ icon, label, value, sub, color }: { icon: string; label: str
                 <i className={`fi ${icon} text-base leading-none`} />
             </div>
             <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider">{label}</div>
+                <div className="text-2xs font-semibold text-surface-400 uppercase tracking-wider">{label}</div>
                 <div className="text-base font-bold text-surface-900 truncate">{value}</div>
-                {sub && <div className="text-[10px] text-surface-400 mt-0.5">{sub}</div>}
+                {sub && <div className="text-2xs text-surface-400 mt-0.5">{sub}</div>}
             </div>
         </div>
     );

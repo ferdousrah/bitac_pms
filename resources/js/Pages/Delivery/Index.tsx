@@ -18,13 +18,13 @@ const statusBadge: Record<string, string> = {
 /** Where the challan stands with PCD's নির্বাহী প্রকৌশলী (2026-10-27). */
 function ChallanSignature({ d }: { d: any }) {
     if (d.challan_status === 'pending') {
-        return <div className="text-[10px] font-semibold text-amber-700 mt-1">Awaiting XEN signature</div>;
+        return <div className="text-2xs font-semibold text-amber-700 mt-1">Awaiting XEN signature</div>;
     }
     if (d.challan_status === 'rejected') {
-        return <div className="text-[10px] font-semibold text-rose-700 mt-1" title={d.challan_rejection ?? ''}>Challan rejected</div>;
+        return <div className="text-2xs font-semibold text-rose-700 mt-1" title={d.challan_rejection ?? ''}>Challan rejected</div>;
     }
     return d.challan_signed_by
-        ? <div className="text-[10px] text-emerald-700 mt-1">Signed · {d.challan_signed_by}</div>
+        ? <div className="text-2xs text-emerald-700 mt-1">Signed · {d.challan_signed_by}</div>
         : null;
 }
 
@@ -72,7 +72,7 @@ export default function DeliveryIndex({ deliveries, filters, can = { create: tru
                         </div>
                         <div>
                             <div className="text-lg font-bold text-surface-900 leading-none tabular-nums">{total}</div>
-                            <div className="text-[10px] text-surface-500 uppercase tracking-wider font-semibold">Total</div>
+                            <div className="text-2xs text-surface-500 uppercase tracking-wider font-semibold">Total</div>
                         </div>
                     </div>
                 </div>
@@ -155,11 +155,11 @@ export default function DeliveryIndex({ deliveries, filters, can = { create: tru
                                             <td className="text-surface-700">
                                                 <div className="flex items-center gap-1.5">
                                                     <span className="font-mono">{Number(d.quantity_delivered)}</span>
-                                                    {d.ordered > 0 && <span className="text-[11px] text-surface-400">of {Number(d.ordered)}</span>}
+                                                    {d.ordered > 0 && <span className="text-caption text-surface-400">of {Number(d.ordered)}</span>}
                                                     <DeliveryTypeBadge type={d.type} />
                                                 </div>
                                                 {d.lines?.length > 1 && (
-                                                    <div className="text-[10px] text-surface-400 mt-0.5 max-w-[16rem] truncate" title={deliveryLinesText(d.lines)}>
+                                                    <div className="text-2xs text-surface-400 mt-0.5 max-w-[16rem] truncate" title={deliveryLinesText(d.lines)}>
                                                         {deliveryLinesText(d.lines)}
                                                     </div>
                                                 )}

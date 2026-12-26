@@ -155,7 +155,7 @@ export default function ProductionCycle({ work_order, sections, machine_usage }:
                                     {machine_usage.map((m, idx) => (
                                         <tr key={idx}>
                                             <td className="px-5 py-2.5 font-medium text-surface-800">
-                                                <i className="fi fi-rr-settings text-surface-400 text-[11px]" /> {m.machine}
+                                                <i className="fi fi-rr-settings text-surface-400 text-caption" /> {m.machine}
                                             </td>
                                             <td className="px-3 py-2.5 text-right font-mono text-surface-900">{nf(m.qty)}</td>
                                             <td className="px-3 py-2.5 text-right text-surface-600">{m.hours > 0 ? `${nf(m.hours)}h` : '—'}</td>
@@ -195,25 +195,25 @@ function SectionCard({ s, isLast }: { s: CycleSection; isLast: boolean }) {
                                 <h3 className="text-base font-bold text-surface-900">{s.section.name}</h3>
                                 <span className={`badge ${STATUS_BADGE[s.status] ?? 'badge-slate'}`}>{STATUS_LABEL[s.status] ?? s.status}</span>
                                 {s.weight_pct > 0 && (
-                                    <span className="badge badge-violet text-[10px]"><i className="fi fi-rr-chart-pie-alt text-[9px]" /> {s.weight_pct.toFixed(2)}% of job</span>
+                                    <span className="badge badge-violet text-2xs"><i className="fi fi-rr-chart-pie-alt text-2xs" /> {s.weight_pct.toFixed(2)}% of job</span>
                                 )}
-                                <span className="text-[11px] text-surface-400">{s.progress}% done</span>
+                                <span className="text-caption text-surface-400">{s.progress}% done</span>
                             </div>
 
                             {/* Qty ledger */}
                             {s.target_qty > 0 && (
-                                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-caption">
                                     {s.received_qty !== null && (
                                         <span className="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100">
-                                            <i className="fi fi-rr-inbox-in text-[9px]" /> Received {nf(s.received_qty)} / {nf(s.target_qty)}
+                                            <i className="fi fi-rr-inbox-in text-2xs" /> Received {nf(s.received_qty)} / {nf(s.target_qty)}
                                         </span>
                                     )}
                                     <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
-                                        <i className="fi fi-rr-box-check text-[9px]" /> Completed {nf(s.output_qty)}
+                                        <i className="fi fi-rr-box-check text-2xs" /> Completed {nf(s.output_qty)}
                                     </span>
                                     {s.forwarded_qty > 0 && (
                                         <span className="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-100">
-                                            <i className="fi fi-rr-paper-plane text-[9px]" /> Forwarded {nf(s.forwarded_qty)}
+                                            <i className="fi fi-rr-paper-plane text-2xs" /> Forwarded {nf(s.forwarded_qty)}
                                         </span>
                                     )}
                                 </div>
@@ -224,7 +224,7 @@ function SectionCard({ s, isLast }: { s: CycleSection; isLast: boolean }) {
                                 <div className={`h-full rounded-full ${s.progress >= 100 ? 'bg-emerald-500' : 'bg-brand-500'}`} style={{ width: `${s.progress}%` }} />
                             </div>
 
-                            <div className="mt-2 flex items-center gap-3 text-[11px] text-surface-400 flex-wrap">
+                            <div className="mt-2 flex items-center gap-3 text-caption text-surface-400 flex-wrap">
                                 {s.started_at && <span>Started {s.started_at}</span>}
                                 {s.completed_at && <span className="text-emerald-600">Completed {s.completed_at}</span>}
                                 {s.steps.length > 0 && (
@@ -241,20 +241,20 @@ function SectionCard({ s, isLast }: { s: CycleSection; isLast: boolean }) {
                                         <div key={st.id} className="rounded-xl border border-surface-100 bg-surface-50/50 px-3 py-2.5">
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 <span className="text-sm font-semibold text-surface-900">{st.operation_name}</span>
-                                                <span className="badge badge-slate text-[10px]">{st.item_label}</span>
-                                                <span className={`badge ${STATUS_BADGE[st.status] ?? 'badge-slate'} text-[10px]`}>{STATUS_LABEL[st.status] ?? st.status}</span>
-                                                {st.sub_section && <span className="text-[11px] text-violet-600"><i className="fi fi-rr-corner-down-right text-[9px]" /> {st.sub_section}</span>}
+                                                <span className="badge badge-slate text-2xs">{st.item_label}</span>
+                                                <span className={`badge ${STATUS_BADGE[st.status] ?? 'badge-slate'} text-2xs`}>{STATUS_LABEL[st.status] ?? st.status}</span>
+                                                {st.sub_section && <span className="text-caption text-violet-600"><i className="fi fi-rr-corner-down-right text-2xs" /> {st.sub_section}</span>}
                                             </div>
-                                            <div className="mt-1 flex items-center gap-3 text-[11px] text-surface-500 flex-wrap">
+                                            <div className="mt-1 flex items-center gap-3 text-caption text-surface-500 flex-wrap">
                                                 <span className="font-mono text-surface-700">{nf(st.completed_qty)} / {nf(st.target_qty)}</span>
                                                 {st.remaining_qty > 0 && <span className="text-amber-600">{nf(st.remaining_qty)} left</span>}
-                                                {st.machine && <span><i className="fi fi-rr-settings text-[9px]" /> {st.machine}</span>}
-                                                {st.operator && <span><i className="fi fi-rr-user text-[9px]" /> {st.operator}</span>}
+                                                {st.machine && <span><i className="fi fi-rr-settings text-2xs" /> {st.machine}</span>}
+                                                {st.operator && <span><i className="fi fi-rr-user text-2xs" /> {st.operator}</span>}
                                             </div>
                                             {st.logs.length > 0 && (
                                                 <div className="mt-2 space-y-1">
                                                     {st.logs.map((l) => (
-                                                        <div key={l.id} className="flex items-center gap-2 text-[11px] text-surface-500">
+                                                        <div key={l.id} className="flex items-center gap-2 text-caption text-surface-500">
                                                             <span className="font-mono font-semibold text-surface-700">{nf(l.qty)}</span>
                                                             <span className="text-surface-400">pcs ·</span>
                                                             <span>{l.log_date}</span>
@@ -274,8 +274,8 @@ function SectionCard({ s, isLast }: { s: CycleSection; isLast: boolean }) {
                             {s.handoffs.length > 0 && (
                                 <div className="mt-3 flex flex-wrap gap-1.5">
                                     {s.handoffs.map((h, idx) => (
-                                        <span key={idx} className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
-                                            <i className="fi fi-rr-paper-plane text-[9px]" />
+                                        <span key={idx} className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
+                                            <i className="fi fi-rr-paper-plane text-2xs" />
                                             {h.qty !== null ? `${nf(h.qty)} pcs` : ''} → {h.to ?? 'QC'} <span className="text-emerald-500">· {h.when}</span>
                                         </span>
                                     ))}

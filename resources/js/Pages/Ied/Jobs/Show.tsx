@@ -29,7 +29,7 @@ export default function IedJobShow({ job }: any) {
                 <div className="card">
                     <div className="card-body flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider text-surface-400 font-bold mb-1">Job — IED View (read-only)</div>
+                            <div className="text-2xs uppercase tracking-wider text-surface-400 font-bold mb-1">Job — IED View (read-only)</div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <h2 className="text-xl font-bold text-surface-900 font-mono">
                                     {job.job_number ? `Job #${job.job_number}` : job.wo_number}
@@ -40,8 +40,8 @@ export default function IedJobShow({ job }: any) {
                                     <span className="font-semibold text-surface-700">{job.status_label}</span>
                                 </span>
                                 {job.source === 'customer_portal' && (
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold uppercase">
-                                        <i className="fi fi-rr-building text-[9px]" /> Customer-issued
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-2xs font-bold uppercase">
+                                        <i className="fi fi-rr-building text-2xs" /> Customer-issued
                                     </span>
                                 )}
                             </div>
@@ -62,7 +62,7 @@ export default function IedJobShow({ job }: any) {
                 {/* Progress strip */}
                 <div className="card">
                     <div className="card-body">
-                        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider font-bold text-surface-400 mb-1.5">
+                        <div className="flex items-center justify-between text-caption uppercase tracking-wider font-bold text-surface-400 mb-1.5">
                             <span>Production Progress</span>
                             <span>{Math.round(job.progress_pct ?? 0)}%</span>
                         </div>
@@ -84,10 +84,10 @@ export default function IedJobShow({ job }: any) {
                                 <table className="w-full">
                                     <thead>
                                         <tr>
-                                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Job #</th>
-                                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Description</th>
-                                            <th className="px-4 py-2 text-right text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Qty</th>
-                                            <th className="px-4 py-2 text-left text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Status</th>
+                                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Job #</th>
+                                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Description</th>
+                                            <th className="px-4 py-2 text-right text-2xs font-semibold text-surface-400 uppercase tracking-wider">Qty</th>
+                                            <th className="px-4 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-wider">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-surface-100">
@@ -96,7 +96,7 @@ export default function IedJobShow({ job }: any) {
                                                 <td className="px-4 py-3 font-mono text-xs text-surface-600">{it.job_number ?? <span className="text-surface-300 italic">—</span>}</td>
                                                 <td className="px-4 py-3 text-sm text-surface-900">
                                                     {it.description}
-                                                    {it.product && <div className="text-[11px] text-surface-500">{it.product}</div>}
+                                                    {it.product && <div className="text-caption text-surface-500">{it.product}</div>}
                                                 </td>
                                                 <td className="px-4 py-3 text-right font-mono text-sm tabular-nums">{it.quantity} {it.unit}</td>
                                                 <td className="px-4 py-3 text-xs capitalize">{it.status?.replace(/_/g, ' ')}</td>
@@ -122,14 +122,14 @@ export default function IedJobShow({ job }: any) {
                                             </span>
                                             <div className="flex-1 min-w-0">
                                                 <div className="text-sm font-semibold text-surface-900">{s.name}</div>
-                                                <div className="text-[11px] text-surface-500">{s.code}</div>
-                                                {s.notes && <div className="text-[11px] text-surface-500 mt-1 italic">"{s.notes}"</div>}
+                                                <div className="text-caption text-surface-500">{s.code}</div>
+                                                {s.notes && <div className="text-caption text-surface-500 mt-1 italic">"{s.notes}"</div>}
                                             </div>
-                                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold capitalize ${SECTION_STATUS_BADGE[s.status] ?? 'bg-surface-100 text-surface-600'}`}>
+                                            <span className={`px-2 py-0.5 rounded-md text-2xs font-semibold capitalize ${SECTION_STATUS_BADGE[s.status] ?? 'bg-surface-100 text-surface-600'}`}>
                                                 {s.status?.replace(/_/g, ' ')}
                                             </span>
                                             {s.completed_at && (
-                                                <div className="text-[10px] text-surface-400 shrink-0">{s.completed_at}</div>
+                                                <div className="text-2xs text-surface-400 shrink-0">{s.completed_at}</div>
                                             )}
                                         </div>
                                     ))}
@@ -187,10 +187,10 @@ export default function IedJobShow({ job }: any) {
                                                 <div className="flex-1 min-w-0">
                                                     <div className="text-sm font-semibold text-surface-900 truncate">{f.title}</div>
                                                     {f.subtitle && (
-                                                        <div className="text-[11px] text-surface-500 truncate">{f.subtitle}</div>
+                                                        <div className="text-caption text-surface-500 truncate">{f.subtitle}</div>
                                                     )}
                                                 </div>
-                                                <i className="fi fi-rr-arrow-up-right-from-square text-[10px] text-surface-400 group-hover:text-brand-600 shrink-0" />
+                                                <i className="fi fi-rr-arrow-up-right-from-square text-2xs text-surface-400 group-hover:text-brand-600 shrink-0" />
                                             </button>
                                         );
                                     })}
@@ -206,7 +206,7 @@ export default function IedJobShow({ job }: any) {
                             <div className="card-header flex items-center justify-between gap-2">
                                 <h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">Completion Certificate</h3>
                                 {job.completion_certificate && (
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Received</span>
+                                    <span className="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Received</span>
                                 )}
                             </div>
                             <div className="card-body text-sm">
@@ -220,7 +220,7 @@ export default function IedJobShow({ job }: any) {
                                         {job.completion_certificate.client_ref_no && (
                                             <div className="text-xs text-surface-500">Client ref: {job.completion_certificate.client_ref_no}</div>
                                         )}
-                                        <div className="text-[11px] text-surface-500">
+                                        <div className="text-caption text-surface-500">
                                             {job.completion_certificate.source === 'ied' ? 'Uploaded by IED' : 'Issued by the client in the portal'}
                                         </div>
                                         <a href={`/ied/completion-certificates/${job.completion_certificate.id}/preview`} target="_blank" rel="noreferrer"
@@ -248,48 +248,48 @@ export default function IedJobShow({ job }: any) {
                             <div className="card-header"><h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">Details</h3></div>
                             <div className="card-body space-y-3 text-sm">
                                 <div>
-                                    <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Customer</dt>
+                                    <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Customer</dt>
                                     <dd className="font-semibold text-surface-900">{job.customer?.name}</dd>
-                                    {job.customer?.email && <dd className="text-[11px] text-surface-500">{job.customer.email}</dd>}
+                                    {job.customer?.email && <dd className="text-caption text-surface-500">{job.customer.email}</dd>}
                                 </div>
                                 {job.customer_po_no && (
                                     <div>
-                                        <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Customer PO</dt>
+                                        <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Customer PO</dt>
                                         <dd className="font-mono font-semibold text-surface-800">{job.customer_po_no}</dd>
                                     </div>
                                 )}
                                 {job.due_date && (
                                     <div>
-                                        <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Due Date</dt>
+                                        <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Due Date</dt>
                                         <dd className="font-semibold text-surface-800">{job.due_date}</dd>
                                     </div>
                                 )}
                                 <div>
-                                    <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Priority</dt>
+                                    <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Priority</dt>
                                     <dd className="capitalize font-semibold text-surface-800">{job.priority}</dd>
                                 </div>
                                 <div>
-                                    <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Quantity</dt>
+                                    <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Quantity</dt>
                                     <dd className="font-semibold text-surface-800">{job.quantity}</dd>
                                 </div>
                                 {job.pcd_handoff_at && (
                                     <div className="pt-3 border-t border-surface-100">
-                                        <dt className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">Forwarded to PCD</dt>
+                                        <dt className="text-2xs uppercase tracking-wider text-surface-400 font-bold">Forwarded to PCD</dt>
                                         <dd className="text-xs text-surface-700">{job.pcd_handoff_at}</dd>
-                                        {job.pcd_handoff_by && <dd className="text-[11px] text-surface-500">by {job.pcd_handoff_by}</dd>}
+                                        {job.pcd_handoff_by && <dd className="text-caption text-surface-500">by {job.pcd_handoff_by}</dd>}
                                     </div>
                                 )}
                                 {(job.rfq_id || job.quotation_id) && (
                                     <div className="pt-3 border-t border-surface-100 space-y-1.5">
                                         {job.rfq_id && (
                                             <Link href={`/rfqs/${job.rfq_id}`} className="block text-xs text-brand-600 hover:underline">
-                                                <i className="fi fi-rr-arrow-up-right-from-square text-[10px] mr-1" />
+                                                <i className="fi fi-rr-arrow-up-right-from-square text-2xs mr-1" />
                                                 Open RFQ #{job.rfq_id}
                                             </Link>
                                         )}
                                         {job.quotation_id && (
                                             <Link href={`/quotations/${job.quotation_id}`} className="block text-xs text-brand-600 hover:underline">
-                                                <i className="fi fi-rr-arrow-up-right-from-square text-[10px] mr-1" />
+                                                <i className="fi fi-rr-arrow-up-right-from-square text-2xs mr-1" />
                                                 Open Quotation
                                             </Link>
                                         )}

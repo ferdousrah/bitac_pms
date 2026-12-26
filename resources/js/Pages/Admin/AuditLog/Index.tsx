@@ -126,7 +126,7 @@ export default function AuditLogIndex({ logs, filters, events = [], models = [] 
                                             <td className="text-xs text-surface-500 whitespace-nowrap">{log.created_at}</td>
                                             <td>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="w-6 h-6 rounded-full bg-surface-200 flex items-center justify-center text-surface-600 text-[10px] font-bold flex-shrink-0">
+                                                    <div className="w-6 h-6 rounded-full bg-surface-200 flex items-center justify-center text-surface-600 text-2xs font-bold flex-shrink-0">
                                                         {(log.causer_name ?? 'S').charAt(0).toUpperCase()}
                                                     </div>
                                                     <span className="text-surface-700">{log.causer_name ?? 'System'}</span>
@@ -169,7 +169,7 @@ export default function AuditLogIndex({ logs, filters, events = [], models = [] 
                                     <div className="text-sm text-surface-700">{log.description}</div>
                                     <div className="flex items-center justify-between text-xs text-surface-500">
                                         <div className="flex items-center gap-1.5">
-                                            <div className="w-5 h-5 rounded-full bg-surface-200 flex items-center justify-center text-surface-600 text-[9px] font-bold">
+                                            <div className="w-5 h-5 rounded-full bg-surface-200 flex items-center justify-center text-surface-600 text-2xs font-bold">
                                                 {(log.causer_name ?? 'S').charAt(0).toUpperCase()}
                                             </div>
                                             {log.causer_name ?? 'System'}
@@ -177,7 +177,7 @@ export default function AuditLogIndex({ logs, filters, events = [], models = [] 
                                         <span className="text-surface-400">{log.auditable_type?.split('\\').pop()}</span>
                                     </div>
                                     {log.ip_address && (
-                                        <div className="text-[11px] text-surface-400 font-mono">IP: {log.ip_address}</div>
+                                        <div className="text-caption text-surface-400 font-mono">IP: {log.ip_address}</div>
                                     )}
                                 </div>
                             ))

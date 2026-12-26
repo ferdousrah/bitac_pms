@@ -23,7 +23,7 @@ export default function About({ stats, centres, bitac, site, links }: Props) {
                         <p className="text-sm text-surface-700 leading-relaxed">{site?.about_lead}</p>
                         <Prose text={site?.about_body} className="text-sm text-surface-600 leading-[1.9]" />
                         <div className="rounded-2xl bg-brand-50 border border-brand-200 p-6">
-                            <div className="text-[11px] uppercase tracking-[0.18em] font-bold text-brand-700 mb-2">
+                            <div className="text-caption uppercase tracking-[0.18em] font-bold text-brand-700 mb-2">
                                 Mission
                             </div>
                             <p className="text-sm text-surface-800 leading-relaxed">{site?.mission}</p>
@@ -31,7 +31,7 @@ export default function About({ stats, centres, bitac, site, links }: Props) {
                     </div>
 
                     <aside className="rounded-2xl border border-surface-200 p-6 h-fit">
-                        <div className="text-[11px] uppercase tracking-[0.18em] font-bold text-brand-600 mb-5">
+                        <div className="text-caption uppercase tracking-[0.18em] font-bold text-brand-600 mb-5">
                             At a glance
                         </div>
                         <div className="grid grid-cols-2 gap-6">
@@ -60,17 +60,17 @@ export default function About({ stats, centres, bitac, site, links }: Props) {
                             )}
                             {c.phone && (
                                 <div className="text-xs text-surface-500 mt-2">
-                                    <i className="fi fi-rr-phone-call text-[10px] mr-1.5" />{c.phone}
+                                    <i className="fi fi-rr-phone-call text-2xs mr-1.5" />{c.phone}
                                 </div>
                             )}
                             {c.email && (
                                 <div className="text-xs text-surface-500 mt-1">
-                                    <i className="fi fi-rr-envelope text-[10px] mr-1.5" />{c.email}
+                                    <i className="fi fi-rr-envelope text-2xs mr-1.5" />{c.email}
                                 </div>
                             )}
                             <a href={`/portfolio/contact#${c.slug}`}
                                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-800 mt-4">
-                                <i className="fi fi-rr-map-marker text-[10px] leading-none" />
+                                <i className="fi fi-rr-map-marker text-2xs leading-none" />
                                 Map &amp; contacts
                             </a>
                         </div>

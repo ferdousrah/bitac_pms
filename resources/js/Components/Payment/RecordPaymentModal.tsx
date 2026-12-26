@@ -166,7 +166,7 @@ export default function RecordPaymentModal({
                         <h3 className="text-sm font-bold text-surface-900">
                             {kind === 'advance' ? 'Record advance' : `Record payment${invoiceNumber ? ` — ${invoiceNumber}` : ''}`}
                         </h3>
-                        <p className="text-[11px] text-surface-500 leading-tight mt-0.5">
+                        <p className="text-caption text-surface-500 leading-tight mt-0.5">
                             {kind === 'advance'
                                 ? 'Money taken before the bill. It sits against the job until a bill draws on it.'
                                 : 'Enter what the client paid, then what they deducted out of it.'}
@@ -250,12 +250,12 @@ export default function RecordPaymentModal({
                         <div className="px-3 py-2 bg-surface-50 flex items-center justify-between gap-2">
                             <div>
                                 <p className="text-xs font-bold text-surface-800">Deductions</p>
-                                <p className="text-[10px] text-surface-500 leading-tight">
+                                <p className="text-2xs text-surface-500 leading-tight">
                                     What the client cut out — security, tax at source, penalty.
                                 </p>
                             </div>
                             <button type="button" onClick={addLine} className="btn-outline btn-sm">
-                                <i className="fi fi-rr-plus text-[10px] leading-none" /> Add
+                                <i className="fi fi-rr-plus text-2xs leading-none" /> Add
                             </button>
                         </div>
                         {lines.length === 0 ? (
@@ -291,7 +291,7 @@ export default function RecordPaymentModal({
                                             <input className="form-input text-xs" placeholder="Note (optional)"
                                                 value={line.note} onChange={(e) => setLine(i, { note: e.target.value })} />
                                             {type && (
-                                                <p className={`text-[11px] font-semibold ${type.is_recoverable ? 'text-amber-700' : 'text-surface-500'}`}>
+                                                <p className={`text-caption font-semibold ${type.is_recoverable ? 'text-amber-700' : 'text-surface-500'}`}>
                                                     {type.is_recoverable
                                                         ? '⚠️ Recoverable — stays in the dues until released.'
                                                         : 'Not recoverable — this part settles the bill.'}
@@ -329,12 +329,12 @@ export default function RecordPaymentModal({
                             </div>
                         )}
                         {totals.held > 0 && (
-                            <p className="text-[11px] text-amber-700 pt-0.5">
+                            <p className="text-caption text-amber-700 pt-0.5">
                                 {money(totals.held)} held as recoverable security — still owed to BITAC.
                             </p>
                         )}
                         {totals.net < 0 && (
-                            <p className="text-[11px] text-red-600 font-semibold pt-0.5">
+                            <p className="text-caption text-red-600 font-semibold pt-0.5">
                                 Deductions are more than the payment.
                             </p>
                         )}
@@ -356,8 +356,8 @@ export default function RecordPaymentModal({
                             <div className="mt-2 space-y-1.5">
                                 {files.map((f, i) => (
                                     <div key={i} className="flex items-center gap-2">
-                                        <span className="text-[11px] text-surface-600 flex-1 min-w-0 truncate">{f.name}</span>
-                                        <input className="form-input !py-1 text-[11px] w-44" placeholder="Label (e.g. Bank slip)"
+                                        <span className="text-caption text-surface-600 flex-1 min-w-0 truncate">{f.name}</span>
+                                        <input className="form-input !py-1 text-caption w-44" placeholder="Label (e.g. Bank slip)"
                                             value={labels[i] ?? ''}
                                             onChange={(e) => setLabels((l) => l.map((v, idx) => (idx === i ? e.target.value : v)))} />
                                     </div>

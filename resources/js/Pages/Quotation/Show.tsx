@@ -112,7 +112,7 @@ function ApprovalChain({ approvals }: { approvals: any[] }) {
                         {/* Header row */}
                         <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-surface-100">
                             <div className="flex items-center gap-2 min-w-0">
-                                <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/70 text-[10px] font-bold text-surface-700">
+                                <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/70 text-2xs font-bold text-surface-700">
                                     {a.level}
                                 </span>
                                 {a.label && (
@@ -124,7 +124,7 @@ function ApprovalChain({ approvals }: { approvals: any[] }) {
                                 </div>
                             </div>
                             {a.acted_at && (
-                                <span className="text-[10px] text-surface-400 font-mono shrink-0">{a.acted_at}</span>
+                                <span className="text-2xs text-surface-400 font-mono shrink-0">{a.acted_at}</span>
                             )}
                         </div>
 
@@ -138,33 +138,33 @@ function ApprovalChain({ approvals }: { approvals: any[] }) {
                                             <img src={u.signature_url} alt="" className="max-h-10 max-w-full object-contain" />
                                         </div>
                                     ) : (
-                                        <div className="rounded-lg bg-surface-50 border border-dashed border-surface-200 h-14 flex flex-col items-center justify-center text-[9px] text-surface-400">
+                                        <div className="rounded-lg bg-surface-50 border border-dashed border-surface-200 h-14 flex flex-col items-center justify-center text-2xs text-surface-400">
                                             <i className="fi fi-rr-pencil-paintbrush leading-none mb-0.5" />
                                             no signature
                                         </div>
                                     )}
-                                    <div className="text-[9px] text-surface-400 uppercase tracking-wider text-center mt-1 font-semibold">Signature</div>
+                                    <div className="text-2xs text-surface-400 uppercase tracking-wider text-center mt-1 font-semibold">Signature</div>
                                 </div>
 
                                 {/* Identity + contact */}
                                 <div className="flex-1 min-w-0 space-y-0.5">
                                     <div className="text-sm font-bold text-surface-900 leading-tight">{u.name}</div>
                                     {u.designation && (
-                                        <div className="text-[11px] text-surface-600 leading-tight">{u.designation}</div>
+                                        <div className="text-caption text-surface-600 leading-tight">{u.designation}</div>
                                     )}
                                     {u.center && (
-                                        <div className="text-[11px] text-surface-500 leading-tight">{u.center}</div>
+                                        <div className="text-caption text-surface-500 leading-tight">{u.center}</div>
                                     )}
-                                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 pt-1.5 text-[11px] text-surface-500">
+                                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 pt-1.5 text-caption text-surface-500">
                                         {u.email && (
                                             <a href={`mailto:${u.email}`} className="inline-flex items-center gap-1 hover:text-surface-800">
-                                                <i className="fi fi-rr-envelope text-[10px] leading-none" />
+                                                <i className="fi fi-rr-envelope text-2xs leading-none" />
                                                 <span className="truncate max-w-[180px]">{u.email}</span>
                                             </a>
                                         )}
                                         {u.phone && (
                                             <a href={`tel:${u.phone}`} className="inline-flex items-center gap-1 hover:text-surface-800">
-                                                <i className="fi fi-rr-phone-call text-[10px] leading-none" />
+                                                <i className="fi fi-rr-phone-call text-2xs leading-none" />
                                                 {u.phone}
                                             </a>
                                         )}
@@ -182,9 +182,9 @@ function ApprovalChain({ approvals }: { approvals: any[] }) {
 
                         {/* Forwarded-to badge */}
                         {a.forwarded_to && (
-                            <div className="mt-3 px-2.5 py-2 rounded-md bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-800">
+                            <div className="mt-3 px-2.5 py-2 rounded-md bg-indigo-50 border border-indigo-100 text-caption text-indigo-800">
                                 <div className="flex items-center gap-1 font-bold mb-0.5">
-                                    <i className="fi fi-rr-share text-[10px] leading-none" />
+                                    <i className="fi fi-rr-share text-2xs leading-none" />
                                     Forwarded to {a.forwarded_to.name}
                                 </div>
                                 {a.forwarded_to.designation && (
@@ -422,7 +422,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all
                                                     ${q.is_current ? 'bg-amber-600 text-white shadow-premium' : 'bg-white border border-amber-200 text-amber-800 hover:bg-amber-100'}`}>
                                                 v{q.version}
-                                                <span className="text-[9px] opacity-70">{q.status?.replace(/_/g, ' ')}</span>
+                                                <span className="text-2xs opacity-70">{q.status?.replace(/_/g, ' ')}</span>
                                             </Link>
                                             {idx < quotation.revision_chain.length - 1 && (
                                                 <i className="fi fi-rr-arrow-right text-amber-400 text-xs leading-none" />
@@ -449,7 +449,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                             {titleLabel} #{quotation.id}
                                         </h2>
                                         {currentRevisionNo !== null && (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold font-mono" title={`Change revision ${currentRevisionNo}`}>
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-2xs font-bold font-mono" title={`Change revision ${currentRevisionNo}`}>
                                                 rev {currentRevisionNo}
                                             </span>
                                         )}
@@ -461,18 +461,18 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                     <p className="text-sm text-surface-500 mt-0.5">{quotation.customer}</p>
                                     {quotation.memo_no && (
                                         <p className="text-xs text-surface-400 mt-0.5">
-                                            <i className="fi fi-rr-document text-[10px] leading-none" /> নং: <span className="font-mono font-semibold text-surface-700">{memoNoDisplay}</span>
+                                            <i className="fi fi-rr-document text-2xs leading-none" /> নং: <span className="font-mono font-semibold text-surface-700">{memoNoDisplay}</span>
                                         </p>
                                     )}
                                     {quotation.customer_ref_no && (
                                         <p className="text-xs text-surface-400 mt-0.5">
-                                            <i className="fi fi-rr-link text-[10px] leading-none" /> Ref: <span className="font-mono font-semibold text-surface-700">{quotation.customer_ref_no}</span>
+                                            <i className="fi fi-rr-link text-2xs leading-none" /> Ref: <span className="font-mono font-semibold text-surface-700">{quotation.customer_ref_no}</span>
                                             {quotation.customer_ref_date && <span className="text-surface-400"> &middot; {quotation.customer_ref_date}</span>}
                                         </p>
                                     )}
                                     {quotation.customer_po_no && (
                                         <p className="text-xs text-surface-400 mt-0.5">
-                                            <i className="fi fi-rr-document text-[10px] leading-none" /> Customer PO: <span className="font-mono font-semibold text-surface-700">{quotation.customer_po_no}</span>
+                                            <i className="fi fi-rr-document text-2xs leading-none" /> Customer PO: <span className="font-mono font-semibold text-surface-700">{quotation.customer_po_no}</span>
                                         </p>
                                     )}
                                 </div>
@@ -504,7 +504,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                 <i className="fi fi-rr-list text-brand-500 text-sm leading-none" />
                                 <h3 className="text-sm font-bold text-surface-900">Line Items</h3>
                                 {quotation.line_items?.length > 0 && (
-                                    <span className="ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-100 text-surface-600 text-[10px] font-bold">
+                                    <span className="ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-100 text-surface-600 text-2xs font-bold">
                                         {quotation.line_items.length} item{quotation.line_items.length === 1 ? '' : 's'}
                                     </span>
                                 )}
@@ -514,7 +514,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-sm">
                                         <thead>
-                                            <tr className="text-[10px] uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100 bg-surface-50/50">
+                                            <tr className="text-2xs uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100 bg-surface-50/50">
                                                 <th className="text-left px-5 py-2.5 w-10">#</th>
                                                 <th className="text-left px-3 py-2.5">Description</th>
                                                 <th className="text-right px-3 py-2.5 w-24">Qty</th>
@@ -566,13 +566,13 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                 )}
                                                 {showBreakdown && vat > 0 && (
                                                     <div className="flex items-center justify-between text-surface-600">
-                                                        <span>VAT <span className="text-[10px] text-surface-400">({quotation.vat_rate}%)</span></span>
+                                                        <span>VAT <span className="text-2xs text-surface-400">({quotation.vat_rate}%)</span></span>
                                                         <span className="font-mono tabular-nums">+ {fmt(vat)}</span>
                                                     </div>
                                                 )}
                                                 {showBreakdown && tax > 0 && (
                                                     <div className="flex items-center justify-between text-surface-600">
-                                                        <span>Tax <span className="text-[10px] text-surface-400">({quotation.tax_rate}%)</span></span>
+                                                        <span>Tax <span className="text-2xs text-surface-400">({quotation.tax_rate}%)</span></span>
                                                         <span className="font-mono tabular-nums">+ {fmt(tax)}</span>
                                                     </div>
                                                 )}
@@ -603,7 +603,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                 <div className="card-body space-y-5">
                                     {quotation.recipient_block && (
                                         <div>
-                                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-1.5">Recipient</div>
+                                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-1.5">Recipient</div>
                                             <div className="text-sm font-bold text-surface-800 mb-1">To,</div>
                                             <div className="text-sm text-surface-800 whitespace-pre-line leading-relaxed font-medium">
                                                 {quotation.recipient_block}
@@ -612,7 +612,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                     )}
                                     {quotation.terms && quotation.terms.length > 0 && (
                                         <div>
-                                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-2">
+                                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-2">
                                                 দরপত্রের শর্ত সমূহ — Terms &amp; Conditions
                                             </div>
                                             <ol className="space-y-1.5 list-decimal pl-5 text-sm text-surface-700">
@@ -640,9 +640,9 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-xs font-bold text-blue-900">Prepared By</div>
-                                        <div className="text-[11px] text-blue-700">{quotation.created_by_name ?? '—'}</div>
+                                        <div className="text-caption text-blue-700">{quotation.created_by_name ?? '—'}</div>
                                     </div>
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-blue-100 text-blue-700 border-blue-200">
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold border bg-blue-100 text-blue-700 border-blue-200">
                                         ✍️ Drafted
                                     </span>
                                 </div>
@@ -793,7 +793,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                             {r.attachment_url && (
                                                                 <a href={r.attachment_url} target="_blank" rel="noreferrer"
                                                                     className="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-brand-600 hover:text-brand-700">
-                                                                    <i className="fi fi-rr-paperclip text-[10px] leading-none" />
+                                                                    <i className="fi fi-rr-paperclip text-2xs leading-none" />
                                                                     View attachment
                                                                 </a>
                                                             )}
@@ -919,12 +919,12 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                             </label>
                                             {convertForm.data.customer_po_file ? (
                                                 <div className="flex items-center gap-3 p-2.5 bg-amber-50 rounded-lg border border-amber-200">
-                                                    <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 text-[10px] font-bold shrink-0">
+                                                    <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 text-2xs font-bold shrink-0">
                                                         {(convertForm.data.customer_po_file as File).name.split('.').pop()?.toUpperCase() ?? 'FILE'}
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <div className="text-xs font-semibold text-surface-900 truncate">{(convertForm.data.customer_po_file as File).name}</div>
-                                                        <div className="text-[10px] text-surface-500">{((convertForm.data.customer_po_file as File).size / 1024).toFixed(0)} KB</div>
+                                                        <div className="text-2xs text-surface-500">{((convertForm.data.customer_po_file as File).size / 1024).toFixed(0)} KB</div>
                                                     </div>
                                                     <button type="button"
                                                         onClick={() => convertForm.setData('customer_po_file', null)}
@@ -937,7 +937,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                 <label className="flex flex-col items-center justify-center gap-1 p-4 rounded-lg border-2 border-dashed border-amber-300 bg-amber-50/40 hover:bg-amber-50 cursor-pointer transition-colors">
                                                     <i className="fi fi-rr-cloud-upload text-amber-500 text-base leading-none" />
                                                     <span className="text-xs font-semibold text-amber-800">Click to upload customer's PO / WO document</span>
-                                                    <span className="text-[10px] text-amber-600">PDF / image / Word · max 10 MB · attached to the work order as audit trail</span>
+                                                    <span className="text-2xs text-amber-600">PDF / image / Word · max 10 MB · attached to the work order as audit trail</span>
                                                     <input
                                                         type="file"
                                                         accept=".pdf,image/*,.doc,.docx"
@@ -966,7 +966,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                         return (
                                                             <div key={`${f.name}-${i}`}>
                                                                 <div className={`flex items-center gap-2.5 p-2 rounded-lg border ${titleErr ? 'bg-red-50/60 border-red-300' : 'bg-sky-50/60 border-sky-200'}`}>
-                                                                    <div className="w-9 h-9 rounded-lg bg-sky-100 flex items-center justify-center text-sky-700 text-[10px] font-bold shrink-0">
+                                                                    <div className="w-9 h-9 rounded-lg bg-sky-100 flex items-center justify-center text-sky-700 text-2xs font-bold shrink-0">
                                                                         {f.name.split('.').pop()?.toUpperCase().slice(0, 4) ?? 'FILE'}
                                                                     </div>
                                                                     <div className="flex-1 min-w-0">
@@ -983,7 +983,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                                             required
                                                                             className={`form-input !py-1 text-xs ${titleErr ? '!border-red-400' : ''}`}
                                                                         />
-                                                                        <div className="text-[10px] text-surface-500 truncate mt-0.5">{f.name} · {(f.size / 1024).toFixed(0)} KB</div>
+                                                                        <div className="text-2xs text-surface-500 truncate mt-0.5">{f.name} · {(f.size / 1024).toFixed(0)} KB</div>
                                                                     </div>
                                                                     <button type="button" onClick={() => removeOtherFile(i)}
                                                                         className="text-surface-400 hover:text-red-600 text-xs shrink-0" title="Remove">
@@ -1003,7 +1003,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                     <span className="text-xs font-semibold text-sky-800">
                                                         {convertForm.data.other_files.length ? 'Add more documents' : 'Click to upload other documents'}
                                                     </span>
-                                                    <span className="text-[10px] text-sky-600">Drawings, specs, letters · PDF / image / Word / Excel / DWG · max 10 MB each · give each a title</span>
+                                                    <span className="text-2xs text-sky-600">Drawings, specs, letters · PDF / image / Word / Excel / DWG · max 10 MB each · give each a title</span>
                                                     <input
                                                         type="file"
                                                         multiple
@@ -1043,7 +1043,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                         <dt className="text-xs text-surface-400 font-medium">Customer Ref No.</dt>
                                         <dd className="text-sm font-mono font-semibold text-surface-800 mt-0.5">{quotation.customer_ref_no}</dd>
                                         {quotation.customer_ref_date && (
-                                            <div className="text-[11px] text-surface-400 mt-0.5">dated {quotation.customer_ref_date}</div>
+                                            <div className="text-caption text-surface-400 mt-0.5">dated {quotation.customer_ref_date}</div>
                                         )}
                                     </div>
                                 )}
@@ -1068,21 +1068,21 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                             )}
                                             <div className="text-sm font-bold text-surface-900">{quotation.created_by.name}</div>
                                             {quotation.created_by.designation && (
-                                                <div className="text-[11px] text-surface-600">{quotation.created_by.designation}</div>
+                                                <div className="text-caption text-surface-600">{quotation.created_by.designation}</div>
                                             )}
                                             {quotation.created_by.center && (
-                                                <div className="text-[11px] text-surface-500">{quotation.created_by.center}</div>
+                                                <div className="text-caption text-surface-500">{quotation.created_by.center}</div>
                                             )}
-                                            <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 pt-1 text-[11px] text-surface-500">
+                                            <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 pt-1 text-caption text-surface-500">
                                                 {quotation.created_by.email && (
                                                     <a href={`mailto:${quotation.created_by.email}`} className="inline-flex items-center gap-1 hover:text-surface-800">
-                                                        <i className="fi fi-rr-envelope text-[10px] leading-none" />
+                                                        <i className="fi fi-rr-envelope text-2xs leading-none" />
                                                         <span className="truncate max-w-[140px]">{quotation.created_by.email}</span>
                                                     </a>
                                                 )}
                                                 {quotation.created_by.phone && (
                                                     <a href={`tel:${quotation.created_by.phone}`} className="inline-flex items-center gap-1 hover:text-surface-800">
-                                                        <i className="fi fi-rr-phone-call text-[10px] leading-none" />
+                                                        <i className="fi fi-rr-phone-call text-2xs leading-none" />
                                                         {quotation.created_by.phone}
                                                     </a>
                                                 )}
@@ -1121,8 +1121,8 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                 {/* Quotation PDF — on the Bangla or the English letterhead.
                                     The body is bilingual either way; only the pad changes. */}
                                 <div>
-                                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-1.5 flex items-center gap-1.5">
-                                        <i className="fi fi-rr-file-pdf text-[11px] leading-none" /> Quotation PDF — letterhead
+                                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-1.5 flex items-center gap-1.5">
+                                        <i className="fi fi-rr-file-pdf text-caption leading-none" /> Quotation PDF — letterhead
                                     </div>
                                     <div className="grid grid-cols-2 gap-2">
                                         {([['bn', 'বাংলা'], ['en', 'English']] as const).map(([lng, label]) => (
@@ -1147,8 +1147,8 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                 {/* Forwarding Letter PDF — Bangla & English variants */}
                                 {quotation.forwarding_letter && quotation.forwarding_letter.trim().length > 0 && (
                                     <div>
-                                        <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-1.5 flex items-center gap-1.5">
-                                            <i className="fi fi-rr-envelope text-[11px] leading-none" /> Forwarding Letter PDF
+                                        <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-1.5 flex items-center gap-1.5">
+                                            <i className="fi fi-rr-envelope text-caption leading-none" /> Forwarding Letter PDF
                                         </div>
                                         <div className="grid grid-cols-2 gap-2">
                                             {([['bn', 'বাংলা'], ['en', 'English']] as const).map(([lng, label]) => (
@@ -1232,7 +1232,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                         <i className="fi fi-rr-calculator text-sm leading-none" />
                                         View Cost Estimate
                                         {sourceEstimates.length > 1 && (
-                                            <span className="ml-1 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-bold">
+                                            <span className="ml-1 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-2xs font-bold">
                                                 +{sourceEstimates.length - 1}
                                             </span>
                                         )}
@@ -1258,11 +1258,11 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                             <div className="flex items-center gap-2">
                                 <i className="fi fi-rr-paperclip text-surface-400 text-xs leading-none" />
                                 <h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">Quotation Attachments</h3>
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-100 text-[10px] font-bold text-amber-700">
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-100 text-2xs font-bold text-amber-700">
                                     {attachments.length}
                                 </span>
                             </div>
-                            <span className="text-[10px] text-surface-400 italic">Uploaded by the preparer</span>
+                            <span className="text-2xs text-surface-400 italic">Uploaded by the preparer</span>
                         </div>
                         <div className="divide-y divide-surface-100">
                             {attachments.map((a: any, idx: number) => {
@@ -1283,14 +1283,14 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                                 <img src={a.url} alt="" className="w-full h-full object-cover" />
                                             </button>
                                         ) : (
-                                            <div className="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 text-[10px] font-bold flex items-center justify-center shrink-0">
+                                            <div className="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 text-2xs font-bold flex items-center justify-center shrink-0">
                                                 {a.extension?.toUpperCase() ?? 'FILE'}
                                             </div>
                                         )}
                                         <div className="flex-1 min-w-0">
                                             <div className="text-sm font-semibold text-surface-900 truncate">{a.filename}</div>
-                                            <div className="text-[10px] text-surface-400 flex items-center gap-2 flex-wrap mt-0.5">
-                                                <span className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase tracking-wider ${kindColor[a.kind] ?? kindColor.other}`}>
+                                            <div className="text-2xs text-surface-400 flex items-center gap-2 flex-wrap mt-0.5">
+                                                <span className={`inline-flex items-center px-1.5 py-0.5 rounded border text-2xs font-bold uppercase tracking-wider ${kindColor[a.kind] ?? kindColor.other}`}>
                                                     {a.kind}
                                                 </span>
                                                 {a.human_size && <span>{a.human_size}</span>}
@@ -1372,7 +1372,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                     <span style={{ animation: 'dotPulse 1.4s infinite .2s' }}>.</span>
                                     <span style={{ animation: 'dotPulse 1.4s infinite .4s' }}>.</span>
                                 </div>
-                                <div className="text-[11px] text-surface-400">Attaching the documents and delivering now</div>
+                                <div className="text-caption text-surface-400">Attaching the documents and delivering now</div>
                             </div>
                         )}
                         <div className="flex items-center gap-2 px-5 py-4 border-b border-surface-100">
@@ -1424,8 +1424,8 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                     </div>
                                 )}
                             </div>
-                            <p className="text-[11px] text-surface-400">
-                                <i className="fi fi-rr-paperclip text-[10px] leading-none mr-1" />
+                            <p className="text-caption text-surface-400">
+                                <i className="fi fi-rr-paperclip text-2xs leading-none mr-1" />
                                 Attachments: Quotation PDF{hasForwarding && mail.includeFwd ? ' + Forwarding Letter PDF' : ''}.
                             </p>
                         </div>
@@ -1623,7 +1623,7 @@ It starts as a draft with this quotation's items, prices, terms and letter alrea
                                         className="form-textarea text-sm"
                                     />
                                 </div>
-                                <div className="rounded-lg bg-indigo-50/50 border border-indigo-100 p-3 text-[11px] text-indigo-800 flex gap-2">
+                                <div className="rounded-lg bg-indigo-50/50 border border-indigo-100 p-3 text-caption text-indigo-800 flex gap-2">
                                     <i className="fi fi-rr-info text-indigo-500 leading-none mt-0.5 shrink-0" />
                                     <span>The forwarded reviewer can approve or reject on your behalf. Their decision completes your step.</span>
                                 </div>

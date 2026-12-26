@@ -105,7 +105,7 @@ export default function MaintenanceCreate({ machines, sections = [], activeSecti
                                                 </span>
                                                 <span className="min-w-0">
                                                     <span className="block text-sm font-bold">{categories[c.value] ?? c.value}</span>
-                                                    <span className="block text-[11px] opacity-75">{c.hint}</span>
+                                                    <span className="block text-caption opacity-75">{c.hint}</span>
                                                 </span>
                                             </button>
                                         );
@@ -118,7 +118,7 @@ export default function MaintenanceCreate({ machines, sections = [], activeSecti
                             {(activeSection || sections.length > 0) && (
                                 <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
                                     <span className="text-indigo-700 font-semibold inline-flex items-center gap-1">
-                                        <i className="fi fi-rr-filter text-[10px] leading-none" />
+                                        <i className="fi fi-rr-filter text-2xs leading-none" />
                                         Section scope:
                                     </span>
                                     {activeSection ? (
@@ -164,8 +164,8 @@ export default function MaintenanceCreate({ machines, sections = [], activeSecti
                                     required
                                 />
                                 {selectedMachine && (
-                                    <p className="text-[11px] text-surface-500 mt-1.5 inline-flex items-center gap-1">
-                                        <i className="fi fi-rr-info text-[10px]" />
+                                    <p className="text-caption text-surface-500 mt-1.5 inline-flex items-center gap-1">
+                                        <i className="fi fi-rr-info text-2xs" />
                                         Current state: <span className="font-semibold capitalize">{selectedMachine.current_state ?? '—'}</span>
                                     </p>
                                 )}
@@ -200,7 +200,7 @@ export default function MaintenanceCreate({ machines, sections = [], activeSecti
                                                     : 'bg-white border-surface-200 text-surface-600 hover:border-surface-300'
                                             }`}>
                                             <div className="text-xs font-bold uppercase tracking-wider">{o.value}</div>
-                                            <div className="text-[11px] mt-0.5">{o.label.split(' — ')[1]}</div>
+                                            <div className="text-caption mt-0.5">{o.label.split(' — ')[1]}</div>
                                         </button>
                                     ))}
                                 </div>
@@ -228,7 +228,7 @@ export default function MaintenanceCreate({ machines, sections = [], activeSecti
                                                file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0
                                                file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700
                                                hover:file:bg-brand-100 file:cursor-pointer file:transition-colors" />
-                                <p className="text-[11px] text-surface-400 mt-1">JPG / PNG / WebP. Max 4 MB each.</p>
+                                <p className="text-caption text-surface-400 mt-1">JPG / PNG / WebP. Max 4 MB each.</p>
                                 {previews.length > 0 && (
                                     <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
                                         {previews.map((url, i) => (
@@ -237,7 +237,7 @@ export default function MaintenanceCreate({ machines, sections = [], activeSecti
                                                     className="w-full h-20 object-cover rounded-lg border border-surface-200" />
                                                 <button type="button"
                                                     onClick={() => removePhoto(i)}
-                                                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity">
+                                                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-2xs flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity">
                                                     <i className="fi fi-rr-cross-small leading-none" />
                                                 </button>
                                             </div>

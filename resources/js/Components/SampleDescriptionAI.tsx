@@ -141,7 +141,7 @@ export default function SampleDescriptionAI({
     return (
         <div className="space-y-1.5">
             <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider mr-1">
+                <span className="text-2xs font-bold text-indigo-600 uppercase tracking-wider mr-1">
                     ✨ Oli
                 </span>
                 <button
@@ -149,10 +149,10 @@ export default function SampleDescriptionAI({
                     onClick={runSuggest}
                     disabled={loading !== null || !hasAny}
                     title={hasAny ? 'Ask Oli to describe the attached images' : noImageMsg}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     {loading === 'suggest' ? (
-                        <><i className="fi fi-rr-spinner animate-spin text-[9px] leading-none" />Analysing {supportedDrawings.length > 0 && supportedSamplePhotos.length > 0 ? 'images' : supportedDrawings.length > 0 ? 'drawing' : 'photo'}...</>
+                        <><i className="fi fi-rr-spinner animate-spin text-2xs leading-none" />Analysing {supportedDrawings.length > 0 && supportedSamplePhotos.length > 0 ? 'images' : supportedDrawings.length > 0 ? 'drawing' : 'photo'}...</>
                     ) : (
                         <>
                             ✨ {labelSuggest ?? (
@@ -168,10 +168,10 @@ export default function SampleDescriptionAI({
                     onClick={runPolish}
                     disabled={loading !== null || !hasAny || !currentText.trim()}
                     title={!hasAny ? noImageMsg : !currentText.trim() ? 'Write something first' : 'Polish your description using the attached images'}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     {loading === 'polish' ? (
-                        <><i className="fi fi-rr-spinner animate-spin text-[9px] leading-none" />Polishing...</>
+                        <><i className="fi fi-rr-spinner animate-spin text-2xs leading-none" />Polishing...</>
                     ) : (
                         <>💎 Polish</>
                     )}
@@ -181,7 +181,7 @@ export default function SampleDescriptionAI({
             <AnimatePresence>
                 {error && (
                     <motion.div
-                        className="px-2 py-1 rounded-md bg-red-50 border border-red-200 text-[11px] text-red-700"
+                        className="px-2 py-1 rounded-md bg-red-50 border border-red-200 text-caption text-red-700"
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     >
                         ⚠️ {error}
@@ -190,7 +190,7 @@ export default function SampleDescriptionAI({
             </AnimatePresence>
 
             {skippedFiles.length > 0 && (
-                <div className="px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-[10px] text-amber-800">
+                <div className="px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-2xs text-amber-800">
                     ℹ️ Skipped {skippedFiles.length === 1 ? 'file' : `${skippedFiles.length} files`} ({skippedFiles.slice(0, 2).join(', ')}{skippedFiles.length > 2 ? '…' : ''}) — CAD / non-image formats can't be AI-analysed.
                 </div>
             )}
@@ -202,10 +202,10 @@ export default function SampleDescriptionAI({
                         initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     >
                         <div className="flex items-center justify-between">
-                            <div className="text-[10px] font-bold text-surface-500 uppercase tracking-wider flex items-center gap-1">
+                            <div className="text-2xs font-bold text-surface-500 uppercase tracking-wider flex items-center gap-1">
                                 ✨ <span>Oli's Suggestions (from photo)</span>
                             </div>
-                            <button type="button" onClick={() => setSuggestions([])} className="text-[10px] text-surface-400 hover:text-surface-700">
+                            <button type="button" onClick={() => setSuggestions([])} className="text-2xs text-surface-400 hover:text-surface-700">
                                 Dismiss
                             </button>
                         </div>
@@ -217,16 +217,16 @@ export default function SampleDescriptionAI({
                                 className="group w-full text-left p-2 rounded-lg border-2 bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100 transition-all"
                             >
                                 <div className="flex items-start gap-2">
-                                    <span className="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded bg-white/90 text-[10px] font-bold mt-0.5">
+                                    <span className="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded bg-white/90 text-2xs font-bold mt-0.5">
                                         {i + 1}
                                     </span>
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-[9px] font-bold uppercase tracking-wider text-amber-600 mb-0.5">
+                                        <div className="text-2xs font-bold uppercase tracking-wider text-amber-600 mb-0.5">
                                             {s.label}
                                         </div>
                                         <div className="text-xs leading-relaxed">{s.text}</div>
                                     </div>
-                                    <span className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-bold">Use →</span>
+                                    <span className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-2xs font-bold">Use →</span>
                                 </div>
                             </button>
                         ))}
@@ -241,10 +241,10 @@ export default function SampleDescriptionAI({
                         initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     >
                         <div className="flex items-center justify-between mb-1">
-                            <div className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
+                            <div className="text-2xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
                                 💎 <span>Polished version</span>
                             </div>
-                            <button type="button" onClick={() => setPolished(null)} className="text-[10px] text-surface-400 hover:text-surface-700">
+                            <button type="button" onClick={() => setPolished(null)} className="text-2xs text-surface-400 hover:text-surface-700">
                                 Dismiss
                             </button>
                         </div>
@@ -252,7 +252,7 @@ export default function SampleDescriptionAI({
                         <button
                             type="button"
                             onClick={() => { onApplyText(polished); setPolished(null); }}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
                         >
                             ✓ Replace my text
                         </button>

@@ -143,7 +143,7 @@ export default function SystemReset({ counts }: Props) {
                                                 {total} {total === 1 ? 'row' : 'rows'}
                                             </span>
                                         </div>
-                                        <div className="text-[10px] text-surface-400 font-mono">
+                                        <div className="text-2xs text-surface-400 font-mono">
                                             {g.tables.filter(t => counts[t] !== null).join(', ')}
                                         </div>
                                     </div>

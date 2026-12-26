@@ -60,7 +60,7 @@ export default function PcdReview({ job, documents }: any) {
                             <div className="card-body p-0 overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                        <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                             <th className="text-left px-4 py-2 w-10">#</th>
                                             <th className="text-left px-3 py-2">Description</th>
                                             <th className="text-right px-3 py-2 w-24">Qty</th>
@@ -74,10 +74,10 @@ export default function PcdReview({ job, documents }: any) {
                                                 <td className="px-3 py-2.5">
                                                     <span className="text-surface-900">{item.description ?? '—'}</span>
                                                     {item.part_no && (
-                                                        <span className="ml-1.5 text-[10px] font-mono text-surface-400">{item.part_no}</span>
+                                                        <span className="ml-1.5 text-2xs font-mono text-surface-400">{item.part_no}</span>
                                                     )}
                                                     {item.ied_note && (
-                                                        <p className="mt-1 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                                                        <p className="mt-1 text-caption text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
                                                             <strong>IED:</strong> {item.ied_note}
                                                         </p>
                                                     )}

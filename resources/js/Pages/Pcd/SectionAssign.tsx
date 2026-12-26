@@ -142,7 +142,7 @@ function SortableSectionRow({
             </td>
             <td className="border border-surface-300 px-3 py-3 align-middle">
                 <div className="font-semibold text-surface-900 text-sm">{row.section.name}</div>
-                <div className="text-[11px] text-surface-400 mt-0.5">
+                <div className="text-caption text-surface-400 mt-0.5">
                     <span className="font-mono">{row.section.code}</span>
                     {row.section.name_bn && <> · <span>{row.section.name_bn}</span></>}
                 </div>
@@ -159,7 +159,7 @@ function SortableSectionRow({
                         placeholder="0"
                         className="w-full text-sm text-center font-semibold text-surface-900 bg-transparent border border-transparent focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-100 rounded pl-1.5 pr-5 py-1"
                     />
-                    <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] text-surface-400 pointer-events-none">%</span>
+                    <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-caption text-surface-400 pointer-events-none">%</span>
                 </div>
             </td>
             <td className="border border-surface-300 px-2 py-1.5 align-top w-28">
@@ -347,7 +347,7 @@ export default function SectionAssign({
                     {/* Top metadata row — mirrors the paper form's job# / date split */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-surface-200">
                         <div className="px-6 py-3 border-r border-surface-200">
-                            <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mb-1">Job Number <span className="text-rose-500">*</span></div>
+                            <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mb-1">Job Number <span className="text-rose-500">*</span></div>
                             <input
                                 type="text"
                                 value={data.job_number}
@@ -357,16 +357,16 @@ export default function SectionAssign({
                                 className="w-full text-xl font-bold font-mono text-surface-900 bg-transparent border-b-2 border-dashed border-surface-300 focus:border-brand-500 focus:outline-none py-1 -mb-0.5"
                             />
                             {!work_order.job_number && work_order.suggested_job_number && data.job_number === String(work_order.suggested_job_number) && (
-                                <p className="text-[10px] text-surface-400 mt-1">
-                                    <i className="fi fi-rr-magic-wand text-[9px] leading-none mr-0.5" />
+                                <p className="text-2xs text-surface-400 mt-1">
+                                    <i className="fi fi-rr-magic-wand text-2xs leading-none mr-0.5" />
                                     Auto-suggested — edit if your sequence differs.
                                 </p>
                             )}
                             {(errors as any).job_number && <p className="form-error">{(errors as any).job_number}</p>}
-                            <div className="text-[11px] text-surface-500 mt-1 font-mono">{work_order.wo_number}</div>
+                            <div className="text-caption text-surface-500 mt-1 font-mono">{work_order.wo_number}</div>
                         </div>
                         <div className="px-6 py-3 sm:text-right">
-                            <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">Date</div>
+                            <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold">Date</div>
                             <input
                                 type="date"
                                 value={data.wo_date}
@@ -377,7 +377,7 @@ export default function SectionAssign({
                             />
                             {(errors as any).wo_date && <p className="form-error">{(errors as any).wo_date}</p>}
                             <div className="mt-2 flex items-center gap-2 sm:justify-end">
-                                <span className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">Delivery</span>
+                                <span className="text-caption uppercase tracking-wider text-surface-500 font-semibold">Delivery</span>
                                 <input
                                     type="date"
                                     value={data.due_date}
@@ -392,7 +392,7 @@ export default function SectionAssign({
                     {/* Section / Customer / Status row */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-surface-200">
                         <div className="px-6 py-3 border-r border-surface-200">
-                            <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mb-1">Department</div>
+                            <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mb-1">Department</div>
                             <input
                                 type="text"
                                 value={data.department}
@@ -403,14 +403,14 @@ export default function SectionAssign({
                             {(errors as any).department && <p className="form-error">{(errors as any).department}</p>}
                         </div>
                         <div className="px-6 py-3 border-r border-surface-200">
-                            <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">Party Name</div>
+                            <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold">Party Name</div>
                             <div className="text-sm font-semibold text-surface-900 mt-0.5">{work_order.customer ?? '—'}</div>
                             {work_order.customer_po_no && (
-                                <div className="text-[11px] text-surface-500 font-mono mt-0.5">PO: {work_order.customer_po_no}</div>
+                                <div className="text-caption text-surface-500 font-mono mt-0.5">PO: {work_order.customer_po_no}</div>
                             )}
                         </div>
                         <div className="px-6 py-3">
-                            <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold">Status</div>
+                            <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold">Status</div>
                             <span className="badge badge-blue capitalize mt-1 inline-flex">
                                 {work_order.status === 'released_to_shops' ? 'Released from PCD to shop' : work_order.status?.replace(/_/g, ' ')}
                             </span>
@@ -419,7 +419,7 @@ export default function SectionAssign({
 
                     {/* Job Items table — কার্যের বিশদ বিবরণ */}
                     <div className="px-6 py-4">
-                        <div className="text-[11px] uppercase tracking-wider text-surface-500 font-semibold mb-2">
+                        <div className="text-caption uppercase tracking-wider text-surface-500 font-semibold mb-2">
                             Items
                         </div>
                         <table className="w-full text-sm border-collapse border border-surface-300">
@@ -628,7 +628,7 @@ export default function SectionAssign({
                                     <div className="text-center">
                                         <div className="h-12" />
                                         <div className="border-t border-surface-400 pt-2 text-xs font-semibold text-surface-700">Prepared by</div>
-                                        <div className="text-[11px] text-surface-700 mt-1 font-medium">{work_order.prepared_by}</div>
+                                        <div className="text-caption text-surface-700 mt-1 font-medium">{work_order.prepared_by}</div>
                                     </div>
                                     <div className="text-center">
                                         <div className="h-12" />
@@ -686,7 +686,7 @@ export default function SectionAssign({
                                                             <span className="text-sm font-semibold text-surface-900 truncate">
                                                                 {section.name}
                                                             </span>
-                                                            <span className="font-mono text-[10px] text-surface-400">
+                                                            <span className="font-mono text-2xs text-surface-400">
                                                                 {section.code}
                                                             </span>
                                                         </div>

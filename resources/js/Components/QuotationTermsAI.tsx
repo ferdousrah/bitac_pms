@@ -88,16 +88,16 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
                     type="button"
                     onClick={runSuggest}
                     disabled={loading !== null}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-caption font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                     {loading === 'suggest' ? (
                         <>
-                            <i className="fi fi-rr-spinner animate-spin text-[10px] leading-none" />
+                            <i className="fi fi-rr-spinner animate-spin text-2xs leading-none" />
                             Thinking...
                         </>
                     ) : (
                         <>
-                            <span className="text-[11px]">✨</span>
+                            <span className="text-caption">✨</span>
                             Suggest Terms with Oli
                         </>
                     )}
@@ -107,16 +107,16 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
                     onClick={runPolish}
                     disabled={loading !== null || !currentText.trim()}
                     title={!currentText.trim() ? 'Write some terms first' : 'Polish your terms'}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-caption font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     {loading === 'polish' ? (
                         <>
-                            <i className="fi fi-rr-spinner animate-spin text-[10px] leading-none" />
+                            <i className="fi fi-rr-spinner animate-spin text-2xs leading-none" />
                             Polishing...
                         </>
                     ) : (
                         <>
-                            <span className="text-[11px]">💎</span>
+                            <span className="text-caption">💎</span>
                             Polish writing
                         </>
                     )}
@@ -126,7 +126,7 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
             <AnimatePresence>
                 {error && (
                     <motion.div
-                        className="px-2.5 py-1.5 rounded-md bg-red-50 border border-red-200 text-[11px] text-red-700"
+                        className="px-2.5 py-1.5 rounded-md bg-red-50 border border-red-200 text-caption text-red-700"
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     >
                         ⚠️ {error}
@@ -141,14 +141,14 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
                         initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }}
                     >
                         <div className="flex items-center justify-between">
-                            <div className="text-[10px] font-bold text-surface-500 uppercase tracking-wider flex items-center gap-1">
+                            <div className="text-2xs font-bold text-surface-500 uppercase tracking-wider flex items-center gap-1">
                                 <span>✨</span>
                                 <span>Oli's Suggestions</span>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setSuggestions([])}
-                                className="text-[10px] text-surface-400 hover:text-surface-700"
+                                className="text-2xs text-surface-400 hover:text-surface-700"
                             >
                                 Dismiss
                             </button>
@@ -162,17 +162,17 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
                             >
                                 <div className="flex items-start gap-2">
                                     <div className="shrink-0 mt-0.5">
-                                        <span className="inline-flex items-center justify-center w-5 h-5 rounded bg-white/90 text-[10px] font-bold">
+                                        <span className="inline-flex items-center justify-center w-5 h-5 rounded bg-white/90 text-2xs font-bold">
                                             {i + 1}
                                         </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-[9px] font-bold uppercase tracking-wider text-purple-600 mb-0.5">
+                                        <div className="text-2xs font-bold uppercase tracking-wider text-purple-600 mb-0.5">
                                             {s.label}
                                         </div>
                                         <div className="text-xs leading-relaxed whitespace-pre-wrap">{s.text}</div>
                                     </div>
-                                    <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-bold">
+                                    <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-2xs font-bold">
                                         Use →
                                     </div>
                                 </div>
@@ -189,14 +189,14 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
                         initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }}
                     >
                         <div className="flex items-center justify-between mb-1">
-                            <div className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
+                            <div className="text-2xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
                                 <span>💎</span>
                                 <span>Polished version</span>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setPolished(null)}
-                                className="text-[10px] text-surface-400 hover:text-surface-700"
+                                className="text-2xs text-surface-400 hover:text-surface-700"
                             >
                                 Dismiss
                             </button>
@@ -206,7 +206,7 @@ export default function QuotationTermsAI({ currentText, onApplyText, context }: 
                             <button
                                 type="button"
                                 onClick={applyPolished}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-caption font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
                             >
                                 ✓ Replace my terms
                             </button>

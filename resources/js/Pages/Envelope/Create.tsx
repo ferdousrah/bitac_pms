@@ -49,7 +49,7 @@ export default function EnvelopeCreate({ sizes = [], sender, prefill = null }: a
                     </p>
                     {prefill?.source && (
                         <p className="mt-2 text-xs font-semibold text-brand-600">
-                            <i className="fi fi-rr-link-alt text-[10px] leading-none" /> Filled from — {prefill.source}
+                            <i className="fi fi-rr-link-alt text-2xs leading-none" /> Filled from — {prefill.source}
                         </p>
                     )}
                 </div>
@@ -115,7 +115,7 @@ export default function EnvelopeCreate({ sizes = [], sender, prefill = null }: a
                                             onChange={() => setSize(s.key)} className="shrink-0" />
                                         <span className="min-w-0 flex-1">
                                             <span className="block text-sm font-semibold text-surface-900">{s.label}</span>
-                                            <span className="block text-[11px] text-surface-400">{s.mm}</span>
+                                            <span className="block text-caption text-surface-400">{s.mm}</span>
                                         </span>
                                         <span className="shrink-0 border border-surface-300 rounded bg-white"
                                             style={{ width: 34, height: Math.max(12, Math.round(34 / (s.ratio || 1))) }} />
@@ -137,7 +137,7 @@ export default function EnvelopeCreate({ sizes = [], sender, prefill = null }: a
                                     className={`btn-outline w-full justify-center ${ready ? '' : 'pointer-events-none opacity-40'}`}>
                                     <i className="fi fi-rr-download text-xs leading-none" /> Download
                                 </a>
-                                {!ready && <p className="text-[11px] text-center text-surface-400">Type the recipient first.</p>}
+                                {!ready && <p className="text-caption text-center text-surface-400">Type the recipient first.</p>}
                             </div>
                         </div>
                     </div>

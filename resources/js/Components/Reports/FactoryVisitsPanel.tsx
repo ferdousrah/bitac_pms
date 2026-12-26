@@ -59,7 +59,7 @@ export default function FactoryVisitsPanel({ kind, data, canManage, stakeholders
                     <div className="card-body p-0">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                     <th className="text-left px-4 py-2">Month</th>
                                     <th className="text-right px-3 py-2">{visited ? 'Visits' : 'Planned'}</th>
                                     <th className="text-right px-4 py-2">Factories</th>
@@ -106,7 +106,7 @@ export default function FactoryVisitsPanel({ kind, data, canManage, stakeholders
                     <div className="card-body p-0 overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                     <th className="text-right px-3 py-2 w-10">Sl</th>
                                     <th className="text-left px-3 py-2">{visited ? 'Name of Factory' : 'Name of Factory to be Visited'}</th>
                                     <th className="text-left px-3 py-2">Visitors</th>
@@ -131,9 +131,9 @@ export default function FactoryVisitsPanel({ kind, data, canManage, stakeholders
                                                 {visited && <td className="px-3 py-2.5 text-surface-700 whitespace-pre-line">{v.visit_work ?? '—'}</td>}
                                                 <td className="px-3 py-2.5 text-xs whitespace-nowrap">
                                                     <span className={v.overdue ? 'text-rose-600 font-semibold' : 'text-surface-600'}>{fmt(v.date)}</span>
-                                                    {v.overdue && <span className="block text-[10px] text-rose-600">date passed</span>}
+                                                    {v.overdue && <span className="block text-2xs text-rose-600">date passed</span>}
                                                     {visited && v.planned_date && v.planned_date !== v.visited_on && (
-                                                        <span className="block text-[10px] text-surface-400">planned {fmt(v.planned_date)}</span>
+                                                        <span className="block text-2xs text-surface-400">planned {fmt(v.planned_date)}</span>
                                                     )}
                                                 </td>
                                                 <td className="px-3 py-2.5 text-xs text-surface-600 whitespace-pre-line">{v.remarks ?? '—'}</td>
@@ -142,14 +142,14 @@ export default function FactoryVisitsPanel({ kind, data, canManage, stakeholders
                                                         {!visited && (
                                                             <button onClick={() => setMode({ type: 'mark', visit: v })}
                                                                     className="btn-ghost btn-xs text-emerald-700 hover:bg-emerald-50" title="Mark as visited">
-                                                                <i className="fi fi-rr-check text-[11px] leading-none" />
+                                                                <i className="fi fi-rr-check text-caption leading-none" />
                                                             </button>
                                                         )}
                                                         <button onClick={() => setMode({ type: 'edit', visit: v })} className="btn-ghost btn-xs" title="Edit">
-                                                            <i className="fi fi-rr-edit text-[11px] leading-none" />
+                                                            <i className="fi fi-rr-edit text-caption leading-none" />
                                                         </button>
                                                         <button onClick={() => remove(v)} className="btn-ghost btn-xs text-rose-600 hover:bg-rose-50" title="Remove">
-                                                            <i className="fi fi-rr-trash text-[11px] leading-none" />
+                                                            <i className="fi fi-rr-trash text-caption leading-none" />
                                                         </button>
                                                     </td>
                                                 )}
@@ -172,7 +172,7 @@ function MonthRows({ label, count, cols, children }: { label: string; count: num
     return (
         <>
             <tr className="bg-surface-50 border-b border-surface-100">
-                <td colSpan={cols} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-surface-600">
+                <td colSpan={cols} className="px-3 py-1.5 text-caption font-bold uppercase tracking-wider text-surface-600">
                     {label} <span className="text-surface-400 font-semibold normal-case tracking-normal">· {count}</span>
                 </td>
             </tr>
@@ -184,9 +184,9 @@ function MonthRows({ label, count, cols, children }: { label: string; count: num
 function Tile({ label, value, note, warn = false }: { label: string; value: number; note?: string; warn?: boolean }) {
     return (
         <div className="card"><div className="card-body">
-            <p className="text-[10px] uppercase tracking-wider text-surface-400 font-bold">{label}</p>
+            <p className="text-2xs uppercase tracking-wider text-surface-400 font-bold">{label}</p>
             <p className={`text-xl font-bold mt-1 ${warn ? 'text-rose-600' : 'text-surface-900'}`}>{value}</p>
-            {note && <p className="text-[11px] text-surface-400 mt-1">{note}</p>}
+            {note && <p className="text-caption text-surface-400 mt-1">{note}</p>}
         </div></div>
     );
 }

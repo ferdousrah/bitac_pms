@@ -74,16 +74,16 @@ export default function PaymentRows({
                         <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-mono text-xs font-bold text-surface-900">{p.payment_no}</span>
-                                <span className={`text-[10px] px-1.5 py-0.5 rounded border font-bold ${kindTone[p.kind] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
+                                <span className={`text-2xs px-1.5 py-0.5 rounded border font-bold ${kindTone[p.kind] ?? 'bg-surface-100 text-surface-600 border-surface-200'}`}>
                                     {p.kind_label}
                                 </span>
                                 {showInvoice && p.invoice && (
-                                    <a href={`/invoices/${p.invoice_id}`} className="text-[11px] text-brand-600 hover:underline font-semibold">
+                                    <a href={`/invoices/${p.invoice_id}`} className="text-caption text-brand-600 hover:underline font-semibold">
                                         {p.invoice}
                                     </a>
                                 )}
                             </div>
-                            <p className="text-[11px] text-surface-500 mt-0.5">
+                            <p className="text-caption text-surface-500 mt-0.5">
                                 {p.paid_on ?? '—'}
                                 {p.method_label ? ` · ${p.method_label}` : ''}
                                 {p.reference ? ` · ${p.reference}` : ''}
@@ -93,12 +93,12 @@ export default function PaymentRows({
                         </div>
                         <div className="text-right shrink-0">
                             <p className="tabular-nums font-bold text-surface-900 text-sm">{money(p.gross)}</p>
-                            <p className="text-[11px] text-surface-500">
+                            <p className="text-caption text-surface-500">
                                 {p.is_cash ? `cash ${money(p.net)}` : 'no cash — advance spent'}
                             </p>
                             {canDelete && (
                                 <button type="button" onClick={() => remove(p)}
-                                    className="mt-1 text-[11px] text-red-500 hover:text-red-600 font-semibold">
+                                    className="mt-1 text-caption text-red-500 hover:text-red-600 font-semibold">
                                     Remove
                                 </button>
                             )}
@@ -108,7 +108,7 @@ export default function PaymentRows({
                     {p.deductions.length > 0 && (
                         <div className="mt-2 ml-0 rounded-lg bg-surface-50 border border-surface-100 divide-y divide-surface-100">
                             {p.deductions.map((d) => (
-                                <div key={d.id} className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                                <div key={d.id} className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-caption">
                                     <span className="min-w-0 truncate">
                                         <span className="font-semibold text-surface-700">{d.type ?? '—'}</span>
                                         {d.is_recoverable && (
@@ -123,7 +123,7 @@ export default function PaymentRows({
                                     <span className="tabular-nums text-surface-600 shrink-0">− {money(d.amount)}</span>
                                 </div>
                             ))}
-                            <div className="px-2.5 py-1.5 flex items-center justify-between text-[11px] font-bold">
+                            <div className="px-2.5 py-1.5 flex items-center justify-between text-caption font-bold">
                                 <span className="text-surface-600">Settles on the bill</span>
                                 <span className="tabular-nums text-surface-900">{money(p.settled)}</span>
                             </div>
@@ -134,15 +134,15 @@ export default function PaymentRows({
                         <div className="mt-2 flex flex-wrap gap-1.5">
                             {p.files.map((f) => (
                                 <a key={f.id} href={f.url} target="_blank" rel="noreferrer"
-                                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-surface-200 bg-white text-[11px] font-semibold text-surface-700 hover:bg-surface-50">
-                                    <i className={`fi ${f.is_image ? 'fi-rr-picture' : 'fi-rr-file-pdf'} text-[10px] leading-none`} />
+                                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-surface-200 bg-white text-caption font-semibold text-surface-700 hover:bg-surface-50">
+                                    <i className={`fi ${f.is_image ? 'fi-rr-picture' : 'fi-rr-file-pdf'} text-2xs leading-none`} />
                                     {f.label || f.name || 'Attachment'}
                                 </a>
                             ))}
                         </div>
                     )}
 
-                    {p.notes && <p className="mt-1.5 text-[11px] text-surface-500 italic">{p.notes}</p>}
+                    {p.notes && <p className="mt-1.5 text-caption text-surface-500 italic">{p.notes}</p>}
                 </div>
             ))}
         </div>

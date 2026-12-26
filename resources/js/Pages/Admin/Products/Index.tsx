@@ -59,10 +59,10 @@ export default function ProductsIndex({ products, filters }: any) {
                                         <td className="text-right">
                                             <div className="flex items-center justify-end gap-2">
                                                 <Link href={`/admin/products/${p.id}/edit`} className="btn-ghost btn-xs">
-                                                    <i className="fi fi-rr-pencil text-[11px] leading-none" /> Edit
+                                                    <i className="fi fi-rr-pencil text-caption leading-none" /> Edit
                                                 </Link>
                                                 <button onClick={() => remove(p.id, p.name)} className="btn-ghost btn-xs text-red-600 hover:text-red-700">
-                                                    <i className="fi fi-rr-trash text-[11px] leading-none" /> Delete
+                                                    <i className="fi fi-rr-trash text-caption leading-none" /> Delete
                                                 </button>
                                             </div>
                                         </td>

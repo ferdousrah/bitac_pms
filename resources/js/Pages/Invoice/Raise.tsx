@@ -129,7 +129,7 @@ export default function InvoiceRaise({ job, standing, challans, selected, bills 
 export function Tile({ label, value, tone }: { label: string; value: string; tone?: 'amber' }) {
     return (
         <div className={`rounded-xl border px-3 py-2 ${tone === 'amber' ? 'border-amber-200 bg-amber-50' : 'border-surface-200'}`}>
-            <div className="text-[10px] uppercase tracking-wide text-surface-500 font-semibold">{label}</div>
+            <div className="text-2xs uppercase tracking-wide text-surface-500 font-semibold">{label}</div>
             <div className={`text-sm font-bold tabular-nums ${tone === 'amber' ? 'text-amber-800' : 'text-surface-900'}`}>{value}</div>
         </div>
     );

@@ -134,7 +134,7 @@ function ProgressCell({ pct }: { pct: number | null | undefined }) {
             <div className="flex-1 h-1.5 rounded-full bg-surface-100 overflow-hidden">
                 <div className={`h-full ${barColor} transition-all`} style={{ width: `${v}%` }} />
             </div>
-            <span className="text-[11px] font-semibold tabular-nums text-surface-700 w-9 text-right">{v}%</span>
+            <span className="text-caption font-semibold tabular-nums text-surface-700 w-9 text-right">{v}%</span>
         </div>
     );
 }
@@ -523,9 +523,9 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                         {stages.map((st: any, i: number) => (
                             <Link key={st.key} href={st.href}
                                 className={`relative rounded-xl border px-3.5 py-3 transition-transform hover:-translate-y-0.5 ${STAGE_TONE[st.color] ?? STAGE_TONE.blue}`}>
-                                <div className="text-[10px] font-bold uppercase tracking-wider opacity-80">{i + 1}. {st.label}</div>
+                                <div className="text-2xs font-bold uppercase tracking-wider opacity-80">{i + 1}. {st.label}</div>
                                 <div className="text-2xl font-bold tabular-nums mt-1 text-surface-900">{st.count}</div>
-                                <div className="text-[11px] opacity-80">{st.unit ?? (st.count === 1 ? 'job' : 'jobs')}</div>
+                                <div className="text-caption opacity-80">{st.unit ?? (st.count === 1 ? 'job' : 'jobs')}</div>
                             </Link>
                         ))}
                     </div>
@@ -552,9 +552,9 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                     { label: 'Net receivable', value: fmtTk(money.net_receivable), sub: `due ${fmtTk(money.receivable_due)} − advance ${fmtTk(money.advance_in_hand)} · ${fmtTk(money.overdue)} overdue`, href: '/receivables' },
                                 ].map((m) => (
                                     <Link key={m.label} href={m.href} className="rounded-xl border border-surface-200 px-3.5 py-3 hover:border-brand-300 transition-colors">
-                                        <div className="text-[10px] font-bold uppercase tracking-wider text-surface-500">{m.label}</div>
+                                        <div className="text-2xs font-bold uppercase tracking-wider text-surface-500">{m.label}</div>
                                         <div className="text-lg font-bold tabular-nums text-surface-900 mt-1">{m.value}</div>
-                                        <div className="text-[11px] text-surface-400 mt-0.5">{m.sub}</div>
+                                        <div className="text-caption text-surface-400 mt-0.5">{m.sub}</div>
                                     </Link>
                                 ))}
                             </div>
@@ -576,13 +576,13 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <button onClick={() => toggleSeries('Created')}
-                                        className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${
+                                        className={`text-2xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${
                                             hiddenSeries['Created']
                                                 ? 'bg-slate-50 border-slate-200 text-slate-400 line-through'
                                                 : 'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
                                         }`}>● Created</button>
                                     <button onClick={() => toggleSeries('Delivered')}
-                                        className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${
+                                        className={`text-2xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${
                                             hiddenSeries['Delivered']
                                                 ? 'bg-slate-50 border-slate-200 text-slate-400 line-through'
                                                 : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
@@ -649,14 +649,14 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                         {activePieIdx >= 0 ? (
                                             <>
-                                                <div className="text-[9px] uppercase tracking-wider text-surface-400 font-bold mb-0.5">
+                                                <div className="text-2xs uppercase tracking-wider text-surface-400 font-bold mb-0.5">
                                                     {charts.pipeline[activePieIdx]?.status}
                                                 </div>
                                                 <div className="text-4xl font-bold tabular-nums leading-none"
                                                      style={{ color: PIPELINE_COLORS[charts.pipeline[activePieIdx]?.status] ?? '#0f172a' }}>
                                                     {charts.pipeline[activePieIdx]?.count}
                                                 </div>
-                                                <div className="text-[10px] text-surface-500 font-semibold mt-1 tabular-nums">
+                                                <div className="text-2xs text-surface-500 font-semibold mt-1 tabular-nums">
                                                     {pipelineTotal > 0
                                                         ? `${Math.round((charts.pipeline[activePieIdx]?.count / pipelineTotal) * 100)}% of total`
                                                         : '—'}
@@ -667,10 +667,10 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                                 <div className="text-4xl font-bold text-surface-900 tabular-nums leading-none bg-gradient-to-br from-surface-900 to-surface-700 bg-clip-text text-transparent">
                                                     {pipelineTotal}
                                                 </div>
-                                                <div className="text-[10px] uppercase tracking-[0.15em] text-surface-400 font-bold mt-1.5">
+                                                <div className="text-2xs uppercase tracking-[0.15em] text-surface-400 font-bold mt-1.5">
                                                     Total Jobs
                                                 </div>
-                                                <div className="text-[9px] text-surface-400 mt-1 italic">tap a slice</div>
+                                                <div className="text-2xs text-surface-400 mt-1 italic">tap a slice</div>
                                             </>
                                         )}
                                     </div>
@@ -693,7 +693,7 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                                     className={`w-2.5 h-2.5 rounded-full shrink-0 transition-transform ${isActive ? 'scale-125' : 'group-hover:scale-110'}`}
                                                     style={{ background: color, boxShadow: `0 0 0 2px white, 0 0 0 3px ${color}40` }}
                                                 />
-                                                <span className={`text-[11px] font-semibold w-[88px] truncate ${isActive ? 'text-surface-900' : 'text-surface-700'}`}>
+                                                <span className={`text-caption font-semibold w-[88px] truncate ${isActive ? 'text-surface-900' : 'text-surface-700'}`}>
                                                     {entry.status}
                                                 </span>
                                                 <div className="flex-1 h-1.5 bg-surface-100 rounded-full overflow-hidden">
@@ -706,10 +706,10 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                                         }}
                                                     />
                                                 </div>
-                                                <span className={`text-[11px] font-bold tabular-nums w-7 text-right shrink-0 ${isActive ? 'text-surface-900' : 'text-surface-600'}`}>
+                                                <span className={`text-caption font-bold tabular-nums w-7 text-right shrink-0 ${isActive ? 'text-surface-900' : 'text-surface-600'}`}>
                                                     {entry.count}
                                                 </span>
-                                                <span className="text-[9px] font-semibold text-surface-400 tabular-nums w-8 text-right shrink-0">
+                                                <span className="text-2xs font-semibold text-surface-400 tabular-nums w-8 text-right shrink-0">
                                                     {pct.toFixed(0)}%
                                                 </span>
                                             </button>
@@ -882,7 +882,7 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                             </div>
                         </div>
                         <Link href="/work-orders" className="btn-outline btn-xs">
-                            View all <i className="fi fi-rr-arrow-right leading-none text-[10px]" />
+                            View all <i className="fi fi-rr-arrow-right leading-none text-2xs" />
                         </Link>
                     </div>
 
@@ -904,7 +904,7 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                                 <div className="font-bold text-surface-900 text-sm group-hover:text-brand-600">
                                                     Job #{wo.job_number ?? '—'}
                                                 </div>
-                                                <div className="text-[11px] text-surface-400 font-mono mt-0.5">{wo.wo_number}</div>
+                                                <div className="text-caption text-surface-400 font-mono mt-0.5">{wo.wo_number}</div>
                                             </Link>
                                         </td>
                                         <td className="text-surface-800 font-medium">{wo.product}</td>
@@ -957,7 +957,7 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                 <div className="flex items-center justify-between mb-2">
                                     <div>
                                         <div className="font-bold text-surface-900 text-sm">Job #{wo.job_number ?? '—'}</div>
-                                        <div className="text-[10px] text-surface-400 font-mono">{wo.wo_number}</div>
+                                        <div className="text-2xs text-surface-400 font-mono">{wo.wo_number}</div>
                                     </div>
                                     <span className={`badge ${statusBadge(wo)}`}>
                                         {wo.status_label}
@@ -973,7 +973,7 @@ export default function DashboardIndex({ stats, stages = [], waiting = [], money
                                         {wo.priority}
                                     </span>
                                     <span className={`text-xs ${wo.is_overdue ? 'text-red-600 font-semibold' : 'text-surface-500'}`}>
-                                        {wo.is_overdue && <i className="fi fi-rr-clock leading-none text-[10px] mr-1" />}
+                                        {wo.is_overdue && <i className="fi fi-rr-clock leading-none text-2xs mr-1" />}
                                         {wo.due_date ?? '—'}
                                     </span>
                                 </div>

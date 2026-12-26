@@ -117,15 +117,15 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                     <i className="fi fi-rr-comments text-surface-400 text-xs leading-none" />
                     <h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">{title}</h3>
                     {comments.length > 0 && (
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 border border-blue-100 text-[10px] font-bold text-blue-700">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 border border-blue-100 text-2xs font-bold text-blue-700">
                             {comments.length}
                         </span>
                     )}
                     {!open && comments.length === 0 && (
-                        <span className="text-[11px] text-surface-400 italic">No comments yet</span>
+                        <span className="text-caption text-surface-400 italic">No comments yet</span>
                     )}
                 </div>
-                <i className={`fi fi-rr-angle-down text-[10px] leading-none text-surface-400 transition-transform ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
+                <i className={`fi fi-rr-angle-down text-2xs leading-none text-surface-400 transition-transform ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
             </button>
             {open && (<>
             {/* Thread */}
@@ -166,22 +166,22 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                                         <div className="flex items-center gap-2 flex-wrap">
                                             <span className={`text-xs font-bold ${isMine ? 'text-indigo-900' : 'text-surface-900'}`}>
                                                 {c.user?.name ?? 'Unknown'}
-                                                {isMine && <span className="ml-1 text-[10px] text-indigo-500">(you)</span>}
+                                                {isMine && <span className="ml-1 text-2xs text-indigo-500">(you)</span>}
                                             </span>
-                                            <span className="inline-flex items-center gap-1 text-[10px]">
+                                            <span className="inline-flex items-center gap-1 text-2xs">
                                                 <span className={`w-1.5 h-1.5 rounded-full ${kindCfg.dot}`} />
                                                 <span className={`${kindCfg.text} font-semibold`}>{kindCfg.label}</span>
                                             </span>
-                                            <span className="text-[10px] text-surface-400" title={c.created_at}>
+                                            <span className="text-2xs text-surface-400" title={c.created_at}>
                                                 · {c.created_at_diff}
                                             </span>
                                             {c.can_delete && (
                                                 <button
                                                     onClick={() => deleteComment(c.id)}
-                                                    className="ml-auto text-[10px] text-surface-400 hover:text-red-600 transition-colors"
+                                                    className="ml-auto text-2xs text-surface-400 hover:text-red-600 transition-colors"
                                                     title="Delete comment"
                                                 >
-                                                    <i className="fi fi-rr-trash text-[10px] leading-none" /> Delete
+                                                    <i className="fi fi-rr-trash text-2xs leading-none" /> Delete
                                                 </button>
                                             )}
                                         </div>
@@ -214,17 +214,17 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                 {/* AI Assist — only when the master AI switch is on */}
                 {aiEnabled && <>
                 <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                    <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider mr-1">
+                    <span className="text-2xs font-bold text-indigo-600 uppercase tracking-wider mr-1">
                         ✨ Oli
                     </span>
                     <button
                         type="button"
                         onClick={aiSuggest}
                         disabled={aiLoading !== null || processing}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity disabled:opacity-50"
                     >
                         {aiLoading === 'suggest' ? (
-                            <><i className="fi fi-rr-spinner animate-spin text-[9px] leading-none" />Thinking...</>
+                            <><i className="fi fi-rr-spinner animate-spin text-2xs leading-none" />Thinking...</>
                         ) : (
                             <>✨ Suggest reply</>
                         )}
@@ -234,10 +234,10 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                         onClick={aiPolish}
                         disabled={aiLoading !== null || !data.body.trim() || processing}
                         title={!data.body.trim() ? 'Write something first' : 'Polish your reply'}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         {aiLoading === 'polish' ? (
-                            <><i className="fi fi-rr-spinner animate-spin text-[9px] leading-none" />Polishing...</>
+                            <><i className="fi fi-rr-spinner animate-spin text-2xs leading-none" />Polishing...</>
                         ) : (
                             <>💎 Polish</>
                         )}
@@ -247,7 +247,7 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                 <AnimatePresence>
                     {aiError && (
                         <motion.div
-                            className="px-2 py-1 rounded-md bg-red-50 border border-red-200 text-[11px] text-red-700"
+                            className="px-2 py-1 rounded-md bg-red-50 border border-red-200 text-caption text-red-700"
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                         >
                             ⚠️ {aiError}
@@ -262,13 +262,13 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                             initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                         >
                             <div className="flex items-center justify-between">
-                                <div className="text-[10px] font-bold text-surface-500 uppercase tracking-wider flex items-center gap-1">
+                                <div className="text-2xs font-bold text-surface-500 uppercase tracking-wider flex items-center gap-1">
                                     ✨ <span>Oli's Suggestions</span>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setAiSuggestions([])}
-                                    className="text-[10px] text-surface-400 hover:text-surface-700"
+                                    className="text-2xs text-surface-400 hover:text-surface-700"
                                 >
                                     Dismiss
                                 </button>
@@ -281,16 +281,16 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                                     className="group w-full text-left p-2 rounded-lg border-2 bg-indigo-50 border-indigo-200 text-indigo-900 hover:bg-indigo-100 transition-all"
                                 >
                                     <div className="flex items-start gap-2">
-                                        <span className="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded bg-white/90 text-[10px] font-bold mt-0.5">
+                                        <span className="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded bg-white/90 text-2xs font-bold mt-0.5">
                                             {i + 1}
                                         </span>
                                         <div className="flex-1 min-w-0">
-                                            <div className="text-[9px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">
+                                            <div className="text-2xs font-bold uppercase tracking-wider text-indigo-600 mb-0.5">
                                                 {s.label}
                                             </div>
                                             <div className="text-xs leading-relaxed">{s.text}</div>
                                         </div>
-                                        <span className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-bold">
+                                        <span className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-2xs font-bold">
                                             Use →
                                         </span>
                                     </div>
@@ -307,13 +307,13 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                             initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                         >
                             <div className="flex items-center justify-between mb-1">
-                                <div className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
+                                <div className="text-2xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
                                     💎 <span>Polished version</span>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setAiPolished(null)}
-                                    className="text-[10px] text-surface-400 hover:text-surface-700"
+                                    className="text-2xs text-surface-400 hover:text-surface-700"
                                 >
                                     Dismiss
                                 </button>
@@ -324,7 +324,7 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                             <button
                                 type="button"
                                 onClick={() => { setData('body', aiPolished); setAiPolished(null); }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-caption font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
                             >
                                 ✓ Replace my text
                             </button>
@@ -335,7 +335,7 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
 
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-semibold text-surface-400 uppercase tracking-wider">Post as:</span>
+                        <span className="text-2xs font-semibold text-surface-400 uppercase tracking-wider">Post as:</span>
                         {(['comment', 'question', 'clarification'] as const).map((k) => {
                             const cfg = KIND_BADGES[k];
                             return (
@@ -343,7 +343,7 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                                     key={k}
                                     type="button"
                                     onClick={() => setData('kind', k)}
-                                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold transition-colors ${
+                                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-bold transition-colors ${
                                         data.kind === k
                                             ? `bg-white border-2 border-current ${cfg.text}`
                                             : 'bg-white border border-surface-200 text-surface-500 hover:border-surface-300'
@@ -357,7 +357,7 @@ export default function CommentThread({ entityType, entityId, comments = [], tit
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-surface-400">Ctrl+Enter to post</span>
+                        <span className="text-2xs text-surface-400">Ctrl+Enter to post</span>
                         <button
                             type="submit"
                             disabled={processing || !data.body.trim()}

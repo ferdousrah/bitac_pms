@@ -154,13 +154,13 @@ export default function GatePassForm({ rfq, direction, prefilled_items, basePath
                                     emptyText="No matching customer — use the override field below"
                                 />
                                 {data.customer_id ? (
-                                    <p className="text-[10px] text-emerald-600 mt-1 flex items-center gap-1">
-                                        <i className="fi fi-rr-check-circle leading-none text-[10px]" />
+                                    <p className="text-2xs text-emerald-600 mt-1 flex items-center gap-1">
+                                        <i className="fi fi-rr-check-circle leading-none text-2xs" />
                                         This pass will appear on the selected customer's portal.
                                     </p>
                                 ) : (
-                                    <p className="text-[10px] text-amber-600 mt-1 flex items-center gap-1">
-                                        <i className="fi fi-rr-info leading-none text-[10px]" />
+                                    <p className="text-2xs text-amber-600 mt-1 flex items-center gap-1">
+                                        <i className="fi fi-rr-info leading-none text-2xs" />
                                         Without a customer link, the pass won't surface on any customer portal — only the override name below will appear on the printed copy.
                                     </p>
                                 )}
@@ -259,14 +259,14 @@ export default function GatePassForm({ rfq, direction, prefilled_items, basePath
                             {/* Answering an In pass, the lines ARE that pass's items — nothing to add. */}
                             {!againstIn && (
                                 <button type="button" onClick={addItem} className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
-                                    <i className="fi fi-rr-plus text-[10px] leading-none" /> Add row
+                                    <i className="fi fi-rr-plus text-2xs leading-none" /> Add row
                                 </button>
                             )}
                         </div>
                         <div className="card-body p-0 overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="border-b border-surface-100 text-[10px] uppercase tracking-wider text-surface-500 font-bold">
+                                    <tr className="border-b border-surface-100 text-2xs uppercase tracking-wider text-surface-500 font-bold">
                                         <th className="text-left px-4 py-2 w-10">#</th>
                                         <th className="text-left px-3 py-2 min-w-[14rem]">Description</th>
                                         <th className="text-right px-3 py-2 w-32">Qty</th>
@@ -301,7 +301,7 @@ export default function GatePassForm({ rfq, direction, prefilled_items, basePath
                                                     required
                                                 />
                                                 {item.max_quantity != null && (
-                                                    <p className="text-[10px] text-surface-400 mt-1 text-right">
+                                                    <p className="text-2xs text-surface-400 mt-1 text-right">
                                                         {item.max_quantity} outstanding
                                                     </p>
                                                 )}

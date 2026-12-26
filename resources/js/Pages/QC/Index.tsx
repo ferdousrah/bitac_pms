@@ -64,7 +64,7 @@ export default function QCIndex({ inspections, filters }: any) {
                         </div>
                         <div>
                             <div className="text-lg font-bold text-surface-900 leading-none tabular-nums">{total}</div>
-                            <div className="text-[10px] text-surface-500 uppercase tracking-wider font-semibold">Total</div>
+                            <div className="text-2xs text-surface-500 uppercase tracking-wider font-semibold">Total</div>
                         </div>
                     </div>
                 </div>
@@ -120,19 +120,19 @@ export default function QCIndex({ inspections, filters }: any) {
                                             </td>
                                             <td>
                                                 <div className="font-bold text-surface-900">Job# {qc.job_number ?? '—'}</div>
-                                                <div className="text-[11px] text-surface-400">{qc.customer ?? ''}</div>
+                                                <div className="text-caption text-surface-400">{qc.customer ?? ''}</div>
                                             </td>
                                             <td>
                                                 {qc.item ? (
                                                     <div>
                                                         <div className="flex items-center gap-1.5">
-                                                            <span className="badge badge-amber text-[10px]">Item {qc.item.sequence}</span>
+                                                            <span className="badge badge-amber text-2xs">Item {qc.item.sequence}</span>
                                                             {qc.sheet_number && (
-                                                                <span className="text-[10px] font-mono text-surface-400">Sheet {qc.sheet_number}</span>
+                                                                <span className="text-2xs font-mono text-surface-400">Sheet {qc.sheet_number}</span>
                                                             )}
                                                         </div>
                                                         <div className="text-xs text-surface-700 mt-0.5 truncate max-w-[260px]">{qc.item.description ?? '—'}</div>
-                                                        <div className="text-[10px] text-surface-400">qty {qc.item.quantity} {qc.item.unit}</div>
+                                                        <div className="text-2xs text-surface-400">qty {qc.item.quantity} {qc.item.unit}</div>
                                                     </div>
                                                 ) : (
                                                     <span className="text-surface-300 text-xs italic">WO-wide (legacy)</span>
@@ -205,7 +205,7 @@ export default function QCIndex({ inspections, filters }: any) {
 
                                 <div className="flex items-center justify-end pt-2 border-t border-surface-50">
                                     <div className="text-right">
-                                        <div className="text-[10px] text-surface-400 uppercase">Date</div>
+                                        <div className="text-2xs text-surface-400 uppercase">Date</div>
                                         <div className="text-xs text-surface-600">{qc.inspected_at}</div>
                                     </div>
                                 </div>

@@ -223,7 +223,7 @@ export default function ApprovalActionModal({
                                 className="form-textarea w-full text-sm"
                                 disabled={submitting}
                             />
-                            <div className="flex items-center justify-between text-[10px] text-surface-400 mt-1">
+                            <div className="flex items-center justify-between text-2xs text-surface-400 mt-1">
                                 <span>
                                     {note.length > 0 && `${note.length} character${note.length === 1 ? '' : 's'}`}
                                 </span>
@@ -238,7 +238,7 @@ export default function ApprovalActionModal({
                                     <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
                                         ✨ Oli AI Assist
                                     </span>
-                                    <span className="text-[10px] text-indigo-500">— let AI help write the perfect note</span>
+                                    <span className="text-2xs text-indigo-500">— let AI help write the perfect note</span>
                                 </div>
                                 <ApprovalNoteAI
                                     action={action}

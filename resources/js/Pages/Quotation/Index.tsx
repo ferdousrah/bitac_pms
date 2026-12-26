@@ -131,7 +131,7 @@ export default function QuotationIndex({ quotations, filters, customers }: any) 
                                                         <div className="flex items-center gap-1.5 text-xs text-surface-400 max-w-[220px]">
                                                             <span className="truncate" title={q.product}>{q.product}</span>
                                                             {q.job_category && (
-                                                                <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-[9px] font-semibold uppercase tracking-wide">
+                                                                <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 text-2xs font-semibold uppercase tracking-wide">
                                                                     {q.job_category}
                                                                 </span>
                                                             )}
@@ -141,7 +141,7 @@ export default function QuotationIndex({ quotations, filters, customers }: any) 
                                                 <td>
                                                     {q.rfq_id ? (
                                                         <Link href={`/rfqs/${q.rfq_id}`} className="inline-flex items-center gap-1 text-brand-600 hover:text-brand-700 text-xs font-medium">
-                                                            <i className="fi fi-rr-link-alt text-[10px] leading-none" /> #{q.rfq_id}
+                                                            <i className="fi fi-rr-link-alt text-2xs leading-none" /> #{q.rfq_id}
                                                         </Link>
                                                     ) : <span className="text-xs text-surface-300 italic">Direct</span>}
                                                 </td>
@@ -155,13 +155,13 @@ export default function QuotationIndex({ quotations, filters, customers }: any) 
                                                 </td>
                                                 <td>
                                                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${st.badge}`}>
-                                                        <i className={`fi ${st.icon} text-[10px] leading-none`} /> {st.label}
+                                                        <i className={`fi ${st.icon} text-2xs leading-none`} /> {st.label}
                                                     </span>
                                                 </td>
                                                 <td>
                                                     <div className="text-xs">
                                                         <div className="text-surface-700 font-medium">{q.created_by}</div>
-                                                        <div className="text-[10px] text-surface-400 mt-0.5">{q.created_at}</div>
+                                                        <div className="text-2xs text-surface-400 mt-0.5">{q.created_at}</div>
                                                     </div>
                                                 </td>
                                                 <td>
@@ -222,18 +222,18 @@ export default function QuotationIndex({ quotations, filters, customers }: any) 
                                                 <div className="text-xs text-surface-400 truncate">{q.product}</div>
                                             </div>
                                         </div>
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border shrink-0 ${st.badge}`}>
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-2xs font-semibold border shrink-0 ${st.badge}`}>
                                             <i className={`fi ${st.icon} leading-none`} /> {st.label}
                                         </span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="font-mono font-bold text-lg text-surface-900">{fmt(q.total_amount)}</span>
                                         <div className="flex items-center gap-2">
-                                            <span className="badge badge-slate text-[9px]">v{q.version}</span>
-                                            {q.rfq_id && <span className="text-brand-600 text-[10px] font-medium">RFQ #{q.rfq_id}</span>}
+                                            <span className="badge badge-slate text-2xs">v{q.version}</span>
+                                            {q.rfq_id && <span className="text-brand-600 text-2xs font-medium">RFQ #{q.rfq_id}</span>}
                                         </div>
                                     </div>
-                                    <div className="flex items-center justify-between text-[10px] text-surface-400 pt-2 border-t border-surface-100">
+                                    <div className="flex items-center justify-between text-2xs text-surface-400 pt-2 border-t border-surface-100">
                                         <span>{q.created_at} · {q.created_by}</span>
                                     </div>
                                 </Link>

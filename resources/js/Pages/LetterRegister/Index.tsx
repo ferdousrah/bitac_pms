@@ -86,7 +86,7 @@ export default function LetterRegisterIndex({ desk, deskLabel, direction, title,
             <div className="space-y-5 animate-fade-in">
                 <div className="flex flex-col lg:flex-row lg:items-end gap-4 justify-between">
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-brand-600">{deskLabel} · Documents Register</div>
+                        <div className="text-caption font-bold uppercase tracking-wider text-brand-600">{deskLabel} · Documents Register</div>
                         <h1 className="text-xl font-bold text-surface-900 font-bangla leading-snug">{title.bn}</h1>
                         <p className="text-sm text-surface-500">{title.en} — {entries.total} recorded</p>
                     </div>
@@ -113,7 +113,7 @@ export default function LetterRegisterIndex({ desk, deskLabel, direction, title,
                 <div className="card">
                     <div className="card-body border-b border-surface-100 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-3">
                         <div className="relative">
-                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] leading-none text-surface-400" />
+                            <i className="fi fi-rr-search absolute left-3 top-1/2 -translate-y-1/2 text-caption leading-none text-surface-400" />
                             <input className="form-input !pl-9" value={search} placeholder="Sender, recipient, memo no., remarks…"
                                 onChange={e => setSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && go({ search })} />
                         </div>
@@ -144,7 +144,7 @@ export default function LetterRegisterIndex({ desk, deskLabel, direction, title,
                             <div className="hidden md:block overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-surface-100 text-[11px] uppercase tracking-wider text-surface-500 font-bold">
+                                        <tr className="border-b border-surface-100 text-caption uppercase tracking-wider text-surface-500 font-bold">
                                             <th className="text-right px-4 py-2.5 w-14 font-bangla normal-case text-xs">ক্রমিক নং</th>
                                             {cols.map(c => (
                                                 <th key={c.key} className="text-left px-3 py-2.5"><span className="font-bangla normal-case text-xs">{c.bn}</span></th>
@@ -231,7 +231,7 @@ export default function LetterRegisterIndex({ desk, deskLabel, direction, title,
                             <h3 className="text-sm font-bold text-surface-900">
                                 {editing === 'new' ? 'Record a letter' : 'Edit letter'} — <span className="font-bangla">{title.bn}</span>
                             </h3>
-                            <p className="text-[11px] text-surface-500 mt-0.5">{deskLabel} · production letters</p>
+                            <p className="text-caption text-surface-500 mt-0.5">{deskLabel} · production letters</p>
                         </div>
                         <div className="p-5 space-y-4">
                             {cols.map(c => (
@@ -293,8 +293,8 @@ export default function LetterRegisterIndex({ desk, deskLabel, direction, title,
 function FromLetters() {
     return (
         <div className="mt-1">
-            <span className="badge-blue text-[10px]" title="Entered when the letter was issued from IED → Letters">
-                <i className="fi fi-rr-envelope text-[9px] mr-1 leading-none" />From Letters
+            <span className="badge-blue text-2xs" title="Entered when the letter was issued from IED → Letters">
+                <i className="fi fi-rr-envelope text-2xs mr-1 leading-none" />From Letters
             </span>
         </div>
     );

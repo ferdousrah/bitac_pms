@@ -179,7 +179,7 @@ export default function PdfPopupModal({ open, pdfUrl, title = 'Document', subtit
                             </div>
                             <div className="min-w-0">
                                 <h3 className="text-sm font-bold leading-tight truncate">{title}</h3>
-                                {subtitle && <p className="text-[11px] text-white/70 mt-0.5 truncate">{subtitle}</p>}
+                                {subtitle && <p className="text-caption text-white/70 mt-0.5 truncate">{subtitle}</p>}
                             </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
@@ -192,7 +192,7 @@ export default function PdfPopupModal({ open, pdfUrl, title = 'Document', subtit
                                             <button key={p} type="button" disabled={loading}
                                                 onClick={() => setPad(p === padInfo.default ? null : p)}
                                                 aria-pressed={on}
-                                                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
+                                                className={`px-2.5 py-1 rounded-md text-caption font-bold transition-colors ${
                                                     on ? 'bg-white text-slate-900' : 'text-white/75 hover:text-white'
                                                 }`}>
                                                 {p === 'bn' ? 'বাংলা প্যাড' : 'English pad'}

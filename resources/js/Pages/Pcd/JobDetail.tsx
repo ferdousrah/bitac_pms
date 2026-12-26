@@ -402,14 +402,14 @@ export default function JobDetail({ job, checklist }: Props) {
                                             </span>
                                         )}
                                         {!job.job_number && (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase tracking-wider">
-                                                <i className="fi fi-rr-bolt text-[9px]" />
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-2xs font-bold uppercase tracking-wider">
+                                                <i className="fi fi-rr-bolt text-2xs" />
                                                 Job # not assigned
                                             </span>
                                         )}
                                         <JobTypeBadge type={job.job_type} />
                                         {job.completion?.completed ? (
-                                            <span className="badge badge-green"><i className="fi fi-rr-badge-check text-[10px]" /> Completed</span>
+                                            <span className="badge badge-green"><i className="fi fi-rr-badge-check text-2xs" /> Completed</span>
                                         ) : (
                                             <span className={`${statusBadgeClass(job.status)} capitalize`}>
                                                 {statusLabel(job.status)}
@@ -439,7 +439,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                 <i className="fi fi-rr-cross-circle text-base leading-none" />
                                 <span className="text-sm font-bold uppercase tracking-wider">Job Closed</span>
                             </div>
-                            <span className="text-[11px] text-white/80">{job.cancellation.cancelled_at}</span>
+                            <span className="text-caption text-white/80">{job.cancellation.cancelled_at}</span>
                         </div>
                         <div className="card-body space-y-3">
                             <div className="text-sm">
@@ -464,12 +464,12 @@ export default function JobDetail({ job, checklist }: Props) {
                                                 rel="noreferrer"
                                                 className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-surface-100 bg-white hover:border-brand-300 hover:bg-brand-50/30 transition-colors"
                                             >
-                                                <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold flex items-center justify-center shrink-0">
+                                                <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-700 text-2xs font-bold flex items-center justify-center shrink-0">
                                                     {(f.extension ?? 'FILE').toUpperCase()}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <div className="text-xs font-semibold text-surface-800 truncate">{f.filename}</div>
-                                                    <div className="text-[10px] text-surface-400">{f.human_size}</div>
+                                                    <div className="text-2xs text-surface-400">{f.human_size}</div>
                                                 </div>
                                                 <i className="fi fi-rr-download text-surface-400 text-sm" />
                                             </a>
@@ -537,20 +537,20 @@ export default function JobDetail({ job, checklist }: Props) {
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-start justify-between gap-3 flex-wrap">
                                                     <div className="font-semibold text-surface-900">{item.description}</div>
-                                                    <span className="badge badge-blue text-[10px] shrink-0">Qty {item.quantity} {item.unit}</span>
+                                                    <span className="badge badge-blue text-2xs shrink-0">Qty {item.quantity} {item.unit}</span>
                                                 </div>
 
                                                 {item.ied_note && (
-                                                    <div className="mt-2 inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-                                                        <i className="fi fi-rr-comment-alt text-amber-600 text-[10px] leading-none mt-0.5 shrink-0" />
+                                                    <div className="mt-2 inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-caption text-amber-900">
+                                                        <i className="fi fi-rr-comment-alt text-amber-600 text-2xs leading-none mt-0.5 shrink-0" />
                                                         <span><span className="font-semibold">IED note:</span> {item.ied_note}</span>
                                                     </div>
                                                 )}
 
                                                 {files.length > 0 ? (
                                                     <div className="mt-3">
-                                                        <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400 mb-1.5 flex items-center gap-1">
-                                                            <i className="fi fi-rr-blueprint text-[10px] leading-none" /> Drawings &amp; Samples
+                                                        <div className="text-2xs uppercase tracking-wider font-bold text-surface-400 mb-1.5 flex items-center gap-1">
+                                                            <i className="fi fi-rr-blueprint text-2xs leading-none" /> Drawings &amp; Samples
                                                         </div>
                                                         <div className="flex flex-wrap gap-2">
                                                             {files.map((f: any) => f.is_image ? (
@@ -563,7 +563,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                                                     className="group relative w-16 h-16 rounded-lg overflow-hidden border border-surface-200 hover:border-brand-400 shrink-0"
                                                                 >
                                                                     <img src={f.url} alt={f.filename} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                                                                    <span className={`absolute bottom-0 inset-x-0 text-white text-[8px] font-semibold text-center py-0.5 ${f.tag === 'Drawing' ? 'bg-blue-600/75' : 'bg-violet-600/75'}`}>{f.tag}</span>
+                                                                    <span className={`absolute bottom-0 inset-x-0 text-white text-2xs font-semibold text-center py-0.5 ${f.tag === 'Drawing' ? 'bg-blue-600/75' : 'bg-violet-600/75'}`}>{f.tag}</span>
                                                                 </a>
                                                             ) : (
                                                                 <a
@@ -574,17 +574,17 @@ export default function JobDetail({ job, checklist }: Props) {
                                                                     title={f.filename}
                                                                     className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-surface-200 hover:border-brand-400 hover:bg-brand-50/40 bg-white shrink-0"
                                                                 >
-                                                                    <span className={`w-8 h-8 rounded text-[9px] font-bold flex items-center justify-center shrink-0 ${f.tag === 'Drawing' ? 'bg-blue-50 text-blue-700' : 'bg-violet-50 text-violet-700'}`}>{f.extension || 'FILE'}</span>
+                                                                    <span className={`w-8 h-8 rounded text-2xs font-bold flex items-center justify-center shrink-0 ${f.tag === 'Drawing' ? 'bg-blue-50 text-blue-700' : 'bg-violet-50 text-violet-700'}`}>{f.extension || 'FILE'}</span>
                                                                     <span className="min-w-0">
                                                                         <span className="block text-xs font-medium text-surface-800 truncate max-w-[150px]">{f.filename}</span>
-                                                                        <span className="block text-[10px] text-surface-400">{f.tag}</span>
+                                                                        <span className="block text-2xs text-surface-400">{f.tag}</span>
                                                                     </span>
                                                                 </a>
                                                             ))}
                                                         </div>
                                                     </div>
                                                 ) : (
-                                                    <div className="mt-2 text-[11px] text-surface-300 italic">No drawings or samples from IED for this item.</div>
+                                                    <div className="mt-2 text-caption text-surface-300 italic">No drawings or samples from IED for this item.</div>
                                                 )}
                                             </div>
                                         </div>
@@ -613,7 +613,7 @@ export default function JobDetail({ job, checklist }: Props) {
                         <div className="card-body bg-gradient-to-br from-amber-50/50 via-white to-brand-50/40">
                             <div className="flex items-start justify-between gap-4">
                                 <div className="min-w-0">
-                                    <div className="text-[10px] uppercase tracking-[0.15em] font-bold text-amber-600">Production Routing</div>
+                                    <div className="text-2xs uppercase tracking-[0.15em] font-bold text-amber-600">Production Routing</div>
                                     <div className="flex items-center gap-2 mt-1">
                                         <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${routeRunning ? 'bg-amber-500 animate-pulse' : routeDoneCount >= routeTotal ? 'bg-green-500' : 'bg-surface-300'}`} />
                                         <h3 className="text-lg font-bold text-surface-900 truncate">{routeLabel}</h3>
@@ -627,7 +627,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                     </p>
                                 </div>
                                 <div className="text-right shrink-0">
-                                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Overall</div>
+                                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Overall</div>
                                     <div className="text-3xl font-extrabold text-surface-900 leading-none">{routePct}<span className="text-lg">%</span></div>
                                 </div>
                             </div>
@@ -645,7 +645,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                                 </div>
                                                 <div className="mt-2 min-w-0">
                                                     <div className="text-sm font-semibold text-surface-900 truncate">{s.section.name}</div>
-                                                    <div className="text-[9px] uppercase tracking-wider text-surface-400 truncate">{s.section.code}</div>
+                                                    <div className="text-2xs uppercase tracking-wider text-surface-400 truncate">{s.section.code}</div>
                                                     <span className={`mt-1 inline-block ${statusBadgeClass(s.status)}`}>{s.status}</span>
                                                 </div>
                                             </div>
@@ -664,26 +664,26 @@ export default function JobDetail({ job, checklist }: Props) {
                 {false && (
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                     <div className="bg-white rounded-2xl border border-surface-100 border-l-4 border-l-amber-400 p-4">
-                        <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Quantity</div>
+                        <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Quantity</div>
                         <div className="text-2xl font-extrabold text-surface-900 mt-0.5 leading-none">{job.quantity}</div>
-                        <div className="text-[11px] text-surface-400 mt-1">units ordered</div>
+                        <div className="text-caption text-surface-400 mt-1">units ordered</div>
                     </div>
                     <div className="bg-white rounded-2xl border border-surface-100 border-l-4 border-l-rose-400 p-4">
-                        <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Due Date</div>
+                        <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Due Date</div>
                         <div className="text-2xl font-extrabold text-surface-900 mt-0.5 leading-none">{dueShort}</div>
-                        <div className="text-[11px] text-surface-400 mt-1">
+                        <div className="text-caption text-surface-400 mt-1">
                             {dueYear}{dueDaysLabel}
                         </div>
                     </div>
                     <div className="bg-white rounded-2xl border border-surface-100 border-l-4 border-l-teal-400 p-4">
-                        <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Job Items</div>
+                        <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Job Items</div>
                         <div className="text-2xl font-extrabold text-surface-900 mt-0.5 leading-none">{job.rfq_items.length}</div>
-                        <div className="text-[11px] text-surface-400 mt-1">line item{job.rfq_items.length === 1 ? '' : 's'}</div>
+                        <div className="text-caption text-surface-400 mt-1">line item{job.rfq_items.length === 1 ? '' : 's'}</div>
                     </div>
                     <div className="bg-white rounded-2xl border border-surface-100 border-l-4 border-l-indigo-400 p-4">
-                        <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Customer PO</div>
+                        <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Customer PO</div>
                         <div className="text-xl font-extrabold text-surface-900 mt-0.5 leading-none truncate">{job.customer_po_no || '—'}</div>
-                        <div className="text-[11px] text-surface-400 mt-1 truncate">{job.customer}</div>
+                        <div className="text-caption text-surface-400 mt-1 truncate">{job.customer}</div>
                     </div>
                 </div>
                 )}
@@ -888,7 +888,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                         </div>
                                         <div className="min-w-0">
                                             <h3 className="text-sm font-bold text-indigo-900 leading-tight">Work Order</h3>
-                                            <p className="text-[11px] text-indigo-700/70 leading-tight mt-0.5">
+                                            <p className="text-caption text-indigo-700/70 leading-tight mt-0.5">
                                                 Routing of production shops — each shop picks up this job in sequence.
                                             </p>
                                         </div>
@@ -902,7 +902,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                             onClick={() => openPdf(`/pcd/work-orders/${job.id}/pdf`, 'Work Order', job.job_number ? `Job #${job.job_number}` : job.wo_number)}
                                             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-50 transition-colors"
                                         >
-                                            <i className="fi fi-rr-file-pdf text-[11px] leading-none" />
+                                            <i className="fi fi-rr-file-pdf text-caption leading-none" />
                                             PDF
                                         </button>
                                         {job.sections.length > 0 && (
@@ -910,7 +910,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                                 href={sectionsHref}
                                                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-50 transition-colors"
                                             >
-                                                <i className="fi fi-rr-edit text-[11px] leading-none" />
+                                                <i className="fi fi-rr-edit text-caption leading-none" />
                                                 Edit
                                             </Link>
                                         )}
@@ -985,7 +985,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                             <h3 className="text-sm font-bold text-indigo-900 leading-tight">
                                                 Operation Sheet{(job.item_operation_sheets?.length ?? 0) > 1 ? 's — per item' : ''}
                                             </h3>
-                                            <p className="text-[11px] text-indigo-700/70 leading-tight mt-0.5">
+                                            <p className="text-caption text-indigo-700/70 leading-tight mt-0.5">
                                                 Machine and operator for every step of the job.
                                             </p>
                                         </div>
@@ -1010,10 +1010,10 @@ export default function JobDetail({ job, checklist }: Props) {
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex flex-wrap items-center gap-2">
-                                                        <span className="badge badge-slate text-[10px]">Item {item.sequence}</span>
+                                                        <span className="badge badge-slate text-2xs">Item {item.sequence}</span>
                                                         <span className="text-xs text-surface-500">Qty {item.quantity} {item.unit}</span>
                                                         {sheet && (
-                                                            <span className="badge badge-green text-[10px] font-mono">
+                                                            <span className="badge badge-green text-2xs font-mono">
                                                                 Sheet {sheet.sheet_number} · {sheet.step_count} step{sheet.step_count !== 1 ? 's' : ''}
                                                             </span>
                                                         )}
@@ -1154,8 +1154,8 @@ export default function JobDetail({ job, checklist }: Props) {
 
                             const Row = ({ icon, label, children }: any) => (
                                 <div className="flex items-center justify-between gap-3 py-2.5">
-                                    <span className="flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-surface-400">
-                                        <i className={`fi ${icon} text-[11px] leading-none text-surface-300`} />
+                                    <span className="flex items-center gap-2 text-caption uppercase tracking-wider font-semibold text-surface-400">
+                                        <i className={`fi ${icon} text-caption leading-none text-surface-300`} />
                                         {label}
                                     </span>
                                     {children}
@@ -1170,7 +1170,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                         </div>
                                         <div className="min-w-0">
                                             <h3 className="text-sm font-bold text-amber-900 leading-tight">Job Details</h3>
-                                            <p className="text-[11px] text-amber-700/70 leading-tight mt-0.5">
+                                            <p className="text-caption text-amber-700/70 leading-tight mt-0.5">
                                                 What was ordered, and by when.
                                             </p>
                                         </div>
@@ -1179,21 +1179,21 @@ export default function JobDetail({ job, checklist }: Props) {
                                     <div className="p-4 space-y-3">
                                         <div className="grid grid-cols-2 gap-2.5">
                                             <div className="rounded-xl border border-surface-200 bg-surface-50/60 p-3">
-                                                <p className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Quantity</p>
+                                                <p className="text-2xs uppercase tracking-wider font-bold text-surface-400">Quantity</p>
                                                 <p className="text-xl font-extrabold text-surface-900 tabular-nums leading-tight mt-0.5">
                                                     {job.quantity}
                                                 </p>
                                             </div>
                                             <div className={`rounded-xl border p-3 ${dueTile}`}>
-                                                <p className="text-[10px] uppercase tracking-wider font-bold opacity-70">Due Date</p>
+                                                <p className="text-2xs uppercase tracking-wider font-bold opacity-70">Due Date</p>
                                                 <p className="text-sm font-extrabold leading-tight mt-0.5">{formatDate(job.due_date)}</p>
-                                                <p className="text-[10px] font-semibold opacity-80 mt-0.5">{dueNote}</p>
+                                                <p className="text-2xs font-semibold opacity-80 mt-0.5">{dueNote}</p>
                                             </div>
                                         </div>
 
                                         <div className="divide-y divide-surface-100">
                                             <Row icon="fi-rr-flag" label="Priority">
-                                                <span className={`text-[10px] px-2 py-0.5 rounded-lg border font-bold uppercase tracking-wide ${priorityTone}`}>
+                                                <span className={`text-2xs px-2 py-0.5 rounded-lg border font-bold uppercase tracking-wide ${priorityTone}`}>
                                                     {job.priority || 'normal'}
                                                 </span>
                                             </Row>
@@ -1211,8 +1211,8 @@ export default function JobDetail({ job, checklist }: Props) {
 
                                         {job.notes && (
                                             <div>
-                                                <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-surface-400 mb-1.5">
-                                                    <i className="fi fi-rr-comment-alt text-[11px] leading-none text-surface-300" />
+                                                <div className="flex items-center gap-2 text-caption uppercase tracking-wider font-semibold text-surface-400 mb-1.5">
+                                                    <i className="fi fi-rr-comment-alt text-caption leading-none text-surface-300" />
                                                     Notes
                                                 </div>
                                                 <div className="text-sm text-surface-700 whitespace-pre-wrap p-3 bg-amber-50/60 rounded-xl border border-amber-100">
@@ -1262,9 +1262,9 @@ export default function JobDetail({ job, checklist }: Props) {
                                                     <DeliveryTypeBadge type={d.type} />
                                                 </div>
                                                 {(d.lines?.length ?? 0) > 1 && (
-                                                    <div className="text-[11px] text-surface-600 truncate" title={deliveryLinesText(d.lines)}>{deliveryLinesText(d.lines)}</div>
+                                                    <div className="text-caption text-surface-600 truncate" title={deliveryLinesText(d.lines)}>{deliveryLinesText(d.lines)}</div>
                                                 )}
-                                                <div className="text-[11px] text-surface-500">
+                                                <div className="text-caption text-surface-500">
                                                     {d.quantity} pc{d.quantity !== 1 ? 's' : ''}
                                                     {d.delivered_at ? ` · delivered ${d.delivered_at}` : d.scheduled_date ? ` · due ${d.scheduled_date}` : ''}
                                                     {d.vehicle_number ? ` · ${d.vehicle_number}` : ''}
@@ -1273,10 +1273,10 @@ export default function JobDetail({ job, checklist }: Props) {
                                             <div className="flex items-center gap-1.5 shrink-0">
                                                 <span className={statusBadgeClass(d.status)}>{d.status}</span>
                                                 {d.challan_status === 'pending' && (
-                                                    <span className="ml-1 text-[10px] font-semibold text-amber-700">· awaiting XEN signature</span>
+                                                    <span className="ml-1 text-2xs font-semibold text-amber-700">· awaiting XEN signature</span>
                                                 )}
                                                 {d.challan_status === 'rejected' && (
-                                                    <span className="ml-1 text-[10px] font-semibold text-rose-700">· challan rejected</span>
+                                                    <span className="ml-1 text-2xs font-semibold text-rose-700">· challan rejected</span>
                                                 )}
                                                 <button
                                                     onClick={() => openPdf(`/pcd/deliveries/${d.id}/challan`, 'Delivery Challan', d.challan_number)}
@@ -1308,7 +1308,7 @@ export default function JobDetail({ job, checklist }: Props) {
                                             <div key={mr.id} className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-surface-200 hover:border-brand-300 hover:bg-brand-50/30 transition-all">
                                                 <div className="min-w-0">
                                                     <div className="font-semibold text-surface-900 text-sm truncate">{mr.mrn_number}</div>
-                                                    <div className="text-[11px] text-surface-500">{mr.item_count} item{mr.item_count !== 1 ? 's' : ''} · {formatDate(mr.request_date)}</div>
+                                                    <div className="text-caption text-surface-500">{mr.item_count} item{mr.item_count !== 1 ? 's' : ''} · {formatDate(mr.request_date)}</div>
                                                 </div>
                                                 <div className="flex items-center gap-1.5 shrink-0">
                                                     <span className={`badge ${mrBadge(mr.status)}`}>{mrLabel(mr.status)}</span>

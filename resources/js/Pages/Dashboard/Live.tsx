@@ -258,7 +258,7 @@ function SectionHeader({ icon, color, title, subtitle, action, t }: {
                 </div>
                 <div className="min-w-0">
                     <h2 className={`text-sm sm:text-base font-semibold leading-tight truncate ${t.sectionTitle}`}>{title}</h2>
-                    {subtitle && <div className={`hidden sm:block text-[11px] mt-0.5 truncate ${t.sectionSubtitle}`}>{subtitle}</div>}
+                    {subtitle && <div className={`hidden sm:block text-caption mt-0.5 truncate ${t.sectionSubtitle}`}>{subtitle}</div>}
                 </div>
             </div>
             {action && <div className="shrink-0">{action}</div>}
@@ -298,7 +298,7 @@ function StateDonut({ data, total, t }: { data: MachinesData['state_breakdown'];
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <div className={`text-3xl font-bold tabular-nums leading-none ${t.textStrong}`}>{total}</div>
-                <div className={`text-[10px] uppercase tracking-wider mt-1 ${t.label}`}>Machines</div>
+                <div className={`text-2xs uppercase tracking-wider mt-1 ${t.label}`}>Machines</div>
             </div>
         </div>
     );
@@ -324,7 +324,7 @@ function HealthGauge({ score, t }: { score: number; t: typeof T['night'] }) {
             </svg>
             <div className="absolute inset-x-0 bottom-1 flex flex-col items-center">
                 <div className={`text-3xl font-bold tabular-nums leading-none ${t.textStrong}`}>{score}<span className={`text-sm ${t.label}`}>/100</span></div>
-                <div className={`text-[10px] uppercase tracking-wider mt-0.5 ${t.label}`}>{label}</div>
+                <div className={`text-2xs uppercase tracking-wider mt-0.5 ${t.label}`}>{label}</div>
             </div>
         </div>
     );
@@ -340,10 +340,10 @@ function FinStat({ icon, label, value, accent, sublabel, t }: {
                         ${t.cardSection}`}>
             <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
                 <i className={`fi ${icon} text-xs sm:text-sm leading-none ${accent} transition-transform duration-300 group-hover:scale-110 shrink-0`} />
-                <span className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-wider truncate ${t.label}`}>{label}</span>
+                <span className={`text-2xs sm:text-2xs font-bold uppercase tracking-wider truncate ${t.label}`}>{label}</span>
             </div>
             <div className={`text-xl sm:text-2xl font-bold tabular-nums leading-none ${accent}`}>{value}</div>
-            {sublabel && <div className={`text-[10px] sm:text-[11px] mt-1 sm:mt-1.5 truncate ${t.labelMuted}`}>{sublabel}</div>}
+            {sublabel && <div className={`text-2xs sm:text-caption mt-1 sm:mt-1.5 truncate ${t.labelMuted}`}>{sublabel}</div>}
         </div>
     );
 }
@@ -403,7 +403,7 @@ function InstallButton({ mood, t }: { mood: Mood; t: typeof T['night'] }) {
                 whileHover="hover"
                 onClick={handleClick}
                 title="Install BITAC Live Operations app"
-                className={`group relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border text-[10px] sm:text-xs font-bold uppercase tracking-wider
+                className={`group relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border text-2xs sm:text-xs font-bold uppercase tracking-wider
                             transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95
                             ${mood === 'night'
                                 ? 'bg-brand-500/15 border-brand-500/40 text-brand-300 hover:bg-brand-500/25 hover:border-brand-400/70 hover:shadow-[0_8px_24px_-8px_rgba(255,122,15,0.6)]'
@@ -564,10 +564,10 @@ export default function LiveDashboard({
                         <div className={`hidden sm:block text-xs mt-1 ${t.meta}`}>
                             {clock.toLocaleDateString('en-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                         </div>
-                        <div className={`sm:hidden text-[10px] mt-0.5 ${t.meta}`}>
+                        <div className={`sm:hidden text-2xs mt-0.5 ${t.meta}`}>
                             {clock.toLocaleDateString('en-BD', { weekday: 'short', day: 'numeric', month: 'short' })}
                         </div>
-                        <div className={`text-[10px] sm:text-[11px] mt-1 sm:mt-1.5 flex items-center sm:justify-end gap-1.5 font-medium ${
+                        <div className={`text-2xs sm:text-caption mt-1 sm:mt-1.5 flex items-center sm:justify-end gap-1.5 font-medium ${
                             connectionLost
                                 ? (mood === 'night' ? 'text-amber-400' : 'text-amber-600') + ' animate-pulse'
                                 : (mood === 'night' ? 'text-emerald-400' : 'text-emerald-600')
@@ -596,9 +596,9 @@ export default function LiveDashboard({
                     <div className="flex items-center justify-between mb-2.5">
                         <div className="flex items-center gap-2">
                             <i className={`fi fi-rr-chart-line-up text-sm ${mood === 'night' ? 'text-brand-400' : 'text-brand-600'}`} />
-                            <h3 className={`text-[11px] font-bold uppercase tracking-[0.15em] ${t.label}`}>Production Pulse</h3>
+                            <h3 className={`text-caption font-bold uppercase tracking-[0.15em] ${t.label}`}>Production Pulse</h3>
                         </div>
-                        <span className={`text-[10px] uppercase tracking-wider ${t.labelMuted}`}>Auto · 10s</span>
+                        <span className={`text-2xs uppercase tracking-wider ${t.labelMuted}`}>Auto · 10s</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
                         {kpi_cards.map((kpi) => {
@@ -623,7 +623,7 @@ export default function LiveDashboard({
                                         )}
                                     </div>
                                     <div className={`relative text-3xl sm:text-4xl font-bold tabular-nums leading-none ${k.text} transition-transform duration-300 group-hover:scale-105 origin-left`}>{kpi.value}</div>
-                                    <div className={`relative text-[10px] sm:text-[11px] mt-1.5 font-semibold uppercase tracking-wide ${t.label} truncate`}>{kpi.label}</div>
+                                    <div className={`relative text-2xs sm:text-caption mt-1.5 font-semibold uppercase tracking-wide ${t.label} truncate`}>{kpi.label}</div>
                                 </div>
                             );
                         })}
@@ -641,7 +641,7 @@ export default function LiveDashboard({
                         title="Financial Overview"
                         subtitle="Orders, billing, collection and the sales pipeline"
                         action={
-                            <span className={`text-[10px] px-2.5 py-1 rounded-lg uppercase tracking-wider font-semibold border ${
+                            <span className={`text-2xs px-2.5 py-1 rounded-lg uppercase tracking-wider font-semibold border ${
                                 mood === 'night' ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30' : 'text-emerald-700 bg-emerald-50 border-emerald-200'
                             }`}>Month-to-Date</span>
                         }
@@ -661,13 +661,13 @@ export default function LiveDashboard({
                                           ${t.cardSection}`}>
                             <div className="flex items-center justify-between mb-4">
                                 <div>
-                                    <div className={`text-[10px] font-bold uppercase tracking-wider ${t.label}`}>Bills Raised — 7 Days</div>
+                                    <div className={`text-2xs font-bold uppercase tracking-wider ${t.label}`}>Bills Raised — 7 Days</div>
                                     <div className={`text-lg font-bold mt-0.5 ${t.textStrong}`}>
                                         {formatBDT(financial.revenue_trend.reduce((s, p) => s + p.value, 0))}
                                     </div>
                                 </div>
                                 <div className="text-right">
-                                    <div className={`text-[10px] font-bold uppercase tracking-wider ${t.label}`}>Target FY {financial.target.year}</div>
+                                    <div className={`text-2xs font-bold uppercase tracking-wider ${t.label}`}>Target FY {financial.target.year}</div>
                                     <div className={`text-lg font-bold mt-0.5 ${
                                         financial.target.percent === null
                                             ? t.labelMuted
@@ -677,7 +677,7 @@ export default function LiveDashboard({
                                                     ? (mood === 'night' ? 'text-amber-300' : 'text-amber-700')
                                                     : (mood === 'night' ? 'text-red-300' : 'text-red-700')
                                     }`}>{financial.target.percent === null ? 'Not set' : `${financial.target.percent}%`}</div>
-                                    <div className={`text-[10px] tabular-nums ${t.labelMuted}`}>{formatBDT(financial.target.achieved)} of {formatBDT(financial.target.target)}</div>
+                                    <div className={`text-2xs tabular-nums ${t.labelMuted}`}>{formatBDT(financial.target.achieved)} of {formatBDT(financial.target.target)}</div>
                                 </div>
                             </div>
                             <div className="flex items-end justify-between gap-1.5 h-28">
@@ -690,7 +690,7 @@ export default function LiveDashboard({
                                                 title={`${p.date}: ${formatBDT(p.value)}`}
                                             />
                                         </div>
-                                        <div className={`text-[9px] font-semibold uppercase ${t.labelMuted}`}>{p.day}</div>
+                                        <div className={`text-2xs font-semibold uppercase ${t.labelMuted}`}>{p.day}</div>
                                     </div>
                                 ))}
                             </div>
@@ -709,7 +709,7 @@ export default function LiveDashboard({
                         title="Machine Health & Utilization"
                         subtitle="Real-time fleet status and maintenance alerts"
                         action={
-                            <span className={`text-[10px] px-2.5 py-1 rounded-lg uppercase tracking-wider font-semibold border ${
+                            <span className={`text-2xs px-2.5 py-1 rounded-lg uppercase tracking-wider font-semibold border ${
                                 machines_data.utilization_pct >= 60
                                     ? (mood === 'night' ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30' : 'text-emerald-700 bg-emerald-50 border-emerald-200')
                                     : machines_data.utilization_pct >= 30
@@ -722,7 +722,7 @@ export default function LiveDashboard({
                         <div className={`lg:col-span-4 rounded-xl p-3 sm:p-4 border transition-all duration-300 ease-out
                                           hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 hover:border-purple-400/60
                                           ${t.cardSection}`}>
-                            <div className={`text-[10px] font-bold uppercase tracking-wider mb-3 ${t.label}`}>Fleet State</div>
+                            <div className={`text-2xs font-bold uppercase tracking-wider mb-3 ${t.label}`}>Fleet State</div>
                             <div className="flex items-center justify-center gap-4 sm:gap-6">
                                 <StateDonut data={machines_data.state_breakdown} total={machines_data.total} t={t} />
                                 <div className="space-y-1.5">
@@ -743,15 +743,15 @@ export default function LiveDashboard({
                         <div className={`lg:col-span-3 rounded-xl p-3 sm:p-4 border flex flex-col items-center transition-all duration-300 ease-out
                                           hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 hover:border-purple-400/60
                                           ${t.cardSection}`}>
-                            <div className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${t.label}`}>Avg Health Score</div>
+                            <div className={`text-2xs font-bold uppercase tracking-wider mb-2 ${t.label}`}>Avg Health Score</div>
                             <HealthGauge score={machines_data.avg_health} t={t} />
                             <div className={`grid grid-cols-2 gap-3 mt-4 w-full pt-3 border-t ${t.sectionDivider}`}>
                                 <div className="text-center">
-                                    <div className={`text-[9px] uppercase tracking-wider font-bold ${t.labelMuted}`}>Electrical Open</div>
+                                    <div className={`text-2xs uppercase tracking-wider font-bold ${t.labelMuted}`}>Electrical Open</div>
                                     <div className={`text-lg font-bold tabular-nums mt-0.5 ${mood === 'night' ? 'text-sky-300' : 'text-sky-700'}`}>{machines_data.maintenance.electrical}</div>
                                 </div>
                                 <div className="text-center">
-                                    <div className={`text-[9px] uppercase tracking-wider font-bold ${t.labelMuted}`}>Mechanical Open</div>
+                                    <div className={`text-2xs uppercase tracking-wider font-bold ${t.labelMuted}`}>Mechanical Open</div>
                                     <div className={`text-lg font-bold tabular-nums mt-0.5 ${mood === 'night' ? 'text-amber-300' : 'text-amber-700'}`}>{machines_data.maintenance.mechanical}</div>
                                 </div>
                             </div>
@@ -761,10 +761,10 @@ export default function LiveDashboard({
                                           hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 hover:border-red-400/60
                                           ${t.cardSection}`}>
                             <div className="flex items-center justify-between mb-3">
-                                <div className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${t.label}`}>
+                                <div className={`text-2xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${t.label}`}>
                                     <i className={`fi fi-rr-triangle-warning ${mood === 'night' ? 'text-red-400' : 'text-red-600'}`} /> Critical Machines
                                 </div>
-                                <span className={`text-[10px] px-2 py-0.5 rounded font-semibold ${mood === 'night' ? 'text-red-300 bg-red-500/10' : 'text-red-700 bg-red-50'}`}>
+                                <span className={`text-2xs px-2 py-0.5 rounded font-semibold ${mood === 'night' ? 'text-red-300 bg-red-500/10' : 'text-red-700 bg-red-50'}`}>
                                     {machines_data.critical_machines.length} flagged
                                 </span>
                             </div>
@@ -777,13 +777,13 @@ export default function LiveDashboard({
                                                 <span className={`w-1.5 h-1.5 rounded-full ${st.dot} shrink-0`} />
                                                 <div className="flex-1 min-w-0">
                                                     <div className={`text-xs font-semibold truncate ${t.textStrong}`}>{m.name}</div>
-                                                    <div className={`text-[10px] truncate ${t.labelMuted}`}>{m.code} · {m.work_centre}</div>
+                                                    <div className={`text-2xs truncate ${t.labelMuted}`}>{m.code} · {m.work_centre}</div>
                                                 </div>
                                                 <div className="flex items-center gap-2 shrink-0">
-                                                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold uppercase ${st.bg} ${st.text}`}>{st.label}</span>
+                                                    <span className={`text-2xs px-1.5 py-0.5 rounded font-semibold uppercase ${st.bg} ${st.text}`}>{st.label}</span>
                                                     <div className="text-right">
                                                         <div className={`text-sm font-bold tabular-nums leading-none ${mood === 'night' ? 'text-red-300' : 'text-red-700'}`}>{m.health_score}</div>
-                                                        <div className={`text-[9px] ${t.labelMuted}`}>/100</div>
+                                                        <div className={`text-2xs ${t.labelMuted}`}>/100</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -798,13 +798,13 @@ export default function LiveDashboard({
                             )}
                             {machines_data.maintenance.list.length > 0 && (
                                 <div className={`mt-4 pt-3 border-t ${t.sectionDivider}`}>
-                                    <div className={`text-[10px] font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${t.label}`}>
+                                    <div className={`text-2xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${t.label}`}>
                                         <i className={`fi fi-rr-tools ${mood === 'night' ? 'text-sky-400' : 'text-sky-600'}`} /> Open Maintenance Requests
                                     </div>
                                     <div className="space-y-1">
                                         {machines_data.maintenance.list.map((r) => (
                                             <div key={r.id} className={`text-xs flex items-center gap-2 ${t.textMuted}`}>
-                                                <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${r.category === 'electrical'
+                                                <span className={`text-2xs px-1.5 py-0.5 rounded font-bold uppercase ${r.category === 'electrical'
                                                     ? (mood === 'night' ? 'bg-sky-500/20 text-sky-300' : 'bg-sky-100 text-sky-700')
                                                     : (mood === 'night' ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-700')}`}>{r.category === 'electrical' ? 'Elec' : 'Mech'}</span>
                                                 <span className="truncate flex-1">{r.code ? `${r.code} · ` : ''}{r.machine}</span>
@@ -816,12 +816,12 @@ export default function LiveDashboard({
                             )}
                             {machines_data.maintenance_due.length > 0 && (
                                 <div className={`mt-4 pt-3 border-t ${t.sectionDivider}`}>
-                                    <div className={`text-[10px] font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${t.label}`}>
+                                    <div className={`text-2xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${t.label}`}>
                                         <i className={`fi fi-rr-tools ${mood === 'night' ? 'text-amber-400' : 'text-amber-600'}`} /> Maintenance Due (≤7 days)
                                     </div>
                                     <div className="flex flex-wrap gap-1.5">
                                         {machines_data.maintenance_due.map((m) => (
-                                            <span key={m.id} className={`text-[10px] px-2 py-1 rounded-md font-semibold border ${
+                                            <span key={m.id} className={`text-2xs px-2 py-1 rounded-md font-semibold border ${
                                                 m.overdue
                                                     ? (mood === 'night' ? 'bg-red-500/15 text-red-300 border-red-500/30' : 'bg-red-100 text-red-700 border-red-300')
                                                     : (mood === 'night' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-amber-100 text-amber-700 border-amber-300')
@@ -851,7 +851,7 @@ export default function LiveDashboard({
                     <div className="hidden md:block overflow-x-auto max-h-[26rem] overflow-y-auto">
                         <table className="min-w-full">
                             <thead className={`sticky top-0 ${t.tableHead}`}>
-                                <tr className="text-[11px] font-semibold uppercase tracking-wide">
+                                <tr className="text-caption font-semibold uppercase tracking-wide">
                                     <th className="px-4 py-3 text-left">Job Number</th>
                                     <th className="px-4 py-3 text-left">Product</th>
                                     <th className="px-4 py-3 text-left">Customer</th>
@@ -867,7 +867,7 @@ export default function LiveDashboard({
                                     <tr key={job.id} className={`${getJobRowColor(job, job.estimated_hours, job.started_at, mood)} text-sm`}>
                                         <td className="px-4 py-3">
                                             <div className={`font-bold ${mood === 'night' ? 'text-amber-300' : 'text-amber-700'}`}>{job.job_number ?? '—'}</div>
-                                            <div className={`text-[10px] font-mono ${t.labelMuted}`}>{job.wo_number}</div>
+                                            <div className={`text-2xs font-mono ${t.labelMuted}`}>{job.wo_number}</div>
                                         </td>
                                         <td className={`px-4 py-3 font-medium ${t.textStrong}`}>{job.product}</td>
                                         <td className={`px-4 py-3 ${t.textMuted}`}>{job.customer}</td>
@@ -876,7 +876,7 @@ export default function LiveDashboard({
                                         <td className={`px-4 py-3 ${t.text}`}>{job.operator}</td>
                                         <td className="px-4 py-3"><ElapsedTimer startedAt={job.started_at} estimatedHours={job.estimated_hours} mood={mood} /></td>
                                         <td className="px-4 py-3">
-                                            <span className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold uppercase tracking-wide ${
+                                            <span className={`px-2.5 py-0.5 rounded-lg text-caption font-semibold uppercase tracking-wide ${
                                                 job.status === 'qc_hold' ? t.chipBlue : t.chipAmber
                                             }`}>{job.status_label}</span>
                                         </td>
@@ -898,9 +898,9 @@ export default function LiveDashboard({
                                 <div className="flex items-start justify-between gap-2 mb-1.5">
                                     <div>
                                         <div className={`font-bold text-sm ${mood === 'night' ? 'text-amber-300' : 'text-amber-700'}`}>{job.job_number ?? '—'}</div>
-                                        <div className={`text-[10px] font-mono ${t.labelMuted}`}>{job.wo_number}</div>
+                                        <div className={`text-2xs font-mono ${t.labelMuted}`}>{job.wo_number}</div>
                                     </div>
-                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide shrink-0 ${
+                                    <span className={`px-2 py-0.5 rounded-md text-2xs font-semibold uppercase tracking-wide shrink-0 ${
                                         job.status === 'qc_hold' ? t.chipBlue : t.chipAmber
                                     }`}>{job.status_label}</span>
                                 </div>
@@ -908,20 +908,20 @@ export default function LiveDashboard({
                                 <div className={`text-xs mt-0.5 ${t.textMuted}`}>{job.customer}</div>
                                 <div className={`grid grid-cols-2 gap-x-3 gap-y-1 mt-2 pt-2 border-t ${t.sectionDivider}`}>
                                     <div className="min-w-0">
-                                        <div className={`text-[9px] uppercase tracking-wider font-bold ${t.labelMuted}`}>Step</div>
-                                        <div className={`text-[11px] truncate ${t.text}`}>{job.current_step || '—'}</div>
+                                        <div className={`text-2xs uppercase tracking-wider font-bold ${t.labelMuted}`}>Step</div>
+                                        <div className={`text-caption truncate ${t.text}`}>{job.current_step || '—'}</div>
                                     </div>
                                     <div className="min-w-0">
-                                        <div className={`text-[9px] uppercase tracking-wider font-bold ${t.labelMuted}`}>Centre</div>
-                                        <div className={`text-[11px] truncate ${t.text}`}>{job.work_centre || '—'}</div>
+                                        <div className={`text-2xs uppercase tracking-wider font-bold ${t.labelMuted}`}>Centre</div>
+                                        <div className={`text-caption truncate ${t.text}`}>{job.work_centre || '—'}</div>
                                     </div>
                                     <div className="min-w-0">
-                                        <div className={`text-[9px] uppercase tracking-wider font-bold ${t.labelMuted}`}>Operator</div>
-                                        <div className={`text-[11px] truncate ${t.text}`}>{job.operator || '—'}</div>
+                                        <div className={`text-2xs uppercase tracking-wider font-bold ${t.labelMuted}`}>Operator</div>
+                                        <div className={`text-caption truncate ${t.text}`}>{job.operator || '—'}</div>
                                     </div>
                                     <div className="min-w-0">
-                                        <div className={`text-[9px] uppercase tracking-wider font-bold ${t.labelMuted}`}>Elapsed</div>
-                                        <div className="text-[11px]"><ElapsedTimer startedAt={job.started_at} estimatedHours={job.estimated_hours} mood={mood} /></div>
+                                        <div className={`text-2xs uppercase tracking-wider font-bold ${t.labelMuted}`}>Elapsed</div>
+                                        <div className="text-caption"><ElapsedTimer startedAt={job.started_at} estimatedHours={job.estimated_hours} mood={mood} /></div>
                                     </div>
                                 </div>
                             </div>
@@ -983,7 +983,7 @@ export default function LiveDashboard({
                                                     { k: 'breakdown',   l: 'Breakdown',   color: mood === 'night' ? 'bg-red-500/20 text-red-300 border-red-500/30'         : 'bg-red-100 text-red-800 border-red-200' },
                                                     { k: 'offline',     l: 'Offline',     color: mood === 'night' ? 'bg-surface-800/60 text-surface-400 border-surface-700' : 'bg-slate-200 text-slate-600 border-slate-300' },
                                                 ] as const).filter(s => ((wc as any).state_mix[s.k] ?? 0) > 0).map(s => (
-                                                    <span key={s.k} className={`text-[10px] px-1.5 py-0.5 rounded-md border font-semibold ${s.color}`}>
+                                                    <span key={s.k} className={`text-2xs px-1.5 py-0.5 rounded-md border font-semibold ${s.color}`}>
                                                         {(wc as any).state_mix[s.k]} {s.l}
                                                     </span>
                                                 ))}
@@ -1025,7 +1025,7 @@ export default function LiveDashboard({
                                     className={`border-l-4 px-3 sm:px-5 py-2.5 sm:py-3 border-b transition-colors ${alertBorder[alert.color] ?? 'border-l-slate-400'} ${t.sectionDivider} ${t.rowHover}`}>
                                     <div className="flex items-start justify-between gap-3">
                                         <p className={`text-xs sm:text-sm flex-1 leading-snug ${t.text}`}>{alert.message}</p>
-                                        <span className={`text-[10px] sm:text-xs font-mono whitespace-nowrap tabular-nums ${t.labelMuted}`}>{alert.time}</span>
+                                        <span className={`text-2xs sm:text-xs font-mono whitespace-nowrap tabular-nums ${t.labelMuted}`}>{alert.time}</span>
                                     </div>
                                 </div>
                             ))}
@@ -1038,7 +1038,7 @@ export default function LiveDashboard({
                     </div>
                 </div>
 
-                <footer className={`text-center text-[10px] uppercase tracking-[0.2em] py-4 ${t.footer}`}>
+                <footer className={`text-center text-2xs uppercase tracking-[0.2em] py-4 ${t.footer}`}>
                     BITAC PMS · Live Operations Console · Refreshing every 10s
                 </footer>
             </div>

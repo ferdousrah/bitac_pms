@@ -164,14 +164,14 @@ export default function ProductionMessageThread({ sheetId, viewerRole, title, su
                                         : 'bg-white border-surface-200'
                                 }`}>
                                     <div className="flex items-center gap-1.5 flex-wrap">
-                                        <span className="text-[11px] font-bold text-surface-900">{m.author.name}</span>
-                                        <span className={`badge text-[9px] ${m.author_role === 'pcd' ? 'badge-blue' : 'badge-amber'}`}>
+                                        <span className="text-caption font-bold text-surface-900">{m.author.name}</span>
+                                        <span className={`badge text-2xs ${m.author_role === 'pcd' ? 'badge-blue' : 'badge-amber'}`}>
                                             {m.author_role === 'pcd' ? 'PCD' : 'Production'}
                                         </span>
                                         {m.section && (
-                                            <span className="text-[10px] text-surface-500 font-mono">{m.section.code}</span>
+                                            <span className="text-2xs text-surface-500 font-mono">{m.section.code}</span>
                                         )}
-                                        <span className="text-[10px] text-surface-400 ml-auto">{m.created_human}</span>
+                                        <span className="text-2xs text-surface-400 ml-auto">{m.created_human}</span>
                                     </div>
                                     {m.body && (
                                         <div className="text-xs text-surface-700 mt-1 whitespace-pre-line">{m.body}</div>
@@ -184,12 +184,12 @@ export default function ProductionMessageThread({ sheetId, viewerRole, title, su
                                                     href={f.url}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="flex items-center gap-1.5 text-[11px] px-2 py-1.5 rounded-lg bg-white border border-surface-200 hover:border-brand-400 hover:bg-brand-50/40 transition-colors"
+                                                    className="flex items-center gap-1.5 text-caption px-2 py-1.5 rounded-lg bg-white border border-surface-200 hover:border-brand-400 hover:bg-brand-50/40 transition-colors"
                                                     title={f.name}
                                                 >
                                                     <i className={`fi ${isImage(f.mime, f.extension) ? 'fi-rr-picture' : f.extension === 'pdf' ? 'fi-rr-file-pdf' : 'fi-rr-document'} text-surface-500`} />
                                                     <span className="truncate font-medium text-surface-800">{f.name}</span>
-                                                    {f.human_size && <span className="text-surface-400 text-[10px] shrink-0">{f.human_size}</span>}
+                                                    {f.human_size && <span className="text-surface-400 text-2xs shrink-0">{f.human_size}</span>}
                                                 </a>
                                             ))}
                                         </div>
@@ -221,7 +221,7 @@ export default function ProductionMessageThread({ sheetId, viewerRole, title, su
                                     className="w-5 h-5 rounded hover:bg-surface-200 text-surface-500 inline-flex items-center justify-center"
                                     aria-label="Remove"
                                 >
-                                    <i className="fi fi-rr-cross-small text-[10px] leading-none" />
+                                    <i className="fi fi-rr-cross-small text-2xs leading-none" />
                                 </button>
                             </div>
                         ))}
@@ -263,7 +263,7 @@ export default function ProductionMessageThread({ sheetId, viewerRole, title, su
                         {sending ? 'Sending…' : 'Send'}
                     </button>
                 </div>
-                <div className="text-[10px] text-surface-400">
+                <div className="text-2xs text-surface-400">
                     Max {MAX_FILES} files · {MAX_FILE_MB}MB each · PDF/JPG/PNG/Excel/Word
                 </div>
             </div>

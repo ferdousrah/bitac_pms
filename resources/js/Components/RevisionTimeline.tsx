@@ -69,13 +69,13 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
                 <div className="flex items-center gap-2 min-w-0">
                     <i className="fi fi-rr-time-past text-surface-400 text-xs leading-none" />
                     <h3 className="text-xs font-bold text-surface-900 uppercase tracking-wider">{title}</h3>
-                    <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-2xs font-bold">
                         {revisions.length} {revisions.length === 1 ? 'entry' : 'entries'}
                     </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px] font-mono font-bold text-surface-400">Latest: v{latestVersion}</span>
-                    <i className={`fi fi-rr-angle-down text-[10px] leading-none text-surface-400 transition-transform ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
+                    <span className="text-2xs font-mono font-bold text-surface-400">Latest: v{latestVersion}</span>
+                    <i className={`fi fi-rr-angle-down text-2xs leading-none text-surface-400 transition-transform ${open ? 'rotate-180' : ''} group-hover:text-surface-600`} />
                 </div>
             </button>
 
@@ -100,7 +100,7 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
 
                             {/* Dot / icon */}
                             <div className={`absolute left-0 top-0.5 w-6 h-6 rounded-full ${colors.iconBg} text-white flex items-center justify-center ring-4 ring-white shadow-sm`}>
-                                <i className={`fi ${rev.event_icon} text-[10px] leading-none`} />
+                                <i className={`fi ${rev.event_icon} text-2xs leading-none`} />
                             </div>
 
                             {/* Content */}
@@ -112,7 +112,7 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
                                     <div className="flex items-start gap-2">
                                         <div className="flex-1 min-w-0">
                                             <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                                                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold ${colors.iconBg} text-white`}>
+                                                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-2xs font-bold ${colors.iconBg} text-white`}>
                                                     v{rev.revision_no}
                                                 </span>
                                                 <span className={`text-xs font-bold ${colors.text}`}>{rev.event_label}</span>
@@ -122,7 +122,7 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
                                                     </span>
                                                 )}
                                             </div>
-                                            <div className="text-[11px] text-surface-600">
+                                            <div className="text-caption text-surface-600">
                                                 by <span className="font-semibold">{rev.changed_by}</span>
                                                 <span className="text-surface-400"> · </span>
                                                 <span title={rev.created_at}>{rev.created_at_diff}</span>
@@ -130,13 +130,13 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
 
                                             {/* Auto summary (always shown) */}
                                             {rev.auto_summary && (
-                                                <div className="mt-1.5 text-[11px] text-surface-700 font-medium">
+                                                <div className="mt-1.5 text-caption text-surface-700 font-medium">
                                                     {rev.auto_summary}
                                                 </div>
                                             )}
                                         </div>
                                         {hasDetails && (
-                                            <i className={`fi fi-rr-angle-${isExpanded ? 'up' : 'down'} text-[10px] text-surface-400 mt-1 shrink-0`} />
+                                            <i className={`fi fi-rr-angle-${isExpanded ? 'up' : 'down'} text-2xs text-surface-400 mt-1 shrink-0`} />
                                         )}
                                     </div>
                                 </button>
@@ -153,7 +153,7 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
                                             {/* User-provided reason */}
                                             {rev.change_reason && (
                                                 <div>
-                                                    <div className="text-[9px] font-bold text-surface-400 uppercase tracking-wider mb-0.5">Note / Remarks</div>
+                                                    <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider mb-0.5">Note / Remarks</div>
                                                     <div className="text-xs text-surface-800 italic bg-white rounded-lg px-2.5 py-1.5 border border-surface-200">
                                                         "{rev.change_reason}"
                                                     </div>
@@ -163,18 +163,18 @@ export default function RevisionTimeline({ revisions, title = 'Change History', 
                                             {/* Field-level changes */}
                                             {rev.changes && Object.keys(rev.changes).length > 0 && (
                                                 <div>
-                                                    <div className="text-[9px] font-bold text-surface-400 uppercase tracking-wider mb-1">Field Changes</div>
+                                                    <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider mb-1">Field Changes</div>
                                                     <div className="space-y-1">
                                                         {Object.entries(rev.changes).map(([field, change]) => (
-                                                            <div key={field} className="flex items-center gap-2 text-[11px]">
+                                                            <div key={field} className="flex items-center gap-2 text-caption">
                                                                 <span className="font-semibold text-surface-700 capitalize min-w-[100px]">
                                                                     {field === '_lines' ? 'Line items' : field.replace(/_/g, ' ')}
                                                                 </span>
-                                                                <span className="font-mono text-red-600 line-through text-[10px]">
+                                                                <span className="font-mono text-red-600 line-through text-2xs">
                                                                     {formatValue(change.old)}
                                                                 </span>
                                                                 <span className="text-surface-400">→</span>
-                                                                <span className="font-mono text-emerald-700 font-semibold text-[10px]">
+                                                                <span className="font-mono text-emerald-700 font-semibold text-2xs">
                                                                     {formatValue(change.new)}
                                                                 </span>
                                                             </div>

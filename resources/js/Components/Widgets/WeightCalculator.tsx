@@ -255,7 +255,7 @@ export default function WeightCalculator({ open, onClose, onApply, materials = [
                             <div className="space-y-3">
                                 {groups.map(g => (
                                     <div key={g}>
-                                        <div className="text-[10px] font-bold text-surface-400 uppercase tracking-wider mb-1.5">{g}</div>
+                                        <div className="text-2xs font-bold text-surface-400 uppercase tracking-wider mb-1.5">{g}</div>
                                         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                                             {SHAPES.filter(s => s.group === g).map(s => (
                                                 <button key={s.value} type="button"
@@ -267,7 +267,7 @@ export default function WeightCalculator({ open, onClose, onApply, materials = [
                                                     }`}
                                                 >
                                                     <ShapeIcon shape={s.value} active={shape === s.value} />
-                                                    <span className={`text-[10px] font-semibold leading-tight text-center ${shape === s.value ? 'text-amber-700' : 'text-surface-600'}`}>
+                                                    <span className={`text-2xs font-semibold leading-tight text-center ${shape === s.value ? 'text-amber-700' : 'text-surface-600'}`}>
                                                         {s.label}
                                                     </span>
                                                 </button>
@@ -409,7 +409,7 @@ export default function WeightCalculator({ open, onClose, onApply, materials = [
                                     onChange={e => setSafetyFactor(e.target.value)}
                                     placeholder="1"
                                     className="form-input" />
-                                <p className="text-[11px] text-surface-400 mt-1">Total weight is multiplied by this (1 = no change).</p>
+                                <p className="text-caption text-surface-400 mt-1">Total weight is multiplied by this (1 = no change).</p>
                             </div>
                         </div>
 
@@ -427,7 +427,7 @@ export default function WeightCalculator({ open, onClose, onApply, materials = [
                                         Total <span className="font-mono font-semibold">{totalWeight.toFixed(3)}</span> × FoS <span className="font-mono font-semibold">{fos}</span>
                                     </div>
                                     <div className="text-right">
-                                        <div className="text-[10px] font-semibold text-surface-500 uppercase tracking-wider">Final weight</div>
+                                        <div className="text-2xs font-semibold text-surface-500 uppercase tracking-wider">Final weight</div>
                                         <div className="font-mono font-bold text-2xl text-amber-700">{finalWeight.toFixed(3)} <span className="text-sm">kg</span></div>
                                     </div>
                                 </div>
@@ -469,11 +469,11 @@ function DimInput({ label, value, setValue, unit }: { label: string; value: stri
 function ResultBlock({ label, value, unit, highlight }: { label: string; value: string; unit: string; highlight?: boolean }) {
     return (
         <div>
-            <div className="text-[10px] font-semibold text-surface-500 uppercase tracking-wider">{label}</div>
+            <div className="text-2xs font-semibold text-surface-500 uppercase tracking-wider">{label}</div>
             <div className={`font-mono font-bold mt-1 ${highlight ? 'text-2xl text-amber-700' : 'text-base text-surface-800'}`}>
                 {value}
             </div>
-            <div className="text-[10px] text-surface-400">{unit}</div>
+            <div className="text-2xs text-surface-400">{unit}</div>
         </div>
     );
 }

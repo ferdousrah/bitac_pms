@@ -75,7 +75,7 @@ export function PageHead({ eyebrow, title, lead }: { eyebrow?: string; title: st
             <div className="absolute -bottom-40 left-1/4 w-[26rem] h-[26rem] rounded-full bg-amber-500/[0.06] blur-3xl" />
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
                 {eyebrow && (
-                    <div className="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-300 mb-3">{eyebrow}</div>
+                    <div className="text-caption uppercase tracking-[0.2em] font-bold text-amber-300 mb-3">{eyebrow}</div>
                 )}
                 <h1 className="text-3xl sm:text-4xl font-bold leading-tight max-w-3xl">{title}</h1>
                 {lead && <p className="text-surface-300 mt-4 max-w-2xl leading-relaxed">{lead}</p>}
@@ -99,7 +99,7 @@ export function SectionHead({ eyebrow, title, lead, action, dark = false, center
         <div className={`flex items-end gap-6 mb-10 ${center ? 'justify-center text-center' : 'justify-between'}`}>
             <div className={center ? 'max-w-2xl mx-auto' : 'max-w-2xl'}>
                 {eyebrow && (
-                    <div className={`inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-bold mb-3 ${
+                    <div className={`inline-flex items-center gap-2.5 text-caption uppercase tracking-[0.2em] font-bold mb-3 ${
                         dark ? 'text-amber-300' : 'text-brand-600'
                     }`}>
                         <span className={`h-px w-8 ${dark ? 'bg-amber-400' : 'bg-brand-500'}`} />
@@ -191,7 +191,7 @@ export function ProjectCard({ p }: { p: Project }) {
                 )}
             </div>
             <div className="p-5">
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider mb-2">
+                <div className="flex items-center gap-2 text-2xs font-bold uppercase tracking-wider mb-2">
                     {p.category && <span className="text-brand-700 bg-brand-50 px-2 py-0.5 rounded">{p.category}</span>}
                     {p.completed_at && <span className="text-surface-400">{p.completed_at}</span>}
                 </div>
@@ -255,7 +255,7 @@ export function PostCover({ kind, url, size = 'lg', className = '' }: {
 
 export function KindBadge({ kind }: { kind: string }) {
     return (
-        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${KIND_TONE[kind] ?? 'text-surface-600 bg-surface-100'}`}>
+        <span className={`text-2xs font-bold uppercase tracking-wider px-2 py-0.5 rounded ${KIND_TONE[kind] ?? 'text-surface-600 bg-surface-100'}`}>
             {kind}
         </span>
     );
@@ -273,7 +273,7 @@ export function NewsCard({ n }: { n: NewsRow }) {
                     <KindBadge kind={n.kind} />
                     {/* An event's own date is the thing a reader needs; a
                         notice only has the day it went up. */}
-                    <span className="text-[11px] text-surface-400">{n.event_date || n.published}</span>
+                    <span className="text-caption text-surface-400">{n.event_date || n.published}</span>
                 </div>
                 <h3 className="text-sm font-bold text-surface-900 leading-snug group-hover:text-brand-700 transition-colors line-clamp-2">
                     {n.title}
@@ -282,8 +282,8 @@ export function NewsCard({ n }: { n: NewsRow }) {
                     <p className="text-xs text-surface-600 mt-1.5 leading-relaxed line-clamp-2">{n.excerpt}</p>
                 )}
                 {n.location && (
-                    <div className="text-[11px] text-surface-500 mt-1.5">
-                        <i className="fi fi-rr-marker text-[9px] mr-1" />{n.location}
+                    <div className="text-caption text-surface-500 mt-1.5">
+                        <i className="fi fi-rr-marker text-2xs mr-1" />{n.location}
                     </div>
                 )}
             </div>
@@ -328,11 +328,11 @@ export function PartnerWall({ partners, columns = 'lg:grid-cols-6' }: {
                                 />
                             )}
                         </span>
-                        <span className="block text-[11px] font-semibold text-surface-500 group-hover:text-surface-800 text-center mt-3 leading-snug transition-colors">
+                        <span className="block text-caption font-semibold text-surface-500 group-hover:text-surface-800 text-center mt-3 leading-snug transition-colors">
                             {p.name}
                         </span>
                         {p.note && (
-                            <span className="block text-[10px] text-surface-400 text-center mt-0.5 leading-snug">{p.note}</span>
+                            <span className="block text-2xs text-surface-400 text-center mt-0.5 leading-snug">{p.note}</span>
                         )}
                     </>
                 );

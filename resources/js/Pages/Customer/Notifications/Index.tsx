@@ -72,7 +72,7 @@ export default function CustomerNotificationsIndex({ notifications, unread_count
                                                 {!n.is_read && <span className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0" />}
                                             </div>
                                             <p className="text-xs text-surface-600 mt-1 whitespace-pre-line">{n.message}</p>
-                                            <div className="flex items-center gap-2 mt-2 text-[10px] text-surface-400">
+                                            <div className="flex items-center gap-2 mt-2 text-2xs text-surface-400">
                                                 <span>{n.time_ago}</span>
                                                 <span>·</span>
                                                 <span>{n.created_at}</span>

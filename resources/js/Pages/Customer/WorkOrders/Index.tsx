@@ -73,8 +73,8 @@ export default function CustomerWorkOrderIndex({ workOrders }: any) {
                                             <td>
                                                 <div className="text-surface-800 font-medium truncate max-w-[220px]">{wo.product}</div>
                                                 {wo.item_count > 1 && (
-                                                    <div className="text-[10px] text-indigo-700 mt-0.5 font-semibold inline-flex items-center gap-1">
-                                                        <i className="fi fi-rr-boxes text-[9px] leading-none" />
+                                                    <div className="text-2xs text-indigo-700 mt-0.5 font-semibold inline-flex items-center gap-1">
+                                                        <i className="fi fi-rr-boxes text-2xs leading-none" />
                                                         +{wo.item_count - 1} more item{wo.item_count > 2 ? 's' : ''}
                                                     </div>
                                                 )}
@@ -138,8 +138,8 @@ export default function CustomerWorkOrderIndex({ workOrders }: any) {
                                     </div>
                                     <p className="text-sm font-medium text-surface-800 truncate">{wo.product}</p>
                                     {wo.item_count > 1 && (
-                                        <p className="text-[10px] text-indigo-700 mt-0.5 font-semibold inline-flex items-center gap-1">
-                                            <i className="fi fi-rr-boxes text-[9px] leading-none" />
+                                        <p className="text-2xs text-indigo-700 mt-0.5 font-semibold inline-flex items-center gap-1">
+                                            <i className="fi fi-rr-boxes text-2xs leading-none" />
                                             +{wo.item_count - 1} more item{wo.item_count > 2 ? 's' : ''}
                                         </p>
                                     )}
@@ -148,7 +148,7 @@ export default function CustomerWorkOrderIndex({ workOrders }: any) {
                                             <div className="flex-1 h-1.5 rounded-full bg-surface-200 overflow-hidden">
                                                 <div className={`h-full ${barColor} transition-all duration-500`} style={{ width: `${Math.max(2, pct)}%` }} />
                                             </div>
-                                            <span className="text-[11px] font-semibold text-surface-700 tabular-nums w-9 text-right">{pct}%</span>
+                                            <span className="text-caption font-semibold text-surface-700 tabular-nums w-9 text-right">{pct}%</span>
                                         </div>
                                     )}
                                     <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-surface-100 text-xs">

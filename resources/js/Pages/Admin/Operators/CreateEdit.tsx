@@ -135,7 +135,7 @@ export default function OperatorCreateEdit({ operator, sections, users }: any) {
                                     return (
                                         <button key={s} type="button" onClick={() => toggleSkill(s)}
                                             className={`chip ${selected ? 'chip-active' : 'chip-default'}`}>
-                                            {selected && <i className="fi fi-rr-check text-[10px] leading-none" />}
+                                            {selected && <i className="fi fi-rr-check text-2xs leading-none" />}
                                             {s}
                                         </button>
                                     );
@@ -149,7 +149,7 @@ export default function OperatorCreateEdit({ operator, sections, users }: any) {
                                         <span key={s} className="chip chip-active">
                                             {s}
                                             <button type="button" onClick={() => toggleSkill(s)} className="ml-1">
-                                                <i className="fi fi-rr-cross-small text-[10px] leading-none" />
+                                                <i className="fi fi-rr-cross-small text-2xs leading-none" />
                                             </button>
                                         </span>
                                     ))}

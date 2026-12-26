@@ -126,7 +126,7 @@ export default function MaterialDemandForm({ demand, presets, shops, jobs, mater
                         <div>
                             <h3 className="text-sm font-bold text-surface-900">Material needed</h3>
                             <p className="text-xs text-surface-500 mt-0.5">
-                                Pick from the materials master. <i className="fi fi-rr-scale text-[10px]" /> works out the weight from the size.
+                                Pick from the materials master. <i className="fi fi-rr-scale text-2xs" /> works out the weight from the size.
                             </p>
                         </div>
                         <button type="button" onClick={() => setData('items', [...data.items, emptyLine()])} className="btn-outline btn-sm shrink-0">

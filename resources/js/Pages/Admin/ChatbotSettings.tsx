@@ -207,7 +207,7 @@ export default function ChatbotSettings({ settings }: any) {
                                             <button key={opt.val} type="button" onClick={() => setData('chatbot_bubble_user', opt.val)}
                                                 className={`p-3 rounded-xl border-2 text-center transition-all ${data.chatbot_bubble_user === opt.val ? 'border-brand-500 ring-2 ring-brand-200' : 'border-surface-200 hover:border-surface-300'}`}>
                                                 <div className={`w-full h-6 rounded-lg border mb-2 ${opt.preview}`} />
-                                                <span className="text-[10px] font-semibold text-surface-600">{opt.label}</span>
+                                                <span className="text-2xs font-semibold text-surface-600">{opt.label}</span>
                                             </button>
                                         ))}
                                     </div>
@@ -224,7 +224,7 @@ export default function ChatbotSettings({ settings }: any) {
                                             <button key={opt.val} type="button" onClick={() => setData('chatbot_bubble_bot', opt.val)}
                                                 className={`p-3 rounded-xl border-2 text-center transition-all ${data.chatbot_bubble_bot === opt.val ? 'border-brand-500 ring-2 ring-brand-200' : 'border-surface-200 hover:border-surface-300'}`}>
                                                 <div className={`w-full h-6 rounded-lg border mb-2 ${opt.preview}`} />
-                                                <span className="text-[10px] font-semibold text-surface-600">{opt.label}</span>
+                                                <span className="text-2xs font-semibold text-surface-600">{opt.label}</span>
                                             </button>
                                         ))}
                                     </div>
@@ -266,7 +266,7 @@ export default function ChatbotSettings({ settings }: any) {
                                     <div className="min-w-0 flex-1">
                                         <div className="text-sm font-bold flex items-center gap-2">
                                             <span>✨ AI Features (Master Switch)</span>
-                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
+                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-2xs font-bold uppercase tracking-wider ${
                                                 data.ai_enabled === 'yes' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                                                                           : 'bg-red-100 text-red-700 border border-red-200'
                                             }`}>
@@ -325,7 +325,7 @@ export default function ChatbotSettings({ settings }: any) {
                                 <div className="pt-3 border-t border-surface-100">
                                     <div className="text-xs font-semibold text-surface-400 uppercase tracking-wider mb-1">AI Model</div>
                                     <div className="text-sm font-mono font-bold text-surface-700">{data.gemini_model}</div>
-                                    <div className="text-[10px] text-surface-400 mt-0.5">Configured in .env (GEMINI_MODEL)</div>
+                                    <div className="text-2xs text-surface-400 mt-0.5">Configured in .env (GEMINI_MODEL)</div>
                                 </div>
                             </div>
                         </div>
@@ -361,7 +361,7 @@ export default function ChatbotSettings({ settings }: any) {
                             />
                             <div className="flex items-center justify-between mt-1">
                                 <p className="form-hint">This text is injected into the AI's system prompt. Be factual and concise.</p>
-                                <span className={`text-[10px] font-mono ${(data.chatbot_knowledge_base?.length ?? 0) > 9000 ? 'text-red-500' : 'text-surface-400'}`}>
+                                <span className={`text-2xs font-mono ${(data.chatbot_knowledge_base?.length ?? 0) > 9000 ? 'text-red-500' : 'text-surface-400'}`}>
                                     {data.chatbot_knowledge_base?.length ?? 0} / 10,000
                                 </span>
                             </div>
@@ -387,24 +387,24 @@ export default function ChatbotSettings({ settings }: any) {
                                 </div>
                                 <div>
                                     <h3 className="text-sm font-bold text-white leading-none">{data.chatbot_name || 'Oli'}</h3>
-                                    <p className="text-[10px] text-white/60 mt-0.5">{data.chatbot_subtitle || 'AI Chatbot'}</p>
+                                    <p className="text-2xs text-white/60 mt-0.5">{data.chatbot_subtitle || 'AI Chatbot'}</p>
                                 </div>
                             </div>
                             {/* Mock messages */}
                             <div className="p-4 space-y-3 bg-white">
                                 <div className="text-center">
                                     <div className="text-sm font-bold text-surface-900">{data.chatbot_welcome || "Hi! I'm Oli 👋"}</div>
-                                    <p className="text-[10px] text-surface-500 mt-1">{data.chatbot_welcome_sub?.substring(0, 80) || 'Your AI assistant'}...</p>
+                                    <p className="text-2xs text-surface-500 mt-1">{data.chatbot_welcome_sub?.substring(0, 80) || 'Your AI assistant'}...</p>
                                 </div>
                                 <div className="flex gap-2">
-                                    <div className="w-6 h-6 rounded-full bg-surface-700 flex items-center justify-center text-white text-[8px] font-bold shrink-0">✦</div>
+                                    <div className="w-6 h-6 rounded-full bg-surface-700 flex items-center justify-center text-white text-2xs font-bold shrink-0">✦</div>
                                     <div className={`rounded-2xl rounded-tl-md px-3 py-2 text-xs max-w-[75%] ${data.chatbot_bubble_bot === 'dark' ? 'bg-surface-800 text-white' : 'bg-surface-50 border border-surface-100 text-surface-800'}`}>
                                         Hello! How can I help you today?
-                                        <span className="block text-right text-[8px] opacity-50 mt-1">10:30 AM</span>
+                                        <span className="block text-right text-2xs opacity-50 mt-1">10:30 AM</span>
                                     </div>
                                 </div>
                                 <div className="flex gap-2 flex-row-reverse">
-                                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-[8px] font-bold shrink-0"
+                                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-2xs font-bold shrink-0"
                                          style={{ background: data.chatbot_primary_color ?? '#5b2d90', color: 'white', opacity: 0.8 }}>U</div>
                                     <div className={`rounded-2xl rounded-tr-md px-3 py-2 text-xs max-w-[75%] ${
                                         data.chatbot_bubble_user === 'brand' ? 'text-white' :
@@ -412,7 +412,7 @@ export default function ChatbotSettings({ settings }: any) {
                                         'bg-brand-50 border border-brand-200 text-surface-800'
                                     }`} style={data.chatbot_bubble_user === 'brand' ? { background: data.chatbot_primary_color ?? '#5b2d90' } : undefined}>
                                         Show me production stats
-                                        <span className="block text-right text-[8px] opacity-50 mt-1">10:31 AM</span>
+                                        <span className="block text-right text-2xs opacity-50 mt-1">10:31 AM</span>
                                     </div>
                                 </div>
                             </div>
@@ -425,7 +425,7 @@ export default function ChatbotSettings({ settings }: any) {
                                         <i className="fi fi-rr-paper-plane text-white text-xs leading-none" />
                                     </div>
                                 </div>
-                                <p className="text-[8px] text-surface-400 text-center mt-1">{data.chatbot_footer || 'Powered by Technocrats'}</p>
+                                <p className="text-2xs text-surface-400 text-center mt-1">{data.chatbot_footer || 'Powered by Technocrats'}</p>
                             </div>
                         </div>
                     </div>

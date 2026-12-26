@@ -125,31 +125,31 @@ export default function ServiceDemandIndex({ logs, filters, categories, availabl
                                     <tr key={r.id}>
                                         <td className="font-medium text-surface-900 max-w-[260px] truncate">{r.requested_service}</td>
                                         <td>
-                                            <span className="inline-flex px-1.5 py-0.5 rounded-md bg-surface-100 text-surface-700 text-[10px] font-bold uppercase tracking-wider">
+                                            <span className="inline-flex px-1.5 py-0.5 rounded-md bg-surface-100 text-surface-700 text-2xs font-bold uppercase tracking-wider">
                                                 {r.category_label}
                                             </span>
                                         </td>
                                         <td>
                                             <div className="text-sm text-surface-700">{r.requester_name ?? '—'}</div>
-                                            {r.requester_organization && <div className="text-[10px] text-surface-400 mt-0.5">{r.requester_organization}</div>}
+                                            {r.requester_organization && <div className="text-2xs text-surface-400 mt-0.5">{r.requester_organization}</div>}
                                         </td>
                                         <td className="text-xs text-surface-500">{VOLUME_LABEL[r.expected_volume] ?? r.expected_volume}</td>
                                         <td className="text-center">
-                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${VALUE_BADGE[r.potential_value]}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-bold uppercase tracking-wider border ${VALUE_BADGE[r.potential_value]}`}>
                                                 {r.potential_value}
                                             </span>
                                         </td>
                                         <td>
                                             <div className="text-xs text-surface-500">{r.logged_date}</div>
-                                            <div className="text-[10px] text-surface-400 mt-0.5">{r.logged_by}</div>
+                                            <div className="text-2xs text-surface-400 mt-0.5">{r.logged_by}</div>
                                         </td>
                                         <td className="text-right">
                                             <div className="flex items-center justify-end gap-1">
                                                 <Link href={`/ied/service-demand/${r.id}/edit`} className="btn-ghost btn-xs">
-                                                    <i className="fi fi-rr-pencil text-[10px] leading-none" /> Edit
+                                                    <i className="fi fi-rr-pencil text-2xs leading-none" /> Edit
                                                 </Link>
                                                 <button onClick={() => remove(r.id, r.requested_service)} className="btn-ghost btn-xs text-red-600 hover:text-red-700">
-                                                    <i className="fi fi-rr-trash text-[10px] leading-none" />
+                                                    <i className="fi fi-rr-trash text-2xs leading-none" />
                                                 </button>
                                             </div>
                                         </td>
@@ -204,7 +204,7 @@ function Stat({ label, value, color, icon }: any) {
         <div className="bg-white rounded-2xl border border-surface-100 p-4">
             <div className="flex items-center justify-between gap-3">
                 <div>
-                    <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">{label}</div>
+                    <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">{label}</div>
                     <div className="font-bold text-2xl text-surface-900 mt-1 font-mono leading-none">{value}</div>
                 </div>
                 <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colors[color]} flex items-center justify-center shrink-0`}>

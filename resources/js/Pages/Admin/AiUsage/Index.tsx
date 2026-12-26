@@ -98,7 +98,7 @@ export default function AiUsageIndex({ totals, daily, by_center, by_customer, to
                                         <tr key={u.id}>
                                             <td>
                                                 <div className="text-sm font-semibold text-surface-900">{u.name}</div>
-                                                <div className="text-[11px] text-surface-400">{u.email}</div>
+                                                <div className="text-caption text-surface-400">{u.email}</div>
                                             </td>
                                             <td className="text-right font-mono">{fmtNum(u.requests)}</td>
                                             <td className="text-right font-mono">{fmtNum(u.tokens)}</td>
@@ -132,7 +132,7 @@ export default function AiUsageIndex({ totals, daily, by_center, by_customer, to
                                             <td className="text-xs text-surface-500">{r.created_at}</td>
                                             <td>
                                                 <span className="text-sm text-surface-800">{r.tenant}</span>
-                                                <span className={`badge ml-2 text-[9px] ${r.tenant_type === 'customer' ? 'badge-purple' : 'badge-blue'}`}>{r.tenant_type}</span>
+                                                <span className={`badge ml-2 text-2xs ${r.tenant_type === 'customer' ? 'badge-purple' : 'badge-blue'}`}>{r.tenant_type}</span>
                                             </td>
                                             <td className="text-xs text-surface-700">{r.actor}</td>
                                             <td className="text-right font-mono text-xs">{fmtNum(r.input_tokens)}</td>
@@ -141,7 +141,7 @@ export default function AiUsageIndex({ totals, daily, by_center, by_customer, to
                                             <td className="text-right font-mono text-xs text-surface-500">{r.request_ms}ms</td>
                                             <td className="text-center text-xs">{r.tool_calls > 0 ? r.tool_calls : '—'}</td>
                                             <td>
-                                                <span className={`badge text-[9px] ${r.status === 'ok' ? 'badge-green' : 'badge-red'}`}>{r.status}</span>
+                                                <span className={`badge text-2xs ${r.status === 'ok' ? 'badge-green' : 'badge-red'}`}>{r.status}</span>
                                             </td>
                                         </tr>
                                     ))}
@@ -164,7 +164,7 @@ function StatTile({ label, value, icon, gradient, sub }: any) {
             <div className="min-w-0">
                 <div className="stat-value tabular-nums truncate" title={String(value)}>{value}</div>
                 <p className="stat-label">{label}</p>
-                {sub && <p className="text-[10px] text-surface-500 mt-0.5 truncate">{sub}</p>}
+                {sub && <p className="text-2xs text-surface-500 mt-0.5 truncate">{sub}</p>}
             </div>
         </div>
     );

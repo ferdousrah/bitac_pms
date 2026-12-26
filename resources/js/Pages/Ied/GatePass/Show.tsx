@@ -134,7 +134,7 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                                 <div>
                                     <div className="flex items-center gap-2 flex-wrap">
                                         <h1 className="text-xl font-bold text-surface-900 font-mono">{pass.pass_no}</h1>
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider ${
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-2xs font-bold uppercase tracking-wider ${
                                             isIn ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
                                         }`}>
                                             {isIn ? 'Gate Pass In' : 'Gate Pass Out'}
@@ -180,23 +180,23 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                     </div>
                     <div className="card-body grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                         <div className="sm:col-span-2">
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Party Name</div>
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Party Name</div>
                             <div className="text-surface-900 font-semibold">{pass.party_name ?? '—'}</div>
                         </div>
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Representative Name</div>
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Representative Name</div>
                             <div className="text-surface-900">{pass.customer_rep_name ?? '—'}</div>
                         </div>
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Phone</div>
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Phone</div>
                             <div className="text-surface-900">{pass.customer_rep_phone ?? '—'}</div>
                         </div>
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">NID / Employee ID</div>
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">NID / Employee ID</div>
                             <div className="text-surface-900 font-mono">{pass.customer_rep_id_number ?? '—'}</div>
                         </div>
                         <div>
-                            <div className="text-[10px] uppercase tracking-wider font-bold text-surface-400">Vehicle</div>
+                            <div className="text-2xs uppercase tracking-wider font-bold text-surface-400">Vehicle</div>
                             <div className="text-surface-900 font-mono">{pass.vehicle_no ?? '—'}</div>
                         </div>
                     </div>
@@ -223,7 +223,7 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                                     className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50/60 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition-colors">
                                     <i className="fi fi-rr-sign-out-alt text-xs leading-none" />
                                     {o.pass_no}
-                                    <span className="text-[10px] font-normal text-amber-700/70">{o.date} · {o.status}</span>
+                                    <span className="text-2xs font-normal text-amber-700/70">{o.date} · {o.status}</span>
                                 </Link>
                             ))}
                         </div>
@@ -240,7 +240,7 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                     <div className="card-body p-0 overflow-x-auto">
                         <table className="w-full text-sm border-collapse">
                             <thead>
-                                <tr className="text-[10px] uppercase tracking-wider text-surface-500 font-bold border-b border-surface-100">
+                                <tr className="text-2xs uppercase tracking-wider text-surface-500 font-bold border-b border-surface-100">
                                     <th className="text-left px-4 py-2 w-10">#</th>
                                     <th className="text-left px-3 py-2">Description</th>
                                     <th className="text-right px-3 py-2 w-20">Qty</th>
@@ -273,8 +273,8 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                                             {(it.returns ?? []).length > 0 && (
                                                 <ul className="mt-1.5 space-y-1">
                                                     {it.returns.map((r: any) => (
-                                                        <li key={r.id} className="text-[11px] text-surface-500 flex items-start gap-1.5">
-                                                            <i className="fi fi-rr-undo text-[9px] leading-none mt-1 text-emerald-500" />
+                                                        <li key={r.id} className="text-caption text-surface-500 flex items-start gap-1.5">
+                                                            <i className="fi fi-rr-undo text-2xs leading-none mt-1 text-emerald-500" />
                                                             <span>
                                                                 <span className="font-semibold text-surface-700">{r.quantity} {it.unit}</span>
                                                                 {' back on '}{r.returned_on}
@@ -335,7 +335,7 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-sm">
                                         <thead>
-                                            <tr className="text-[10px] uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100">
+                                            <tr className="text-2xs uppercase tracking-wider text-surface-400 font-bold border-b border-surface-100">
                                                 <th className="text-left px-2 py-2">Item</th>
                                                 <th className="text-right px-2 py-2 w-24">Still out</th>
                                                 <th className="text-right px-2 py-2 w-32">Returning now</th>
@@ -427,7 +427,7 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                                     </p>
                                     {pass.completion_remarks && (
                                         <p className="text-xs text-surface-700 mt-2 whitespace-pre-line bg-white/60 border border-emerald-100 rounded-lg px-3 py-2">
-                                            <span className="font-bold text-surface-500 text-[10px] uppercase tracking-wider block mb-0.5">Remarks</span>
+                                            <span className="font-bold text-surface-500 text-2xs uppercase tracking-wider block mb-0.5">Remarks</span>
                                             {pass.completion_remarks}
                                         </p>
                                     )}
@@ -454,7 +454,7 @@ export default function GatePassShow({ pass, basePath = '/ied/gate-passes', canA
                                     )}
                                     {pass.cancellation_reason && (
                                         <p className="text-xs text-surface-700 mt-2 whitespace-pre-line bg-white/60 border border-rose-100 rounded-lg px-3 py-2">
-                                            <span className="font-bold text-surface-500 text-[10px] uppercase tracking-wider block mb-0.5">Reason</span>
+                                            <span className="font-bold text-surface-500 text-2xs uppercase tracking-wider block mb-0.5">Reason</span>
                                             {pass.cancellation_reason}
                                         </p>
                                     )}

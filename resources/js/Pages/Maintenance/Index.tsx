@@ -64,7 +64,7 @@ export default function MaintenanceIndex({ requests, filters, counts, can, secti
                                 }`}>
                                 {t.label}
                                 {t.count !== null && t.count > 0 && (
-                                    <span className={`ml-1.5 inline-flex items-center justify-center min-w-[18px] px-1 rounded-full text-[10px] font-bold ${
+                                    <span className={`ml-1.5 inline-flex items-center justify-center min-w-[18px] px-1 rounded-full text-2xs font-bold ${
                                         filters.status === t.key ? 'bg-white/20' : 'bg-amber-100 text-amber-700'
                                     }`}>
                                         {t.count}
@@ -106,25 +106,25 @@ export default function MaintenanceIndex({ requests, filters, counts, can, secti
                                             <Link href={`/maintenance-requests/${r.id}`} className="font-mono text-sm font-bold text-brand-600 hover:underline">
                                                 {r.machine?.machine_code ?? '—'}
                                             </Link>
-                                            <div className="text-[11px] text-surface-500 mt-0.5 truncate max-w-[160px]">{r.machine?.name}</div>
-                                            {r.section && <div className="text-[10px] text-surface-400 mt-0.5">{r.section}</div>}
+                                            <div className="text-caption text-surface-500 mt-0.5 truncate max-w-[160px]">{r.machine?.name}</div>
+                                            {r.section && <div className="text-2xs text-surface-400 mt-0.5">{r.section}</div>}
                                         </td>
                                         <td className="max-w-[280px]">
                                             {/* Which kind it is, when both are listed together. */}
                                             {!category && CATEGORY_STYLE[r.category] && (
-                                                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 mb-1 rounded border text-[10px] font-bold ${CATEGORY_STYLE[r.category].chip}`}>
-                                                    <i className={`fi ${CATEGORY_STYLE[r.category].icon} text-[9px] leading-none`} /> {r.category_label}
+                                                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 mb-1 rounded border text-2xs font-bold ${CATEGORY_STYLE[r.category].chip}`}>
+                                                    <i className={`fi ${CATEGORY_STYLE[r.category].icon} text-2xs leading-none`} /> {r.category_label}
                                                 </span>
                                             )}
                                             <div className="text-xs text-surface-700 line-clamp-2">{r.reported_problem}</div>
                                             {r.attachment_count > 0 && (
-                                                <div className="text-[10px] text-surface-400 mt-1 inline-flex items-center gap-1">
-                                                    <i className="fi fi-rr-camera text-[9px] leading-none" /> {r.attachment_count} photo{r.attachment_count > 1 ? 's' : ''}
+                                                <div className="text-2xs text-surface-400 mt-1 inline-flex items-center gap-1">
+                                                    <i className="fi fi-rr-camera text-2xs leading-none" /> {r.attachment_count} photo{r.attachment_count > 1 ? 's' : ''}
                                                 </div>
                                             )}
                                         </td>
                                         <td>
-                                            <span className={`inline-flex items-center px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider ${URGENCY_BADGE[r.urgency]}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded border text-2xs font-bold uppercase tracking-wider ${URGENCY_BADGE[r.urgency]}`}>
                                                 {r.urgency}
                                             </span>
                                         </td>
@@ -135,7 +135,7 @@ export default function MaintenanceIndex({ requests, filters, counts, can, secti
                                         <td className="text-xs text-surface-400">{r.created_at}</td>
                                         <td className="text-right">
                                             <Link href={`/maintenance-requests/${r.id}`} className="btn-outline btn-xs">
-                                                {r.status === 'pending' ? 'Review' : 'View'} <i className="fi fi-rr-arrow-right text-[10px] leading-none" />
+                                                {r.status === 'pending' ? 'Review' : 'View'} <i className="fi fi-rr-arrow-right text-2xs leading-none" />
                                             </Link>
                                         </td>
                                     </tr>
