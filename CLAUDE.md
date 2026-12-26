@@ -174,6 +174,12 @@ holds forever, or the old colour survives the deploy.
   - Page title in the top bar truncates on a phone; it used to sit under the buttons.
   - A repeated row action is an outline button (Users → Deactivate is red **text**, not a red block).
   - The RFQ page's Jobs table leaves out Product Type / Notes when no job has one.
+- **The RFQ list carries the next step** (2026-12-26): a pending row offers **Estimate** while any job is uncosted
+  (one job → its estimate page; several → a dialog asking which) and **Quote** until it has a quotation, then
+  **Quotation** opens the latest. `RfqController::costingRow()` picks each job's page — the same doors as the RFQ
+  page — and only looks at whether estimates exist, never at money. Buttons follow `can` (`view cost-estimates` /
+  `view quotations`, the routes' own gates). The customer's Ref No. sits under the client, not in its own column,
+  so the actions fit at 1440px.
 - Lists stay **calm** (BITAC, 2026-12-03, on the RFQ list: *"khub ginji lagtese"*): plain text over
   chips and boxes, one coloured pill (status) per row, secondary facts as grey text under the main one.
 

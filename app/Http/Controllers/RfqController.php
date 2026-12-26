@@ -17,7 +17,12 @@ class RfqController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Rfq::with(['customer', 'items.product', 'createdBy', 'latestQuotation', 'jobCategory']);
+        $query = Rfq::with([
+            'customer', 'items.product', 'createdBy', 'latestQuotation', 'jobCategory',
+            // Only whether each job / part is costed — the list links to costing, it prices nothing.
+            'items' => fn ($q) => $q->withExists(['costEstimates as has_job_estimate' => fn ($e) => $e->whereNull('rfq_item_part_id')]),
+            'items.parts' => fn ($q) => $q->withExists('costEstimates'),
+        ]);
 
         // Search
         if ($search = $request->input('search')) {
@@ -77,6 +82,8 @@ class RfqController extends Controller
                 'created_by_avatar'      => $r->createdBy?->avatar_url,
                 'created_at'      => $r->created_at->format('d/m/Y'),
                 'has_quotation'   => $r->latestQuotation !== null,
+                'quotation_id'    => $r->latestQuotation?->id,
+                'jobs'            => $r->items->map(fn ($i) => self::costingRow($i))->values(),
                 'source'          => $r->source ?? 'staff',
             ]),
             'filters' => [
@@ -88,7 +95,39 @@ class RfqController extends Controller
                 'dir'         => $dir,
             ],
             'customers' => Customer::where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'can' => [
+                'estimate' => $request->user()->can('view cost-estimates'),
+                'quote'    => $request->user()->can('view quotations'),
+            ],
         ]);
+    }
+
+    /**
+     * Where one job of an RFQ stands on costing, and the page that takes it
+     * further — the same doors the RFQ page offers. A job costed part by part
+     * is done when every part is; otherwise one whole-job estimate covers it
+     * (RfqItem::jobCostBreakdown()).
+     */
+    private static function costingRow(\App\Models\RfqItem $item): array
+    {
+        $parts  = $item->parts->count();
+        $costed = $item->parts->where('cost_estimates_exists', true)->count();
+        $done   = $costed > 0 ? $costed === $parts : (bool) $item->has_job_estimate;
+
+        return [
+            'id'          => $item->id,
+            'description' => $item->job_description ?? $item->product?->name ?? '—',
+            'quantity'    => (float) $item->quantity,
+            'unit'        => $item->unit,
+            'parts'       => $parts,
+            'costed'      => $costed,
+            'done'        => $done,
+            'url'         => match (true) {
+                $done      => "/cost-estimates/job/{$item->id}",
+                $parts > 0 => "/cost-estimates/job/{$item->id}/edit?start=all",
+                default    => "/cost-estimates/create?rfq_item_id={$item->id}",
+            },
+        ];
     }
 
     public function create()

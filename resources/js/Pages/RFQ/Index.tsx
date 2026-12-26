@@ -4,6 +4,7 @@ import { useState } from 'react';
 import SortableHeader from '@/Components/SortableHeader';
 import PdfPopupModal from '@/Components/PdfPopupModal';
 import UserAvatar from '@/Components/UserAvatar';
+import Modal from '@/Components/Modal';
 
 const statusConfig: Record<string, { badge: string; icon: string; label: string; dot: string }> = {
     draft:    { badge: 'bg-surface-100 text-surface-600 border-surface-200', icon: 'fi-rr-disk', label: 'Draft',    dot: 'bg-surface-400' },
@@ -25,7 +26,41 @@ function dueNote(d: string | null, status: string): { text: string; cls: string 
     return { text: `in ${days} days`, cls: 'text-surface-400' };
 }
 
-export default function RFQIndex({ rfqs, filters, customers }: any) {
+/**
+ * The next step on an RFQ, straight from the list: cost what is not costed yet,
+ * then quote. One job opens its estimate directly; several ask which one.
+ */
+function NextSteps({ rfq, can, onPickJob }: { rfq: any; can: any; onPickJob: (rfq: any) => void }) {
+    const open = (rfq.jobs ?? []).filter((j: any) => !j.done);
+    const estimateCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-700 border border-brand-200 bg-white hover:bg-brand-50 transition-colors whitespace-nowrap';
+    return (
+        <>
+            {can?.estimate && rfq.status === 'pending' && open.length > 0 && (
+                rfq.jobs.length === 1 ? (
+                    <Link href={open[0].url} title="Prepare the cost estimate for this job" className={estimateCls}>Estimate</Link>
+                ) : (
+                    <button type="button" onClick={() => onPickJob(rfq)} className={estimateCls}
+                        title={`${open.length} of ${rfq.jobs.length} jobs still to be costed`}>Estimate</button>
+                )
+            )}
+            {can?.quote && !rfq.has_quotation && rfq.status === 'pending' && (
+                <Link href={`/quotations/create?rfq_id=${rfq.id}`} title="Prepare quotation for this RFQ"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors">
+                    Quote
+                </Link>
+            )}
+            {can?.quote && rfq.quotation_id && (
+                <Link href={`/quotations/${rfq.quotation_id}`} title="Open this RFQ's quotation"
+                    className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-brand-700 hover:bg-brand-50 transition-colors">
+                    Quotation
+                </Link>
+            )}
+        </>
+    );
+}
+
+export default function RFQIndex({ rfqs, filters, customers, can }: any) {
+    const [pickJob, setPickJob] = useState<any>(null);
     const [search, setSearch] = useState(filters?.search ?? '');
     const applyFilters = (ov: Record<string, string> = {}) => {
         router.get('/rfqs', {
@@ -156,12 +191,11 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                 <thead>
                                     <tr>
                                         <SortableHeader label="RFQ #" column="id" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-24" />
-                                        <th className="w-40">Ref No.</th>
                                         <SortableHeader label="Customer" column="customer_id" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} />
                                         <SortableHeader label="Required By" column="required_by" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-32" />
                                         <th className="w-52">Prepared By</th>
                                         <SortableHeader label="Status" column="status" currentSort={filters?.sort} currentDir={filters?.dir} baseUrl="/rfqs" filters={filters} className="w-28" />
-                                        <th className="w-40 text-right">Actions</th>
+                                        <th className="w-52 text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -180,19 +214,15 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                                     )}
                                                 </td>
                                                 <td>
-                                                    {rfq.customer_ref_no ? (
-                                                        <span className="block max-w-[160px] break-words font-mono text-caption leading-snug text-surface-600" title={rfq.customer_ref_no}>{rfq.customer_ref_no}</span>
-                                                    ) : (
-                                                        <span className="text-xs text-surface-300">—</span>
-                                                    )}
-                                                </td>
-                                                <td>
                                                     <div className="min-w-0 max-w-[320px]">
                                                         <Link href={`/rfqs/${rfq.id}`} className="block font-semibold text-surface-900 text-sm truncate hover:text-brand-700" title={rfq.customer}>{rfq.customer}</Link>
                                                         <div className="text-xs text-surface-400 mt-0.5 truncate">
                                                             {rfq.item_count} item{rfq.item_count !== 1 && 's'}
                                                             {rfq.job_category && <> · <span className="capitalize">{String(rfq.job_category).toLowerCase()}</span></>}
                                                         </div>
+                                                        {rfq.customer_ref_no && (
+                                                            <div className="text-xs text-surface-500 mt-0.5 truncate" title={rfq.customer_ref_no}>Ref: {rfq.customer_ref_no}</div>
+                                                        )}
                                                     </div>
                                                 </td>
                                                 <td>
@@ -223,7 +253,7 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                                 <td>
                                                     <div className="flex items-center justify-end gap-1">
                                                         <Link href={`/rfqs/${rfq.id}`} title="View RFQ details"
-                                                            className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-surface-600 hover:bg-surface-100 hover:text-surface-900 transition-colors">
+                                                            className="hidden min-[1400px]:inline-flex px-2.5 py-1.5 rounded-lg text-xs font-medium text-surface-600 hover:bg-surface-100 hover:text-surface-900 transition-colors">
                                                             View
                                                         </Link>
                                                         {/* PDF preview temporarily hidden — re-enable when the export is finalised. */}
@@ -245,12 +275,7 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                                                 </button>
                                                             </>
                                                         )}
-                                                        {!rfq.has_quotation && rfq.status === 'pending' && (
-                                                            <Link href={`/quotations/create?rfq_id=${rfq.id}`} title="Prepare quotation for this RFQ"
-                                                                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors">
-                                                                Quote
-                                                            </Link>
-                                                        )}
+                                                        <NextSteps rfq={rfq} can={can} onPickJob={setPickJob} />
                                                     </div>
                                                 </td>
                                             </tr>
@@ -272,8 +297,8 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                         {rfqs.data?.length > 0 ? rfqs.data.map((rfq: any) => {
                             const st = statusConfig[rfq.status] ?? statusConfig.pending;
                             return (
-                                <Link key={rfq.id} href={`/rfqs/${rfq.id}`}
-                                    className="block rounded-xl border border-surface-100 bg-white p-4 space-y-3 hover:border-brand-200 hover:shadow-md transition-all">
+                                <div key={rfq.id} className="rounded-xl border border-surface-100 bg-white hover:border-brand-200 hover:shadow-md transition-all">
+                                <Link href={`/rfqs/${rfq.id}`} className="block p-4 space-y-3">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center text-brand-700 font-bold text-sm shrink-0">
@@ -303,6 +328,10 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                                         {rfq.required_by && <span className="flex items-center gap-1"><i className="fi fi-rr-calendar leading-none" /> Due: {rfq.required_by}</span>}
                                     </div>
                                 </Link>
+                                <div className="flex items-center justify-end gap-2 px-4 pb-3 empty:hidden">
+                                    <NextSteps rfq={rfq} can={can} onPickJob={setPickJob} />
+                                </div>
+                                </div>
                             );
                         }) : (
                             <div className="empty-state">
@@ -327,6 +356,40 @@ export default function RFQIndex({ rfqs, filters, customers }: any) {
                     )}
                 </div>
             </div>
+
+            {/* Which job to cost, when the RFQ has several */}
+            <Modal show={!!pickJob} onClose={() => setPickJob(null)} maxWidth="lg">
+                {pickJob && (
+                    <div>
+                        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-surface-100">
+                            <div className="min-w-0">
+                                <div className="font-bold text-surface-900">RFQ #{pickJob.id} — which job to estimate?</div>
+                                <div className="text-xs text-surface-500 mt-0.5 truncate">{pickJob.customer}</div>
+                            </div>
+                            <button type="button" onClick={() => setPickJob(null)} aria-label="Close"
+                                className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg text-surface-500 hover:bg-surface-100">
+                                <i className="fi fi-rr-cross-small leading-none" />
+                            </button>
+                        </div>
+                        <div className="divide-y divide-surface-100 max-h-[60vh] overflow-y-auto">
+                            {pickJob.jobs.map((j: any, i: number) => (
+                                <Link key={j.id} href={j.url} className="flex items-center gap-3 px-5 py-3 hover:bg-surface-50 transition-colors">
+                                    <span className="text-xs text-surface-400 tabular-nums w-5 shrink-0">{i + 1}.</span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block text-sm font-medium text-surface-900 line-clamp-2">{j.description}</span>
+                                        <span className="block text-xs text-surface-500 mt-0.5">
+                                            {j.quantity} {j.unit}{j.parts > 0 && ` · ${j.costed} of ${j.parts} parts costed`}
+                                        </span>
+                                    </span>
+                                    <span className={`shrink-0 text-xs font-semibold ${j.done ? 'text-emerald-700' : 'text-brand-700'}`}>
+                                        {j.done ? 'Costed' : j.costed > 0 ? 'Continue →' : 'Estimate →'}
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </Modal>
 
             {/* PDF popup viewer — Download / Open in new tab buttons live inside the modal header */}
             <PdfPopupModal
